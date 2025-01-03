@@ -1,7 +1,7 @@
 from django.shortcuts import render
-from .models import Login, Registro
+from .models import Curso
 
-def login_views(request):
-    users = Login.objects.all()
-    contexto = {'users': users}
-    return render(request, 'pages/login.html', contexto)
+def cursos_views(request):
+    cursos = Curso.objects.all()
+    contexto = {'cursos': cursos}
+    return render(request, 'pages/cursos.html', contexto)

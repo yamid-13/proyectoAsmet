@@ -1,23 +1,52 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %} My Aplications {% endblock %}</title>
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="/cursos">Cursos</a>
-            <a href="/estudiantes">Estudiantes</a>
-            <a href="/estadisticas">Estadisticas</a>
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#">
+        <p class="level-item has-text-centered is-size-3">Youtube Social</p>
+      </a>
+    </div>
+    {% if request.user.is_authenticated %}
+    <div id="navbarBasicExample" class="navbar-menu">
+      <div class="navbar-start">
+        <a class="navbar-item" href="{% url 'dashboard' %}">
+          My dashboard
+        </a>
+  
+        <a class="navbar-item" href="#">
+          Images
+        </a>
+        <a class="navbar-item" href="#">
+          People
+        </a>
+      </div>
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <p>
+            Hello {{ request.user.first_name|default:request.user.username }},
             
-        </nav>
-    </header>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-
+            <!-- Formulario de logout con POST -->
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+              {% csrf_token %}
+              <button type="submit" class="button is-light">Log out</button>
+            </form>
+          </p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
     
+  </nav>
+  
+  <div id="columns">
+    {% block content %}
+    {% endblock %}
+  </div>
 </body>
 </html>

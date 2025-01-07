@@ -1,15 +1,50 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
-{% block title %} Lista de cursos {% endblock %}
+{% block title %}Log-in{% endblock %}
 
-{% block content %}
+<div class="columns">
+  {% block content %}
+  <div class="column is-half">
+    <h1 class="is-size-3 mt-3">Log-in</h1>
+    
+    {% if form.errors %}
+      <p class="is-size-5">
+        Your username and password didn't match.
+        Please try again.
+      </p>
+    {% else %}
+      <p>
+        Please, use the following form to log-in. 
+        If you don't have an account <a href="{% url 'register' %}">register here</a>.
+      </p>
+    {% endif %}
+    
+    <div class="login-form">
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% load widget_tweaks %}
+        {% for field in form %}
+          <div class="field">
+            {{ field.label_tag }}
+            {% render_field field class+="input mt-2" %}
+          </div>
+        {% endfor %}
+        <input type="submit" value="Log-in" class="button mt-2">
+        <input type="hidden" name="next" value="{{ next }}" />
+      </form>
+      
+    </div>
+  </div>
 
- <h1> Inicio de Sesión </h1>
-<ul>
-    {% for curso in cursos  %}
-      <li>
-         {{ curso.nombre }} - Duración: {{ curso.duracion }}
-      </li>
-    {% endfor %}
-</ul>
-{% endblock %}
+  {% endblock %}
+</div>
+
+<!-- Formulario de logout con método POST -->
+<div class="columns">
+  <div class="column is-half">
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="button mt-2">Logout</button>
+    </form>
+  </div>
+</div>

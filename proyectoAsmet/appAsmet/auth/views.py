@@ -1,6 +1,5 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
-from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .forms import LoginForm, UserRegistrationForm
 
@@ -32,7 +31,7 @@ def user_login(request):
             messages.error(request, 'Por favor corrige los errores en el formulario.')  # Error en el formulario
     else:  # Si es una solicitud GET
         form = LoginForm()  # Crea un formulario vacío
-    return render(request, 'registration/login.html', {'form': form})  # Renderiza la plantilla con el formulario
+    return render(request, 'auth/login.html', {'form': form})  # Renderiza la plantilla con el formulario
 
 
 
@@ -59,4 +58,4 @@ def register(request):
             messages.error(request, 'Por favor corrige los errores en el formulario.')  # Mensaje de error
     else:  # Si es una solicitud GET
         user_form = UserRegistrationForm()  # Crea un formulario vacío
-    return render(request, 'registration/register.html', {'user_form': user_form})  # Renderiza la plantilla con el formulario
+    return render(request, 'auth/register.html', {'user_form': user_form})  # Renderiza la plantilla con el formulario

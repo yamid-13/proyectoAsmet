@@ -32,7 +32,7 @@ def user_login(request):
             messages.error(request, 'Por favor corrige los errores en el formulario.')  # Error en el formulario
     else:  # Si es una solicitud GET
         form = LoginForm()  # Crea un formulario vacío
-    return render(request, 'pages/login.html', {'form': form})  # Renderiza la plantilla con el formulario
+    return render(request, 'registration/login.html', {'form': form})  # Renderiza la plantilla con el formulario
 
 # Vista protegida para el dashboard
 @login_required
@@ -42,7 +42,7 @@ def dashboard(request):
     - Solo es accesible para usuarios autenticados gracias al decorador @login_required.
     - Si un usuario no autenticado intenta acceder, será redirigido a la página de inicio de sesión.
     """
-    return render(request, 'pages/dashboard.html')  # Renderiza la plantilla del dashboard
+    return render(request, 'dashboard/dashboard.html')  # Renderiza la plantilla del dashboard
 
 
 # Vista para registrar nuevos usuarios
@@ -68,4 +68,4 @@ def register(request):
             messages.error(request, 'Por favor corrige los errores en el formulario.')  # Mensaje de error
     else:  # Si es una solicitud GET
         user_form = UserRegistrationForm()  # Crea un formulario vacío
-    return render(request, 'pages/register.html', {'user_form': user_form})  # Renderiza la plantilla con el formulario
+    return render(request, 'registration/register.html', {'user_form': user_form})  # Renderiza la plantilla con el formulario

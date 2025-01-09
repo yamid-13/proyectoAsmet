@@ -3,6 +3,6 @@
 {% block content %}
 <h1>Bienvenido...</h1>
 <p>Esta es la página de inicio. Puedes iniciar sesión o registrarte para acceder al dashboard.</p>
-<a href="{% url 'login' %}">Iniciar Sesión</a> |
-<a href="{% url 'register' %}">Registrarse</a>
+<a href="{% url 'auth:login' %}">Iniciar Sesión</a> |
+<a href="{% url 'auth:register' %}">Registrarse</a>
 {% endblock %}

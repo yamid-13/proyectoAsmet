@@ -2,6 +2,8 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 from . import views
 
+app_name = 'auth'
+
 urlpatterns = [
     # Ruta para login personalizada (si estás usando una vista personalizada)
     path('login/', views.user_login, name='login'),

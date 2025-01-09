@@ -22,7 +22,7 @@ def user_login(request):
                 if user.is_active:  # Comprueba si el usuario está activo
                     login(request, user)  # Inicia sesión para el usuario autenticado
                     messages.success(request, 'Inicio de sesión exitoso.')  # Mensaje de éxito
-                    return redirect('dashboard')  # Redirige al dashboard
+                    return redirect('dashboard:dashboard')  # Redirige al dashboard
                 else:
                     messages.error(request, 'El usuario no está activo.')  # Usuario inactivo
             else:
@@ -53,7 +53,7 @@ def register(request):
             new_user.set_password(user_form.cleaned_data['password'])
             new_user.save()  # Guarda el usuario en la base de datos
             messages.success(request, 'Registro exitoso. Ahora puedes iniciar sesión.')  # Mensaje de éxito
-            return redirect('login')  # Redirige al login tras el registro exitoso
+            return redirect('auth:login')  # Redirige al login tras el registro exitoso
         else:
             messages.error(request, 'Por favor corrige los errores en el formulario.')  # Mensaje de error
     else:  # Si es una solicitud GET

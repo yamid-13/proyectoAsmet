@@ -2,8 +2,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>{% block title %}Pagina Web de Cursos{% endblock %}</title>
+  <title>{% block title %}Cursos Web{% endblock %}</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
 </head>
 <body>
   <nav class="navbar is-light" role="navigation" aria-label="main navigation">
@@ -18,29 +20,16 @@
         <a class="navbar-item" href="{% url 'dashboard:dashboard' %}">
           My Dashboard
         </a>
-        <a class="navbar-item" href="#">
-          Images
-        </a>
-        <a class="navbar-item" href="#">
-          People
-        </a>
-      </div>
-      <div class="navbar-end">
-        <div class="navbar-item">
-          <p>
-            Hello {{ request.user.first_name|default:request.user.username }},
 
-            <!-- Formulario de logout con POST -->
-            <form method="post" action="{% url 'auth:logout' %}" style="display: inline;">
-              {% csrf_token %}
-              <button type="submit" class="button is-light">Log out</button>
-            </form>
-          </p>
-        </div>
+      <div class="navbar-end">
+         <div class="navbar-item">
+             <p>Bienvenido</p> | {{ request.user.first_name|default:request.user.username }}
+         </div>
       </div>
     </div>
     {% endif %}
   </nav>
+  
 
   <!-- Mostrar mensajes al usuario -->
   <section class="section">

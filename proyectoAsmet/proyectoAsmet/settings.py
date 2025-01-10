@@ -125,6 +125,7 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = '/dashboard/'  # O la URL a la que quieres redirigir después del login
+
+LOGIN_REDIRECT_URL = '/dashboard/dashboard/'  # O la URL a la que quieres redirigir después del login
 LOGIN_URL = '/auth/login'
 LOGOUT_URL = 'logout'

@@ -1,8 +1,80 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Bienvenido...</h1>
-<p>Esta es la página de inicio. Puedes iniciar sesión o registrarte para acceder al dashboard.</p>
-<a href="{% url 'auth:login' %}">Iniciar Sesión</a> |
-<a href="{% url 'auth:register' %}">Registrarse</a>
+<!-- Header -->
+<header class="bg-blue-600 text-white">
+    <div class="container mx-auto p-6 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Cursos Web</h1>
+        <nav>
+            <ul class="flex space-x-4">
+                <li><a href="/" class="hover:underline">Inicio</a></li>
+                <li><a href="/about/" class="hover:underline">Cursos</a></li>
+                <li><a href="/contact/" class="hover:underline">Contacto</a></li>
+                <li>
+                    <a href="{% url 'auth:login' %}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
+                        Iniciar Sesión
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="bg-gray-100">
+    <div class="container mx-auto p-12 text-center">
+        <h2 class="text-4xl font-bold text-gray-800 mb-4">Cursos Web</h2>
+        <p class="text-lg text-gray-600 mb-6">
+            Aprovecha esta gran oportunidad de capacitarte con nosotros
+        </p>
+        <a href="{% url 'auth:register' %}" class="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-500">
+            Registrate
+        </a>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="bg-white">
+    <div class="container mx-auto p-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="text-center">
+            <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-600 flex items-center justify-center rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h11M9 21H5a2 2 0 01-2-2v-4m8-1H5a2 2 0 01-2-2v-4a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H9m0 4v-5" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold">Virtual</h3>
+            <p class="text-gray-600">Cursos desde la comodidad de tu casa</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="text-center">
+            <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-600 flex items-center justify-center rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m-3-7a4 4 0 110 8m0-8V4m0 0H8.5a2.5 2.5 0 00-2.5 2.5V8m9-4a4 4 0 014 4v3.5c0 1.85-.7 3.65-1.93 5.07L15 19m4-10v3m-9 4H5m8 0a3 3 0 003-3h0" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold">Presencial</h3>
+            <p class="text-gray-600">Docentes preparados profesionalmente a tu dispocisión</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="text-center">
+            <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-600 flex items-center justify-center rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold">Fin de semana</h3>
+            <p class="text-gray-600">Te capacitamos fuera de tu horario habitual en fines de semana</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white">
+    <div class="container mx-auto p-6 text-center">
+        <p>&copy; 2025 My Awesome Project. All rights reserved.</p>
+    </div>
+</footer>
 {% endblock %}

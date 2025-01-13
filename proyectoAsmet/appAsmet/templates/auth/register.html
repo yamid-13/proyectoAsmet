@@ -1,27 +1,49 @@
 {% extends "base.html" %}
-{% block title %}Create an account{% endblock %}
-<div class="columns">
 
+{% block title %}Crear una cuenta{% endblock %}
+
+{% load widget_tweaks %} 
+
+<div class="min-h-screen flex items-center justify-center py-8">
   {% block content %}
-  <div class="column is-half">
+  <div class="w-full max-w-lg bg-white p-8 rounded-lg shadow-lg">
+    <h1 class="text-3xl font-semibold mb-4 text-center">Crear una cuenta</h1>
+    <p class="text-lg mb-6 text-center">Por favor, regístrate utilizando el siguiente formulario:</p>
 
-      <h1 class="is-size-3 mt-3">Create an account</h1>
-      <p class="is-size-5">Please, sign up using the following form:</p>
-      <div class="login-form">
+    <div class="login-form">
+      <form method="post">
+        {% csrf_token %}
+        
+        <!-- Campos del formulario -->
+        <div class="mb-4">
+          {{ user_form.username.label_tag }}
+          {% render_field user_form.username class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
+        </div>
 
-        <form method="post">    
-          {% load widget_tweaks %}
-          {{ user_form.username.label_tag }} {% render_field user_form.username class+="input mt-2"%}
-          {{ user_form.first_name.label_tag }} {% render_field user_form.first_name class+="input mt-2"%}
-          {{ user_form.email.label_tag }} {% render_field user_form.email class+="input mt-2"%}
-          {{ user_form.password.label_tag }} {% render_field user_form.password class+="input mt-2"%}
-          {{ user_form.password2.label_tag }} {% render_field user_form.password2 class+="input mt-2"%}
-          {% csrf_token %}
-      
-          <input type="submit" value="Create my account" class="button mt-2 is-link">
-        </form>
-      </div>
+        <div class="mb-4">
+          {{ user_form.first_name.label_tag }}
+          {% render_field user_form.first_name class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
+        </div>
+
+        <div class="mb-4">
+          {{ user_form.email.label_tag }}
+          {% render_field user_form.email class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
+        </div>
+
+        <div class="mb-4">
+          {{ user_form.password.label_tag }}
+          {% render_field user_form.password class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
+        </div>
+
+        <div class="mb-4">
+          {{ user_form.password2.label_tag }}
+          {% render_field user_form.password2 class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
+        </div>
+
+        <!-- Botón de envío -->
+        <input type="submit" value="Crear mi cuenta" class="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition-colors">
+      </form>
     </div>
+  </div>
   {% endblock %}
-
 </div>

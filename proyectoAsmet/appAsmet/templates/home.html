@@ -2,27 +2,11 @@
 
 {% block content %}
 <!-- Header -->
-<header class="bg-blue-600 text-white">
-    <div class="container mx-auto p-6 flex justify-between items-center">
-        <h1 class="text-2xl font-bold">Cursos Web</h1>
-        <nav>
-            <ul class="flex space-x-4">
-                <li><a href="/" class="hover:underline">Inicio</a></li>
-                <li><a href="/about/" class="hover:underline">Cursos</a></li>
-                <li><a href="/contact/" class="hover:underline">Contacto</a></li>
-                <li>
-                    <a href="{% url 'auth:login' %}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
-                        Iniciar Sesión
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </div>
-</header>
+
 
 <!-- Hero Section -->
-<section class="bg-gray-100">
-    <div class="container mx-auto p-12 text-center">
+<section class="bg-gray-100 w-full">
+    <div class="w-full p-12 text-center">
         <h2 class="text-4xl font-bold text-gray-800 mb-4">Cursos Web</h2>
         <p class="text-lg text-gray-600 mb-6">
             Aprovecha esta gran oportunidad de capacitarte con nosotros
@@ -34,8 +18,8 @@
 </section>
 
 <!-- Features Section -->
-<section class="bg-white">
-    <div class="container mx-auto p-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<section class="bg-white w-full">
+    <div class="w-full p-12 grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Feature 1 -->
         <div class="text-center">
             <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-600 flex items-center justify-center rounded-full mb-4">
@@ -55,7 +39,7 @@
                 </svg>
             </div>
             <h3 class="text-xl font-bold">Presencial</h3>
-            <p class="text-gray-600">Docentes preparados profesionalmente a tu dispocisión</p>
+            <p class="text-gray-600">Docentes preparados profesionalmente a tu disposición</p>
         </div>
 
         <!-- Feature 3 -->
@@ -72,8 +56,8 @@
 </section>
 
 <!-- Footer -->
-<footer class="bg-gray-800 text-white">
-    <div class="container mx-auto p-6 text-center">
+<footer class="bg-gray-800 text-white w-full">
+    <div class="w-full p-6 text-center">
         <p>&copy; 2025 My Awesome Project. All rights reserved.</p>
     </div>
 </footer>

@@ -1,40 +1,37 @@
 {% extends "base.html" %}
 
-{% block title %}Log-in{% endblock %}
+{% block title %}Inicio de Sesión{% endblock %}
 
-<div class="columns">
+<div class="min-h-screen flex items-center justify-center py-8">
   {% block content %}
-  <div class="column is-half">
-    <h1 class="is-size-3 mt-3">Log-in</h1>
+  <div class="w-full max-w-md bg-white p-6 rounded-lg shadow-lg">
+    <h1 class="text-3xl font-semibold mb-4 text-center">Inicio de Sesión</h1>
    
     {% if form.errors %}
-      <p class="is-size-5">
-        Your username and password didn't match.
-        Please try again.
+      <p class="text-lg text-red-600 mb-4">
+        Su nombre de usuario y contraseña no coinciden. Por favor inténtalo de nuevo.
       </p>
     {% else %}
-      <p>
-        Please, use the following form to log-in.
-        If you don't have an account <a href="{% url 'auth:register' %}">register here</a>.
+      <p class="mb-4">
+        Por favor, utilice el siguiente formulario para iniciar sesión. Si no tienes una cuenta, 
+        <a href="{% url 'auth:register' %}" class="text-blue-500 hover:text-blue-700">regístrate aquí</a>.
       </p>
     {% endif %}
-   
     
     <div class="login-form">
       <form method="post" action="{% url 'auth:login' %}">
         {% csrf_token %}
         {% load widget_tweaks %}
         {% for field in form %}
-          <div class="field">
+          <div class="mb-4">
             {{ field.label_tag }}
-            {% render_field field class+="input mt-2" %}
+            {% render_field field class+="input mt-2 block w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500" %}
           </div>
         {% endfor %}
-        <input type="submit" value="Log-in" class="button mt-2">
+        <input type="submit" value="Iniciar sesión" class="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition-colors">
         <input type="hidden" name="next" value="{{ next }}" />
       </form>
     </div>
   </div>
   {% endblock %}
 </div>
-

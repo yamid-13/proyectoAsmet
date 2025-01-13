@@ -1,33 +1,32 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <title>{% block title %}Cursos Web{% endblock %}</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-  <nav class="navbar is-light" role="navigation" aria-label="main navigation">
-    <div class="navbar-brand">
-      <a class="navbar-item" href="{% url 'home' %}"></a>
+  <header class="bg-blue-600 text-white w-full">
+    <div class="w-full p-6 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Cursos Web</h1>
+        <nav>
+            <ul class="flex space-x-4">
+                <li><a href="/" class="hover:underline">Inicio</a></li>
+                <li><a href="/about/" class="hover:underline">Cursos</a></li>
+                <li><a href="/contact/" class="hover:underline">Contacto</a></li>
+                
+                <!-- Verificar si estamos en la página de login o dashboard -->
+                {% if request.path != '/auth/login/' and request.path != '/dashboard/dashboard/' %}
+                  <li>
+                      <a href="{% url 'auth:login' %}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
+                          Iniciar Sesión
+                      </a>
+                  </li>
+                {% endif %}
+            </ul>
+        </nav>
     </div>
-    {% if request.user.is_authenticated %}
-    <div id="navbarBasicExample" class="navbar-menu">
-      <div class="navbar-start">
-        <a class="navbar-item" href="{% url 'dashboard:dashboard' %}">
-          My Dashboard
-        </a>
-
-      <div class="navbar-end">
-         <div class="navbar-item">
-             <p>Bienvenido</p> | {{ request.user.first_name|default:request.user.username }}
-         </div>
-      </div>
-    </div>
-    {% endif %}
-  </nav>
-  
+  </header>
 
   <!-- Mostrar mensajes al usuario -->
   <section class="section">
@@ -45,10 +44,10 @@
   </section>
 
   <!-- Contenido principal -->
-  <div class="container">
+  <div>
     {% block content %}
     {% endblock %}
   </div>
- 
+
 </body>
 </html>

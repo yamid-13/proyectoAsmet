@@ -20,3 +20,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+os.environ['PYTHONUTF8'] = '1'

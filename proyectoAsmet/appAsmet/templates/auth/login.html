@@ -1,37 +1,60 @@
 {% extends "base.html" %}
 
-{% block title %}Inicio de Sesión{% endblock %}
+{% block title %}Iniciar Sesión{% endblock %}
 
-<div class="min-h-screen flex items-center justify-center py-8">
-  {% block content %}
-  <div class="w-full max-w-md bg-white p-6 rounded-lg shadow-lg">
-    <h1 class="text-3xl font-semibold mb-4 text-center">Inicio de Sesión</h1>
-   
-    {% if form.errors %}
-      <p class="text-lg text-red-600 mb-4">
-        Su nombre de usuario y contraseña no coinciden. Por favor inténtalo de nuevo.
-      </p>
-    {% else %}
-      <p class="mb-4">
-        Por favor, utilice el siguiente formulario para iniciar sesión. Si no tienes una cuenta, 
-        <a href="{% url 'auth:register' %}" class="text-blue-500 hover:text-blue-700">regístrate aquí</a>.
-      </p>
-    {% endif %}
-    
-    <div class="login-form">
-      <form method="post" action="{% url 'auth:login' %}">
-        {% csrf_token %}
-        {% load widget_tweaks %}
-        {% for field in form %}
-          <div class="mb-4">
-            {{ field.label_tag }}
-            {% render_field field class+="input mt-2 block w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500" %}
-          </div>
-        {% endfor %}
-        <input type="submit" value="Iniciar sesión" class="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition-colors">
-        <input type="hidden" name="next" value="{{ next }}" />
-      </form>
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+    <div class="max-w-md w-full bg-white p-8 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold mb-6 text-center text-blue-600">Iniciar Sesión</h2>
+       
+        <!-- Mostrar mensajes al usuario -->
+        {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+            <div class="p-4 mb-2 text-sm rounded-md
+                {% if message.tags == 'success' %}
+                    bg-green-100 text-green-800
+                {% elif message.tags == 'error' %}
+                    bg-red-100 text-red-800
+                {% else %}
+                    bg-gray-100 text-gray-800
+                {% endif %}
+            ">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Formulario de inicio de sesión -->
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+           
+            <div>
+                <label for="id_username" class="block text-sm font-medium text-gray-700">Usuario</label>
+                <input type="text" name="username" id="id_username" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+            </div>
+           
+            <div>
+                <label for="id_password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+                <input type="password" name="password" id="id_password" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+            </div>
+           
+            <button type="submit" class="w-full py-2 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                Iniciar Sesión
+            </button>
+        </form>
+       
+        <!-- Enlace de registro -->
+        <p class="mt-4 text-center text-sm text-gray-600">
+            ¿No tienes una cuenta?
+            <a href="{% url 'auth:register' %}" class="text-blue-600 hover:underline">Regístrate aquí</a>
+        </p>
+        <!-- Enlace de registro -->
+        <p class="mt-4 text-center text-sm text-gray-600">
+            ¿Olvidaste tu contraseña?
+            <a href="{% url 'auth:password_reset' %}" class="text-blue-600 hover:underline">Recuperala aquí</a>
+        </p>
     </div>
-  </div>
-  {% endblock %}
 </div>
+{% endblock %}

@@ -1,24 +1,19 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
-from django.utils.decorators import decorator_from_middleware
-from django.middleware.cache import CacheMiddleware
+from django.contrib.auth.models import User
+from django.views.decorators.cache import cache_control
 
-
-# Vista protegida para el dashboard
 @login_required
+@cache_control(no_cache=True, must_revalidate=True, no_store=True)
 def dashboard(request):
     """
     Renderiza la página del dashboard.
-    - Solo es accesible para usuarios autenticados gracias al decorador @login_required.
-    - Si un usuario no autenticado intenta acceder, será redirigido a la página de inicio de sesión.
     """
-    return render(request, 'dashboard/dashboard.html')  # Renderiza la plantilla del dashboard  
+    total_usuarios = User.objects.count()  # Total de usuarios registrados
+    total_cursos = 5  # Reemplaza con tu lógica para contar cursos desde tu modelo
 
-
-@decorator_from_middleware(CacheMiddleware)
-def dashboard_view(request):
-    response = render(request, 'dashboard/dashboard.html')
-    response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
-    response['Pragma'] = 'no-cache'
-    response['Expires'] = '0'
-    return response
+    context = {
+        'total_usuarios': total_usuarios,
+        'total_cursos': total_cursos,
+    }
+    return render(request, 'dashboard/dashboard.html', context)

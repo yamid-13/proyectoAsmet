@@ -1,6 +1,37 @@
-from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_control
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from appAsmet.models import Curso
+from .forms import CursoForm
 
-def course_view(request):
-    return render(request, 'course/course.html')
+# Aplicar decoradores a vistas basadas en clases
+decorators = [login_required, cache_control(no_cache=True, must_revalidate=True, no_store=True)]
+
+@method_decorator(decorators, name='dispatch')
+class CursoListView(ListView):
+    model = Curso
+    template_name = 'course/curso_list.html'
+    context_object_name = 'cursos'
+
+@method_decorator(decorators, name='dispatch')
+class CursoCreateView(CreateView):
+    form_class = CursoForm
+    template_name = 'course/curso_form.html'
+    success_url = reverse_lazy('course:curso_list')
+
+@method_decorator(decorators, name='dispatch')
+class CursoUpdateView(UpdateView):
+    model = Curso
+    form_class = CursoForm
+    template_name = 'course/curso_form.html'
+    success_url = reverse_lazy('course:curso_list')
+
+@method_decorator(decorators, name='dispatch')
+class CursoDeleteView(DeleteView):
+    model = Curso
+    template_name = 'course/curso_confirm_delete.html'
+    success_url = reverse_lazy('course:curso_list')
 
     

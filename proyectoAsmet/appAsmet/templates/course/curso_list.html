@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center">Lista de Cursos</h1>
+    <div class="mb-4 flex justify-between">
+        <a href="{% url 'dashboard:dashboard' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded">
+            Atrás
+        </a>
+        <a href="{% url 'course:curso_create' %}" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">
+            Crear Curso
+        </a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white shadow-md rounded border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100 border-b">
+                    <th class="py-3 px-6 text-left">Nombre</th>
+                    <th class="py-3 px-6 text-left">Descripción</th>
+                    <th class="py-3 px-6 text-center">Duración (hrs)</th>
+                    <th class="py-3 px-6 text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for curso in cursos %}
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3 px-6">{{ curso.nombre }}</td>
+                    <td class="py-3 px-6">{{ curso.descripcion }}</td>
+                    <td class="py-3 px-6 text-center">{{ curso.duracion }}</td>
+                    <td class="py-3 px-6 text-center">
+                        <a href="{% url 'course:curso_update' curso.pk %}" class="text-blue-500 hover:underline mx-2">Editar</a>
+                        <a href="{% url 'course:curso_delete' curso.pk %}" class="text-red-500 hover:underline mx-2">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

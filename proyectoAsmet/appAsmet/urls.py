@@ -8,3 +8,5 @@ urlpatterns = [
      path('course/', include('appAsmet.course.urls')),
      path('user/', include('appAsmet.user.urls')),
 ]
+
+

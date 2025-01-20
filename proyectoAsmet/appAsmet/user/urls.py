@@ -10,3 +10,4 @@ urlpatterns = [
     path('usuarios/<int:pk>/editar/', UserUpdateView.as_view(), name='user_update'),
     path('usuarios/<int:pk>/eliminar/', UserDeleteView.as_view(), name='user_delete'),
 ]
+

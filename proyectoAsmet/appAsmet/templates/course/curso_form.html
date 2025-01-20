@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center">{% if form.instance.pk %}Editar Curso{% else %}Crear Curso{% endif %}</h1>
+    <form method="post" class="bg-white p-6 shadow-md rounded">
+        {% csrf_token %}
+        <div class="mb-4">
+            {{ form.as_p }}
+        </div>
+        <div class="flex justify-between">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">
+                Guardar
+            </button>
+            <a href="{% url 'course:curso_list' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

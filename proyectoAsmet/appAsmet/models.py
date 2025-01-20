@@ -6,3 +6,13 @@ class Feature(models.Model):
 
     def __str__(self):
         return self.title
+    
+
+class Curso(models.Model):
+    nombre = models.CharField(max_length=100, unique=True)
+    descripcion = models.TextField()
+    duracion = models.PositiveIntegerField(help_text="Duración en horas")
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.nombre

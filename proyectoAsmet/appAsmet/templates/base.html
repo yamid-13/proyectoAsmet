@@ -15,22 +15,23 @@
             <ul class="flex space-x-4">
                 <li><a href="/" class="hover:underline">Inicio</a></li>
                 <li><a href="/contact/" class="hover:underline">Contacto</a></li>
-                <!-- Verificar si estamos en la página de course -->
-                {% if request.path != '/course/course/' %}
-                  <li>
-                      <a href="{% url 'course:course' %}" class="hover:underline">
-                        Cursos
-                      </a>
-                  </li>
-                {% endif %}
 
-                <!-- Verificar si estamos en la página de login o dashboard -->
-                {% if request.path != '/auth/login/' and request.path != '/dashboard/dashboard/' %}
-                  <li>
-                      <a href="{% url 'auth:login' %}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
-                          Iniciar Sesión
-                      </a>
-                  </li>
+                {% if user.is_authenticated %}
+                    <!-- Formulario para el cierre de sesión -->
+                    <li>
+                        <form method="post" action="{% url 'auth:logout' %}" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
+                                Cerrar Sesión
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li>
+                        <a href="{% url 'auth:login' %}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
+                            Iniciar Sesión
+                        </a>
+                    </li>
                 {% endif %}
             </ul>
         </nav>

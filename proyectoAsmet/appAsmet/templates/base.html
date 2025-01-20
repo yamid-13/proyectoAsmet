@@ -4,17 +4,26 @@
 <head>
   <title>{% block title %}Cursos Web{% endblock %}</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
+
   <header class="bg-blue-600 text-white w-full">
     <div class="w-full p-6 flex justify-between items-center">
         <h1 class="text-2xl font-bold">Cursos Web</h1>
         <nav>
             <ul class="flex space-x-4">
                 <li><a href="/" class="hover:underline">Inicio</a></li>
-                <li><a href="/about/" class="hover:underline">Cursos</a></li>
                 <li><a href="/contact/" class="hover:underline">Contacto</a></li>
-                
+                <!-- Verificar si estamos en la página de course -->
+                {% if request.path != '/course/course/' %}
+                  <li>
+                      <a href="{% url 'course:course' %}" class="hover:underline">
+                        Cursos
+                      </a>
+                  </li>
+                {% endif %}
+
                 <!-- Verificar si estamos en la página de login o dashboard -->
                 {% if request.path != '/auth/login/' and request.path != '/dashboard/dashboard/' %}
                   <li>
@@ -27,21 +36,6 @@
         </nav>
     </div>
   </header>
-
-  <!-- Mostrar mensajes al usuario -->
-  <section class="section">
-    <div class="container">
-      {% if messages %}
-      <div class="notification is-primary">
-        <ul>
-          {% for message in messages %}
-          <li class="{{ message.tags }}">{{ message }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      {% endif %}
-    </div>
-  </section>
 
   <!-- Contenido principal -->
   <div>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto py-8">
+    <!-- Encabezado con título centrado -->
+    <div class="flex justify-between items-center mb-6">
+        <!-- Botón atrás (alineado a la izquierda) -->
+        <a href="{% url 'dashboard:dashboard' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            Atrás
+        </a>
+
+        <!-- Título centrado -->
+        <h1 class="text-3xl font-bold text-gray-800 text-center flex-1">Lista de Usuarios</h1>
+
+        <!-- Botón crear usuario (alineado a la derecha) -->
+        <a href="{% url 'user:user_create' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            Crear Usuario
+        </a>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
+            <thead class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                <tr>
+                    <th class="py-3 px-6 text-left">Username</th>
+                    <th class="py-3 px-6 text-left">Nombre</th>
+                    <th class="py-3 px-6 text-left">Email</th>
+                    <th class="py-3 px-6 text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700 text-sm font-light">
+                {% for user in users %}
+                <tr class="border-b border-gray-300 hover:bg-gray-100">
+                    <td class="py-3 px-6 text-left">{{ user.username }}</td>
+                    <td class="py-3 px-6 text-left">{{ user.first_name }} {{ user.last_name }}</td>
+                    <td class="py-3 px-6 text-left">{{ user.email }}</td>
+                    <td class="py-3 px-6 text-center">
+                        <a href="{% url 'user:user_update' user.pk %}" class="text-blue-500 hover:text-blue-700 font-medium mx-2">
+                            Editar
+                        </a>
+                        <a href="{% url 'user:user_delete' user.pk %}" class="text-red-500 hover:text-red-700 font-medium mx-2">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

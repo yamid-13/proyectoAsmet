@@ -2,60 +2,66 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib import messages
 from .forms import LoginForm, UserRegistrationForm
+from django.contrib.auth.views import (
+    PasswordResetView, PasswordResetDoneView,
+    PasswordResetConfirmView, PasswordResetCompleteView)
+from django.urls import reverse_lazy
 
 # Vista para iniciar sesión
 def user_login(request):
-    """
-    Maneja el inicio de sesión de los usuarios.
-    - Si se envía un formulario POST, valida los datos ingresados.
-    - Si las credenciales son correctas y el usuario está activo, lo autentica e inicia sesión.
-    - Redirige al dashboard tras el inicio de sesión exitoso.
-    - Si hay errores (credenciales inválidas o formulario incorrecto), los muestra como mensajes.
-    - Si es un GET, renderiza el formulario vacío para iniciar sesión.
-    """
-    if request.method == 'POST':  # Verifica si el formulario fue enviado
-        form = LoginForm(request.POST)  # Crea una instancia del formulario con los datos enviados
-        if form.is_valid():  # Valida el formulario
-            cd = form.cleaned_data  # Obtiene los datos validados
-            user = authenticate(request, username=cd['username'], password=cd['password'])  # Autentica al usuario
-            if user:  # Si las credenciales son correctas
-                if user.is_active:  # Comprueba si el usuario está activo
-                    login(request, user)  # Inicia sesión para el usuario autenticado
-                    messages.success(request, 'Inicio de sesión exitoso.')  # Mensaje de éxito
-                    return redirect('dashboard:dashboard')  # Redirige al dashboard
+    if request.method == 'POST':
+        form = LoginForm(request.POST)
+        if form.is_valid():
+            cd = form.cleaned_data
+            user = authenticate(request, username=cd['username'], password=cd['password'])
+            if user:
+                if user.is_active:
+                    login(request, user)
+                    return redirect('dashboard:dashboard')
                 else:
-                    messages.error(request, 'El usuario no está activo.')  # Usuario inactivo
+                    messages.error(request, 'El usuario no está activo.')
             else:
-                messages.error(request, 'Credenciales incorrectas.')  # Usuario o contraseña incorrectos
+                messages.error(request, 'Credenciales inválidas.')
         else:
-            messages.error(request, 'Por favor corrige los errores en el formulario.')  # Error en el formulario
-    else:  # Si es una solicitud GET
-        form = LoginForm()  # Crea un formulario vacío
-    return render(request, 'auth/login.html', {'form': form})  # Renderiza la plantilla con el formulario
-
-
+            # Muestra errores específicos del formulario en los mensajes
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f"Error en {field}: {error}")
+    else:
+        form = LoginForm()
+    return render(request, 'auth/login.html', {'form': form})
 
 # Vista para registrar nuevos usuarios
 def register(request):
-    """
-    Gestiona el registro de nuevos usuarios.
-    - Si se envía un formulario POST, valida los datos proporcionados.
-    - Si los datos son válidos, crea un nuevo usuario y le asigna una contraseña segura.
-    - Redirige al inicio de sesión tras el registro exitoso.
-    - Si es un GET, renderiza un formulario vacío para el registro.
-    """
-    if request.method == 'POST':  # Comprueba si se envió el formulario
-        user_form = UserRegistrationForm(request.POST)  # Instancia el formulario con los datos enviados
-        if user_form.is_valid():  # Valida el formulario
-            # Crea un nuevo objeto usuario, pero no lo guarda todavía
+    if request.method == 'POST':
+        user_form = UserRegistrationForm(request.POST)
+        if user_form.is_valid():
             new_user = user_form.save(commit=False)
-            # Asigna una contraseña segura al usuario
             new_user.set_password(user_form.cleaned_data['password'])
-            new_user.save()  # Guarda el usuario en la base de datos
-            messages.success(request, 'Registro exitoso. Ahora puedes iniciar sesión.')  # Mensaje de éxito
-            return redirect('auth:login')  # Redirige al login tras el registro exitoso
+            new_user.save()
+            messages.success(request, 'Registro exitoso. Ahora puedes iniciar sesión.')
+            return redirect('auth:login')
         else:
-            messages.error(request, 'Por favor corrige los errores en el formulario.')  # Mensaje de error
-    else:  # Si es una solicitud GET
-        user_form = UserRegistrationForm()  # Crea un formulario vacío
-    return render(request, 'auth/register.html', {'user_form': user_form})  # Renderiza la plantilla con el formulario
+            # Itera sobre errores para mostrarlos en mensajes
+            for field, errors in user_form.errors.items():
+                for error in errors:
+                    messages.error(request, f"Error en {field}: {error}")
+    else:
+        user_form = UserRegistrationForm()
+    return render(request, 'auth/register.html', {'user_form': user_form})
+
+class CustomPasswordResetView(PasswordResetView):
+    template_name = "auth/password_reset_form.html"
+    email_template_name = "auth/password_reset_email.html"
+    subject_template_name = "auth/password_reset_subject.txt"
+    success_url = reverse_lazy("auth:password_reset_done")
+
+class CustomPasswordResetDoneView(PasswordResetDoneView):
+    template_name = "auth/password_reset_done.html"
+
+class CustomPasswordResetConfirmView(PasswordResetConfirmView):
+    template_name = "auth/password_reset_confirm.html"
+    success_url = reverse_lazy("auth:password_reset_complete")
+
+class CustomPasswordResetCompleteView(PasswordResetCompleteView):
+    template_name = "auth/password_reset_complete.html"

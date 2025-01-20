@@ -2,48 +2,73 @@
 
 {% block title %}Crear una cuenta{% endblock %}
 
-{% load widget_tweaks %} 
+{% load widget_tweaks %}
 
-<div class="min-h-screen flex items-center justify-center py-8">
-  {% block content %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gray-100 py-8">
   <div class="w-full max-w-lg bg-white p-8 rounded-lg shadow-lg">
-    <h1 class="text-3xl font-semibold mb-4 text-center">Crear una cuenta</h1>
-    <p class="text-lg mb-6 text-center">Por favor, regístrate utilizando el siguiente formulario:</p>
+    <h1 class="text-3xl font-semibold mb-4 text-center text-blue-600">Crear una cuenta</h1>
+    <p class="text-lg mb-6 text-center text-gray-600">Por favor, regístrate utilizando el siguiente formulario:</p>
 
-    <div class="login-form">
-      <form method="post">
-        {% csrf_token %}
-        
-        <!-- Campos del formulario -->
-        <div class="mb-4">
-          {{ user_form.username.label_tag }}
-          {% render_field user_form.username class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
+    <!-- Mostrar mensajes al usuario -->
+    {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+        <div class="p-4 mb-2 text-sm rounded-md
+            {% if message.tags == 'success' %}
+                bg-green-100 text-green-800
+            {% elif message.tags == 'error' %}
+                bg-red-100 text-red-800
+            {% else %}
+                bg-gray-100 text-gray-800
+            {% endif %}
+        ">
+            {{ message }}
         </div>
-
-        <div class="mb-4">
-          {{ user_form.first_name.label_tag }}
-          {% render_field user_form.first_name class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
-        </div>
-
-        <div class="mb-4">
-          {{ user_form.email.label_tag }}
-          {% render_field user_form.email class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
-        </div>
-
-        <div class="mb-4">
-          {{ user_form.password.label_tag }}
-          {% render_field user_form.password class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
-        </div>
-
-        <div class="mb-4">
-          {{ user_form.password2.label_tag }}
-          {% render_field user_form.password2 class="mt-2 block w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500" %}
-        </div>
-
-        <!-- Botón de envío -->
-        <input type="submit" value="Crear mi cuenta" class="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition-colors">
-      </form>
+        {% endfor %}
     </div>
+    {% endif %}
+
+    <!-- Formulario de registro -->
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      <div>
+        {{ user_form.username.label_tag }}
+        {% render_field user_form.username class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+      </div>
+
+      <div>
+        {{ user_form.first_name.label_tag }}
+        {% render_field user_form.first_name class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+      </div>
+
+      <div>
+        {{ user_form.email.label_tag }}
+        {% render_field user_form.email class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+      </div>
+
+      <div>
+        {{ user_form.password.label_tag }}
+        {% render_field user_form.password class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+      </div>
+
+      <div>
+        {{ user_form.password2.label_tag }}
+        {% render_field user_form.password2 class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+      </div>
+
+      <!-- Botón de envío -->
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+        Crear mi cuenta
+      </button>
+    </form>
+
+    <!-- Enlace para volver al inicio de sesión -->
+    <p class="mt-4 text-center text-sm text-gray-600">
+      ¿Ya tienes una cuenta?
+      <a href="{% url 'auth:login' %}" class="text-blue-600 hover:underline">Inicia sesión aquí</a>
+    </p>
   </div>
-  {% endblock %}
 </div>
+{% endblock %}

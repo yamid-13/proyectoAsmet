@@ -29,6 +29,9 @@ DJANGO_APPS = [
 LOCAL_APPS = [
     'appAsmet.apps.AppasmetConfig',
 ]
+# Configura el modelo de usuario personalizado
+AUTH_USER_MODEL = 'appAsmet.CustomUser'
+
 THIRD_PARTY_APPS = [
     'widget_tweaks',
 ]
@@ -87,7 +90,7 @@ WSGI_APPLICATION = 'proyectoAsmet.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'cursosweb',  # Nombre de tu base de datos
+        'NAME': 'postgres',  # Nombre de tu base de datos
         'USER': 'postgres',  # Usuario de PostgreSQL
         'PASSWORD': 'root',  # Cambia esto por tu contraseña
         'HOST': 'localhost',  # Servidor, usa localhost si está en tu máquina local

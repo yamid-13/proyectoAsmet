@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="flex h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <div class="w-64 bg-green-600 text-white flex flex-col">
+      <h1 class="text-2xl font-bold mb-4 p-10 py-10">Bienvenido, {{ request.user.first_name|default:request.user.username }}</h1>
+      <ul class="space-y-4">
+        <li>
+          <a href="{% url 'dashboard:student_dashboard' %}" class="hover:underline">Inicio</a>
+        </li>
+        <li>
+          <a href="{% url 'course:curso_list' %}" class="hover:underline">Ver Cursos Disponibles</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-6">
+      <h2 class="text-3xl font-bold mb-6">Panel de Estudiante</h2>
+
+      <!-- Tarjeta: Cursos Disponibles -->
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-xl font-bold">Cursos Disponibles</h3>
+        <p class="text-gray-600">Actualmente hay {{ total_cursos }} cursos disponibles.</p>
+        <div class="mt-4">
+          <a href="{% url 'course:curso_list' %}" class="btn btn-primary bg-green-500 text-white px-4 py-2 rounded">Ver Cursos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Previene el acceso con la flecha de retroceso -->
+  <script>
+    if (window.history.replaceState) {
+      window.history.replaceState(null, null, window.location.href)
+    }
+  </script>
+{% endblock %}

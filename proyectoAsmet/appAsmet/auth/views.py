@@ -40,6 +40,7 @@ def user_login(request):
         form = LoginForm()
     return render(request, 'auth/login.html', {'form': form})
 
+
 # Vista para cerrar sesión
 @cache_control(no_cache=True, must_revalidate=True, no_store=True)
 def user_logout(request):

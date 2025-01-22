@@ -1,6 +1,7 @@
 from django import forms
 from appAsmet.models import CustomUser
 
+
 class UserForm(forms.ModelForm):
     class Meta:
         model = CustomUser

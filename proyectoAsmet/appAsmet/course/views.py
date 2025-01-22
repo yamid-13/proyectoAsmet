@@ -6,8 +6,10 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from appAsmet.models import Curso
 from .forms import CursoForm
 
+
 # Aplicar decoradores a vistas basadas en clases
 decorators = [login_required, cache_control(no_cache=True, must_revalidate=True, no_store=True)]
+
 
 @method_decorator(decorators, name='dispatch')
 class CursoListView(ListView):
@@ -15,11 +17,13 @@ class CursoListView(ListView):
     template_name = 'course/curso_list.html'
     context_object_name = 'cursos'
 
+
 @method_decorator(decorators, name='dispatch')
 class CursoCreateView(CreateView):
     form_class = CursoForm
     template_name = 'course/curso_form.html'
     success_url = reverse_lazy('course:curso_list')
+
 
 @method_decorator(decorators, name='dispatch')
 class CursoUpdateView(UpdateView):
@@ -27,6 +31,7 @@ class CursoUpdateView(UpdateView):
     form_class = CursoForm
     template_name = 'course/curso_form.html'
     success_url = reverse_lazy('course:curso_list')
+    
 
 @method_decorator(decorators, name='dispatch')
 class CursoDeleteView(DeleteView):

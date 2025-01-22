@@ -2,19 +2,45 @@
 
 {% block content %}
 <div class="container mx-auto p-6">
-    <h1 class="text-3xl font-bold mb-6 text-center">
+    <h1 class="text-3xl font-bold mb-6 text-center text-blue-600">
         {% if form.instance.pk %}
-        Editar Curso{% else %}Crear Curso{% endif %}</h1>
-    <form method="post" class="bg-white p-6 shadow-md rounded">
+        Editar Curso
+        {% else %}
+        Crear Curso
+        {% endif %}
+    </h1>
+    <form method="post" enctype="multipart/form-data" class="bg-white p-6 shadow-lg rounded-lg border border-gray-200">
         {% csrf_token %}
-        <div class="mb-4">
-            {{ form.as_p }}
+        <div class="space-y-4">
+            <!-- Nombre del curso -->
+            <div>
+                <label for="id_nombre" class="block text-sm font-medium text-gray-700">Nombre del Curso</label>
+                {{ form.nombre }}
+            </div>
+            
+            <!-- Descripción -->
+            <div>
+                <label for="id_descripcion" class="block text-sm font-medium text-gray-700">Descripción</label>
+                {{ form.descripcion }}
+            </div>
+            
+            <!-- Duración -->
+            <div>
+                <label for="id_duracion" class="block text-sm font-medium text-gray-700">Duración (en horas)</label>
+                {{ form.duracion }}
+            </div>
+            
+            <!-- Imagen -->
+            <div>
+                <label for="id_imagen" class="block text-sm font-medium text-gray-700">Imagen del Curso</label>
+                {{ form.imagen }}
+            </div>
         </div>
-        <div class="flex justify-between">
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">
+        <div class="flex justify-between mt-6">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded shadow-md">
                 Guardar
             </button>
-            <a href="{% url 'course:curso_list' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded">
+            <a href="{% url 'course:curso_list' %}" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded shadow-md">
                 Cancelar
             </a>
         </div>

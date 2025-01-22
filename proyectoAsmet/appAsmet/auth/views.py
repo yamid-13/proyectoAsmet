@@ -21,7 +21,15 @@ def user_login(request):
             if user:
                 if user.is_active:
                     login(request, user)
-                    return redirect('dashboard:dashboard')
+                    
+                    # Redirección basada en el rol del usuario
+                    if user.role == 'student':
+                        return redirect('dashboard:student_dashboard')
+                    elif user.is_staff or user.role == 'admin':
+                        return redirect('dashboard:dashboard')
+                    else:
+                        messages.error(request, 'No tienes acceso a esta plataforma.')
+                        return redirect('auth:login')
                 else:
                     messages.error(request, 'El usuario no está activo.')
             else:
@@ -31,7 +39,6 @@ def user_login(request):
     else:
         form = LoginForm()
     return render(request, 'auth/login.html', {'form': form})
-
 
 # Vista para cerrar sesión
 @cache_control(no_cache=True, must_revalidate=True, no_store=True)

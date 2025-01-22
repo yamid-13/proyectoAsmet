@@ -18,6 +18,7 @@
                     <th class="py-3 px-6 text-left">Nombre</th>
                     <th class="py-3 px-6 text-left">Descripción</th>
                     <th class="py-3 px-6 text-center">Duración (hrs)</th>
+                    <th class="py-3 px-6 text-center">Imagen</th>
                     <th class="py-3 px-6 text-center">Acciones</th>
                 </tr>
             </thead>
@@ -27,6 +28,7 @@
                     <td class="py-3 px-6">{{ curso.nombre }}</td>
                     <td class="py-3 px-6">{{ curso.descripcion }}</td>
                     <td class="py-3 px-6 text-center">{{ curso.duracion }}</td>
+                    <td class="py-3 px-6 text-center">{{ curso.imagen }}</td>
                     <td class="py-3 px-6 text-center">
                         <a href="{% url 'course:curso_update' curso.pk %}" class="text-blue-500 hover:underline mx-2">Editar</a>
                         <a href="{% url 'course:curso_delete' curso.pk %}" class="text-red-500 hover:underline mx-2">Eliminar</a>

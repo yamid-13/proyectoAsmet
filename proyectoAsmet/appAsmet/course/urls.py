@@ -1,4 +1,6 @@
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 from .views import CursoListView, CursoCreateView, CursoUpdateView, CursoDeleteView
 
 app_name = 'course'
@@ -16,3 +18,6 @@ urlpatterns = [
     # Eliminar un curso
     path('delete/<int:pk>/', CursoDeleteView.as_view(), name='curso_delete'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

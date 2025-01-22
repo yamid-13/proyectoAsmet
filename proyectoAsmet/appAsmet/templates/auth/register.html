@@ -29,39 +29,69 @@
     </div>
     {% endif %}
 
+    <!-- Mostrar errores generales del formulario -->
+    {% if user_form.non_field_errors %}
+    <div class="p-4 mb-4 text-red-800 bg-red-100 rounded">
+        {{ user_form.non_field_errors }}
+    </div>
+    {% endif %}
+
     <!-- Formulario de registro -->
     <form method="post" class="space-y-4">
       {% csrf_token %}
 
+      <!-- Campo de usuario -->
       <div>
         {{ user_form.username.label_tag }}
         {% render_field user_form.username class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+        {% if user_form.username.errors %}
+        <p class="text-red-600 text-sm">{{ user_form.username.errors }}</p>
+        {% endif %}
       </div>
 
+      <!-- Campo de nombre -->
       <div>
         {{ user_form.first_name.label_tag }}
         {% render_field user_form.first_name class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+        {% if user_form.first_name.errors %}
+        <p class="text-red-600 text-sm">{{ user_form.first_name.errors }}</p>
+        {% endif %}
       </div>
 
+      <!-- Campo de email -->
       <div>
         {{ user_form.email.label_tag }}
         {% render_field user_form.email class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+        {% if user_form.email.errors %}
+        <p class="text-red-600 text-sm">{{ user_form.email.errors }}</p>
+        {% endif %}
       </div>
 
+      <!-- Campo de contraseña -->
       <div>
         {{ user_form.password.label_tag }}
         {% render_field user_form.password class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+        {% if user_form.password.errors %}
+        <p class="text-red-600 text-sm">{{ user_form.password.errors }}</p>
+        {% endif %}
       </div>
 
+      <!-- Campo de confirmar contraseña -->
       <div>
         {{ user_form.password2.label_tag }}
         {% render_field user_form.password2 class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+        {% if user_form.password2.errors %}
+        <p class="text-red-600 text-sm">{{ user_form.password2.errors }}</p>
+        {% endif %}
       </div>
 
       <!-- Campo de selección de rol -->
       <div>
         {{ user_form.role.label_tag }}
         {% render_field user_form.role class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %}
+        {% if user_form.role.errors %}
+        <p class="text-red-600 text-sm">{{ user_form.role.errors }}</p>
+        {% endif %}
       </div>
 
       <!-- Botón de envío -->

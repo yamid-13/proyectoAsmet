@@ -14,6 +14,7 @@ class Curso(models.Model):
     descripcion = models.TextField()
     duracion = models.PositiveIntegerField(help_text="Duración en horas")
     fecha_creacion = models.DateTimeField(auto_now_add=True)
+    imagen = models.ImageField(upload_to='cursos/', blank=True, null=True)
 
     def __str__(self):
         return self.nombre

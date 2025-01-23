@@ -12,29 +12,17 @@
     <form method="post" enctype="multipart/form-data" class="bg-white p-6 shadow-lg rounded-lg border border-gray-200">
         {% csrf_token %}
         <div class="space-y-4">
-            <!-- Nombre del curso -->
-            <div>
-                <label for="id_nombre" class="block text-sm font-medium text-gray-700">Nombre del Curso</label>
-                {{ form.nombre }}
+            {% for field in form %}
+            <div class="mb-4">
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                    {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ field.errors|striptags }}</p>
+                {% endif %}
             </div>
-            
-            <!-- Descripción -->
-            <div>
-                <label for="id_descripcion" class="block text-sm font-medium text-gray-700">Descripción</label>
-                {{ form.descripcion }}
-            </div>
-            
-            <!-- Duración -->
-            <div>
-                <label for="id_duracion" class="block text-sm font-medium text-gray-700">Duración (en horas)</label>
-                {{ form.duracion }}
-            </div>
-            
-            <!-- Imagen -->
-            <div>
-                <label for="id_imagen" class="block text-sm font-medium text-gray-700">Imagen del Curso</label>
-                {{ form.imagen }}
-            </div>
+            {% endfor %}
         </div>
         <div class="flex justify-between mt-6">
             <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded shadow-md">
@@ -47,3 +35,4 @@
     </form>
 </div>
 {% endblock %}
+

@@ -1,44 +1,26 @@
-{% extends "base.html" %} {% block content %}
-<div class="container mx-auto py-8">
-  <h1 class="text-3xl font-bold text-gray-800 text-center flex-1">Formulario de Usuario</h1>
+{% extends 'base.html' %} {% block content %}
+  <div class="container mx-auto py-8">
+    <h1 class="text-3xl font-bold text-gray-800 text-center flex-1">Formulario de Usuario</h1>
 
-  <form
-    method="post"
-    class="space-y-6 bg-white p-6 rounded-lg shadow-lg max-w-lg mx-auto"
-  >
-    {% csrf_token %}
-    <!-- Renderiza el formulario -->
-    {% for field in form %}
-    <div class="mb-4">
-      <label
-        for="{{ field.id_for_label }}"
-        class="block text-gray-700 font-bold mb-2"
-      >
-        {{ field.label }}
-      </label>
-      {{ field }} {% if field.errors %}
-      <p class="text-red-500 text-sm">{{ field.errors }}</p>
-      {% endif %}
-    </div>
-    {% endfor %}
+    <form method="post" class="space-y-6 bg-white p-6 rounded-lg shadow-lg max-w-lg mx-auto">
+      {% csrf_token %}
+      <!-- Renderiza el formulario -->
+      {% for field in form %}
+        <div class="mb-4">
+          <label for="{{ field.id_for_label }}" class="block text-gray-700 font-bold mb-2">{{ field.label }}</label>
+          {{ field }} {% if field.errors %}
+            <p class="text-red-500 text-sm">{{ field.errors }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
 
-    <!-- Botones de acción -->
-    <div class="flex justify-between">
-      <!-- Botón de guardar -->
-      <button
-        type="submit"
-        class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
-      >
-        Guardar
-      </button>
-      <!-- Botón de cancelar -->
-      <a
-        href="{% url 'user:user_list' %}"
-        class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-2 px-4 rounded"
-      >
-        Cancelar
-      </a>
-    </div>
-  </form>
-</div>
+      <!-- Botones de acción -->
+      <div class="flex justify-between">
+        <!-- Botón de guardar -->
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">Guardar</button>
+        <!-- Botón de cancelar -->
+        <a href="{% url 'user:user_list' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-2 px-4 rounded">Cancelar</a>
+      </div>
+    </form>
+  </div>
 {% endblock %}

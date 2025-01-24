@@ -2,20 +2,27 @@
 
 {% block content %}
 <div class="container mx-auto py-8">
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">Confirmar Eliminación</h1>
-    <p class="text-lg text-gray-700 mb-4">
-        ¿Estás seguro de que deseas eliminar a <span class="font-bold text-red-600">{{ object.username }}</span>?
-    </p>
+    <!-- Título -->
+    <h1 class="text-3xl font-bold text-gray-800 text-center mb-6">Confirmar Eliminación</h1>
 
-    <form method="post" class="space-y-4">
+    <!-- Mensaje de advertencia -->
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+        <p class="text-center">
+            Esta acción es irreversible. ¿Estás seguro de que deseas eliminar a
+            <span class="font-bold">{{ object.username }}</span>?
+        </p>
+    </div>
+
+    <!-- Formulario de confirmación -->
+    <form method="post" class="space-y-4 text-center">
         {% csrf_token %}
-        <div class="flex space-x-4">
+        <div class="flex justify-center space-x-4">
             <!-- Botón de eliminar -->
-            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded">
                 Eliminar
             </button>
             <!-- Botón de cancelar -->
-            <a href="{% url 'user:user_list' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-2 px-4 rounded">
+            <a href="{% url 'user:user_list' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-2 px-6 rounded">
                 Cancelar
             </a>
         </div>

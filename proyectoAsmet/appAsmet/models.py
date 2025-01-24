@@ -7,7 +7,7 @@ class Feature(models.Model):
 
     def __str__(self):
         return self.title
-
+    
 
 class Curso(models.Model):
     nombre = models.CharField(max_length=100, unique=True)
@@ -18,6 +18,9 @@ class Curso(models.Model):
 
     def __str__(self):
         return self.nombre
+    
+    class Meta:
+        ordering = ['nombre']  # Ordena los registros por username
 
 
 class CustomUser(AbstractUser):
@@ -26,7 +29,7 @@ class CustomUser(AbstractUser):
         ('teacher', 'Profesor'),
         ('student', 'Estudiante'),
     ]
-    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='student')
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='user')
 
     def is_admin(self):
         return self.role == 'admin'
@@ -36,3 +39,6 @@ class CustomUser(AbstractUser):
 
     def is_student(self):
         return self.role == 'student'
+
+    class Meta:
+        ordering = ['username']  # Ordena los registros por username

@@ -6,7 +6,7 @@ urlpatterns = [
      path('auth/', include('appAsmet.auth.urls')),
      path('dashboard/', include('appAsmet.dashboard.urls')),
      path('course/', include('appAsmet.course.urls')),
-     path('user/', include('appAsmet.user.urls')),
+     path('user/', include('appAsmet.user.urls', namespace='user')),
 ]
 
 

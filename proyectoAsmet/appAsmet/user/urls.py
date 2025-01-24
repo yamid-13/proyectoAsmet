@@ -1,8 +1,8 @@
 from django.urls import path
 from .views import UserListView, UserCreateView, UserUpdateView, UserDeleteView
-from . import views
 
 app_name = 'user'
+
 
 urlpatterns = [
     path('usuarios/', UserListView.as_view(), name='user_list'),

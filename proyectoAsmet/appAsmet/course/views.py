@@ -19,11 +19,12 @@ class CursoListView(ListView):
 
     def get_queryset(self):
         try:
-            queryset = super().get_queryset().order_by('nombre')
+            queryset = super().get_queryset()
             query = self.request.GET.get('q')
             duracion_min = self.request.GET.get('duracion_min')
             duracion_max = self.request.GET.get('duracion_max')
             con_imagen = self.request.GET.get('con_imagen')
+            orden = self.request.GET.get('orden')  # Nuevo campo para ordenación
 
             # Filtrar por texto
             if query:
@@ -40,14 +41,36 @@ class CursoListView(ListView):
 
             # Filtrar por cursos con o sin imagen
             if con_imagen == 'yes':
-                queryset = queryset.filter(imagen__isnull=False).exclude(imagen='')  # Con imagen
+                queryset = queryset.filter(imagen__isnull=False)  # Con imagen
             elif con_imagen == 'no':
-                queryset = queryset.filter(Q(imagen__isnull=True) | Q(imagen=''))  # Sin imagen
+                queryset = queryset.filter(imagen__isnull=True)  # Sin imagen
+
+            # Ordenar resultados
+            if orden == 'nombre_asc':
+                queryset = queryset.order_by('nombre')
+            elif orden == 'nombre_desc':
+                queryset = queryset.order_by('-nombre')
+            elif orden == 'duracion_asc':
+                queryset = queryset.order_by('duracion')
+            elif orden == 'duracion_desc':
+                queryset = queryset.order_by('-duracion')
+            else:
+                queryset = queryset.order_by('nombre')  # Orden por defecto
 
             return queryset
         except Exception as e:
             raise Http404("Ocurrió un error al intentar buscar cursos.") from e
-            
+        
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Agregar filtros al contexto
+        context['query'] = self.request.GET.get('q', '')
+        context['duracion_min'] = self.request.GET.get('duracion_min', '')
+        context['duracion_max'] = self.request.GET.get('duracion_max', '')
+        context['con_imagen'] = self.request.GET.get('con_imagen', '')
+        context['orden'] = self.request.GET.get('orden', '')
+        return context
+                
 
 @method_decorator(decorators, name='dispatch')
 class CursoCreateView(CreateView):

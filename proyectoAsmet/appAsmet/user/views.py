@@ -72,9 +72,6 @@ class UserListView(ListView):
         context['status'] = self.request.GET.get('status', '')
         return context
 
-       
-    
-    
 
 @method_decorator([login_required, cache_control(no_cache=True, must_revalidate=True, no_store=True)], name='dispatch')
 class UserCreateView(CreateView):

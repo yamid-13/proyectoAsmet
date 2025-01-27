@@ -8,10 +8,7 @@ from django.db.models import Q
 from django.http import Http404
 from .forms import CursoForm
 
-
-# Aplicar decoradores a vistas basadas en clases
 decorators = [login_required, cache_control(no_cache=True, must_revalidate=True, no_store=True)]
-
 
 @method_decorator(decorators, name='dispatch')
 class CursoListView(ListView):
@@ -24,31 +21,33 @@ class CursoListView(ListView):
         try:
             queryset = super().get_queryset().order_by('nombre')
             query = self.request.GET.get('q')
+            duracion_min = self.request.GET.get('duracion_min')
+            duracion_max = self.request.GET.get('duracion_max')
+            con_imagen = self.request.GET.get('con_imagen')
+
+            # Filtrar por texto
             if query:
                 queryset = queryset.filter(
                     Q(nombre__icontains=query) |
-                    Q(descripcion__icontains=query) 
-                   
+                    Q(descripcion__icontains=query)
                 )
+
+            # Filtrar por duración mínima y máxima
+            if duracion_min:
+                queryset = queryset.filter(duracion__gte=duracion_min)
+            if duracion_max:
+                queryset = queryset.filter(duracion__lte=duracion_max)
+
+            # Filtrar por cursos con o sin imagen
+            if con_imagen == 'yes':
+                queryset = queryset.filter(imagen__isnull=False).exclude(imagen='')  # Con imagen
+            elif con_imagen == 'no':
+                queryset = queryset.filter(Q(imagen__isnull=True) | Q(imagen=''))  # Sin imagen
+
             return queryset
         except Exception as e:
             raise Http404("Ocurrió un error al intentar buscar cursos.") from e
-        
-    def get_context_data(self, **kwargs):
-            try:
-                # Obtén el contexto base de la vista
-                context = super().get_context_data(**kwargs)
-                # Agrega el término de búsqueda al contexto
-                context['query'] = self.request.GET.get('q', '')
-                return context
-            except Exception as e:
-                # Maneja errores y muestra un mensaje en la consola para depuración
-                print(f"Error en get_context_data: {e}")
-                # Puedes agregar una clave en el contexto con un mensaje de error
-                context = {}
-                context['error'] = "Hubo un error al procesar los datos."
-                return context
-    
+            
 
 @method_decorator(decorators, name='dispatch')
 class CursoCreateView(CreateView):

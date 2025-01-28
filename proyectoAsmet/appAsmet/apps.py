@@ -6,3 +6,6 @@ class AppasmetConfig(AppConfig):
 
     def ready(self):
         import appAsmet.admin.admin
+
+class TeachersConfig(AppConfig):
+    name = 'appAsmet.teachers'

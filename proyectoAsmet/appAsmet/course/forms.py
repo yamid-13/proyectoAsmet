@@ -1,6 +1,8 @@
 from django import forms
 from appAsmet.models import Curso
 
+# Formulario para crear y editar cursos. Permite ingresar nombre, descripción, duración e imagen del curso.
+# Los campos incluyen widgets personalizados para mejorar la apariencia y la experiencia del usuario.
 class CursoForm(forms.ModelForm):
     class Meta:
         model = Curso

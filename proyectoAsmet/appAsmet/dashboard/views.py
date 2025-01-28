@@ -3,6 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.cache import cache_control
 from django.core.exceptions import PermissionDenied
 from appAsmet.models import CustomUser
+from appAsmet.models import Curso 
+
 
 @login_required
 @cache_control(no_cache=True, must_revalidate=True, no_store=True)
@@ -12,7 +14,6 @@ def dashboard(request):
     """
     if not request.user.is_staff and request.user.role != 'admin':
         raise PermissionDenied
-
     total_usuarios = CustomUser.objects.count()  # Total de usuarios registrados
     total_cursos = 5  # Reemplaza con tu lógica para contar cursos desde tu modelo
 
@@ -22,7 +23,6 @@ def dashboard(request):
     }
     return render(request, 'dashboard/dashboard.html', context)
 
-from appAsmet.models import Curso  # Asegúrate de importar tu modelo de cursos
 
 @login_required
 @cache_control(no_cache=True, must_revalidate=True, no_store=True)
@@ -32,10 +32,8 @@ def student_dashboard(request):
     """
     if request.user.role != 'student':
         return render(request, 'errors/403.html', status=403)  # Página de error si no es estudiante
-
     # Lógica para mostrar los cursos disponibles desde el modelo
     available_courses = Curso.objects.all()
-
     context = {
         'available_courses': available_courses,
     }

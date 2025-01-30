@@ -1,0 +1,9 @@
+<!-- templates/teachers/pre_registration_success.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>¡Preinscripción Enviada Exitosamente!</h2>
+  <p>Su solicitud de preinscripción ha sido enviada. Un administrador revisará su información.</p>
+  <p>Recibirá una notificación cuando su solicitud sea procesada.</p>
+  <a href="{% url 'auth:login' %}">Volver al inicio de sesión</a>
+{% endblock %}

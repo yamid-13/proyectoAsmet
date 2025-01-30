@@ -29,7 +29,7 @@ class CustomUser(AbstractUser):
         ('teacher', 'Profesor'),
         ('student', 'Estudiante'),
     ]
-    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='user')
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES)
 
     def is_admin(self):
         return self.role == 'admin'

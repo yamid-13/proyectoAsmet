@@ -1,0 +1,26 @@
+<!-- appAsmet/templates/dashboard/aprobar_docentes.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Revisión de Solicitud del Docente</h1>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>{{ solicitud.teacher.user.first_name }} {{ solicitud.teacher.user.last_name }}</h3>
+      <p>Curso solicitado: {{ solicitud.course.name }}</p>
+    </div>
+    <div class="card-body">
+      <p><strong>Estado Actual:</strong> {{ solicitud.get_status_display }}</p>
+      <p><strong>Descripción de la solicitud:</strong></p>
+      <p>{{ solicitud.description }}</p>
+    </div>
+    <div class="card-footer">
+      <form method="POST">
+        {% csrf_token %}
+        <button type="submit" name="action" value="approve" class="btn btn-success">Aprobar</button>
+        <button type="submit" name="action" value="reject" class="btn btn-danger">Rechazar</button>
+      </form>
+    </div>
+  </div>
+
+{% endblock %}

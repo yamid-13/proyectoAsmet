@@ -1,20 +1,10 @@
-<!-- appAsmet/templates/teachers/teacher_list.html -->
+{% extends 'base.html' %}
 
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Listado de Profesores</title>
-</head>
-<body>
-    <h1>Lista de Profesores</h1>
-    <!-- Aquí puedes recorrer la lista de profesores -->
-    <ul>
-        {% for teacher in teachers %}
-            <li>{{ teacher.name }}</li> <!-- Ajusta según tus datos -->
-        {% endfor %}
-    </ul>
-</body>
-</html>
-
+{% block content %}
+  <h1>Lista de Profesores</h1>
+  <ul>
+    {% for teacher in teachers %}
+      <li><a href="{% url 'teacher_detail' teacher.pk %}">{{ teacher.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}

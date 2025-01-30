@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Formulario de Preinscripción de Docente</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enviar solicitud</button>
+  </form>
+
+  <p>Una vez enviado, su solicitud será revisada por un administrador.</p>
+{% endblock %}

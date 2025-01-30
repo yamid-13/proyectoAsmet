@@ -71,6 +71,16 @@ class CursoListView(ListView):
             print(f"Error al filtrar o ordenar los cursos: {e}")
             raise Http404("Ocurrió un error al intentar buscar cursos.") from e
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Pasar los filtros actuales al contexto
+        context['query'] = self.request.GET.get('q', '').strip()
+        context['duracion_min'] = self.request.GET.get('duracion_min', '').strip()
+        context['duracion_max'] = self.request.GET.get('duracion_max', '').strip()
+        context['con_imagen'] = self.request.GET.get('con_imagen', '').strip()
+        context['orden'] = self.request.GET.get('orden', '').strip()
+        return context
+
 # Vista para crear un nuevo curso.
 @method_decorator(decorators, name='dispatch')
 class CursoCreateView(CreateView):

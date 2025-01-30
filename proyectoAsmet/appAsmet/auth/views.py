@@ -29,9 +29,11 @@ def user_login(request):
                     
                     # Redirección basada en el rol del usuario
                     if user.role == 'student':
-                        return redirect('dashboard:student_dashboard')
+                        return redirect('dashboard:student_dashboard') # Cambia esta URL por la que corresponda
+                    elif user.role == 'teacher':
+                        return redirect('teachers:teacher_list') # Redirige a la lista de profesores
                     elif user.is_staff or user.role == 'admin':
-                        return redirect('dashboard:dashboard')
+                        return redirect('dashboard:dashboard') # Cambia esta URL por la que corresponda
                     else:
                         messages.error(request, 'No tienes acceso a esta plataforma.')
                         return redirect('auth:login')

@@ -5,8 +5,8 @@
 
     <!-- Sidebar -->
     <div class="w-64 bg-blue-600 text-white flex flex-col">
-        <i class="fa-solid fa-user-tie py-10 p-20 "></i>
-        <h1 class=" text-2xl font-bold mb-4 p-10 py-10">{{ request.user.first_name|default:request.user.username }}</h1></i>
+        <i class="fa-solid fa-user-tie py-10 p-20"></i>
+        <h1 class="text-2xl font-bold mb-4 p-10 py-10">{{ request.user.first_name|default:request.user.username }}</h1>
     </div>
 
     <!-- Main Content -->
@@ -49,7 +49,25 @@
                 </div>
             </div>
 
-            <!-- Card 3: Configuraciones -->
+            <!-- Card 3: Solicitudes de Profesores -->
+            <div class="bg-white p-6 rounded-lg shadow flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold">Solicitudes de Profesores</h2>
+                    <p class="text-gray-600">{{ total_solicitudes_pendientes }}</p>
+                </div>
+                <div class="text-blue-600">
+                    <i class="fas fa-user-graduate fa-2x"></i>
+                </div>
+                <div class="text-yellow-600">
+                    <button type="submit">  
+                        <a href="{% url 'dashboard:docentes_solicitudes' %}" class="text-yellow-600">
+                            <i class="fa-solid fa-eye fa-2x"></i>
+                        </a>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4: Configuraciones -->
             <div class="bg-white p-6 rounded-lg shadow flex items-center justify-between">
                 <div>
                     <h2 class="text-xl font-bold">Configuraciones</h2>
@@ -71,5 +89,3 @@
     }
 </script>
 {% endblock %}
-
-

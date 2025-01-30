@@ -11,6 +11,7 @@ from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.contrib import messages
 
+
 # Vista de Dashboard
 @login_required
 @cache_control(no_cache=True, must_revalidate=True, no_store=True)

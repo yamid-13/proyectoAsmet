@@ -1,28 +1,38 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from .forms import TeacherPreRegistrationForm
+from django.views.generic import CreateView, TemplateView
+from .forms import TeacherPreRegistrationForm  # Importa el formulario aquí
+from django.urls import reverse_lazy
+from appAsmet.teachers.models import TeacherPreRegistration
 
-def teacher_pre_registration(request):
+class TeacherPreRegistrationView(CreateView):
     """
     Vista para el formulario de preinscripción de docentes.
     """
-    if request.method == 'POST':
-        form = TeacherPreRegistrationForm(request.POST, request.FILES)
-        if form.is_valid():
-            # Guardar los datos del formulario
-            form.save()
-            messages.success(request, '¡Tu preinscripción fue exitosa! El administrador revisará tu solicitud.')
-            return redirect('teachers:pre_registration_success')  # Redirige a una página de éxito
-        else:
-            messages.error(request, 'Hubo un error con tu preinscripción. Por favor, revisa los campos.')
+    model = TeacherPreRegistration
+    form_class = TeacherPreRegistrationForm
+    template_name = 'teachers/pre_registrations.html'
+    success_url = reverse_lazy('teachers:pre_registration_success')
 
-    else:
-        form = TeacherPreRegistrationForm()
+    def form_valid(self, form):
+        """
+        Método que se ejecuta cuando el formulario es válido.
+        """
+        messages.success(self.request, '¡Tu preinscripción fue exitosa! El administrador revisará tu solicitud.')
+        return super().form_valid(form)
 
-    return render(request, 'teachers/pre_registrations.html', {'form': form})
+    def form_invalid(self, form):
+        """
+        Método que se ejecuta cuando el formulario es inválido.
+        """
+        # Imprimir errores del formulario en la consola para depuración
+        print("Errores del formulario:", form.errors)
+        messages.error(self.request, 'Hubo un error con tu preinscripción. Por favor, revisa los campos.')
+        return super().form_invalid(form)
 
-def pre_registration_success(request):
+
+class PreRegistrationSuccessView(TemplateView):
     """
     Vista para la página de éxito después de la preinscripción.
     """
-    return render(request, 'teachers/pre-registrations_success.html')
+    template_name = 'teachers/pre-registrations_success.html'

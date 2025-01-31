@@ -1,13 +1,91 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
 {% block content %}
-  <h2>Formulario de Preinscripción de Docente</h2>
+  <div class="max-w-4xl mx-auto my-8 p-6 bg-white shadow-md rounded-lg">
+    <h2 class="text-2xl font-semibold text-center mb-6">Formulario de Preinscripción para Docentes</h2>
 
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Enviar solicitud</button>
-  </form>
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
+      {% csrf_token %}
 
-  <p>Una vez enviado, su solicitud será revisada por un administrador.</p>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+            <label for="id_image" class="block text-sm font-medium text-gray-700">Imagen del Docente (Opcional)</label>
+            {{ form.image }}
+        </div>
+    </div>
+      
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="id_first_name" class="block text-sm font-medium text-gray-700">Nombre</label>
+          {{ form.first_name }}
+        </div>
+        <div>
+          <label for="id_last_name" class="block text-sm font-medium text-gray-700">Apellido</label>
+          {{ form.last_name }}
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="id_email" class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+          {{ form.email }}
+        </div>
+        <div>
+          <label for="id_specialty" class="block text-sm font-medium text-gray-700">Especialidad</label>
+          {{ form.specialty }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <label for="id_experience" class="block text-sm font-medium text-gray-700">Experiencia</label>
+          {{ form.experience }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="id_documents" class="block text-sm font-medium text-gray-700">Documentos (Opcional)</label>
+          {{ form.documents }}
+        </div>
+        <div>
+          <label for="id_course_name" class="block text-sm font-medium text-gray-700">Nombre del Curso</label>
+          {{ form.course_name }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <label for="id_course_description" class="block text-sm font-medium text-gray-700">Descripción del Curso</label>
+          {{ form.course_description }}
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none">Enviar</button>
+      </div>
+
+      <div class="mb-4">
+        <label for="id_students_needed" class="block text-sm font-medium text-gray-700">Estudiantes Necesarios</label>
+        {{ form.students_needed }}
+        {% if form.students_needed.errors %}
+            <div class="text-red-500 text-sm mt-1">
+                {{ form.students_needed.errors }}
+            </div>
+        {% endif %}
+    </div>
+    </form>
+
+    {% if messages %}
+      <div class="mt-4">
+        <ul class="bg-green-100 text-green-700 p-4 rounded-md">
+          {% for message in messages %}
+            <li class="mb-2">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
 {% endblock %}
+
+

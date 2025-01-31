@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Rechazar Docente</h1>
+    
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-xl font-semibold">Detalles del Docente</h2>
+      <p><strong>Nombre:</strong> {{ teacher_pre_registration.first_name }} {{ teacher_pre_registration.last_name }}</p>
+      <p><strong>Email:</strong> {{ teacher_pre_registration.email }}</p>
+      <p><strong>Especialidad:</strong> {{ teacher_pre_registration.specialty }}</p>
+      <p><strong>Curso Propuesto:</strong> {{ teacher_pre_registration.course_name }}</p>
+      <p><strong>Descripción del Curso:</strong> {{ teacher_pre_registration.course_description }}</p>
+      <p><strong>Estudiantes Necesarios:</strong> {{ teacher_pre_registration.students_needed }}</p>
+      <p><strong>Jornada:</strong> {{ teacher_pre_registration.schedule }}</p>
+
+      <p><strong>Imagen:</strong> 
+        {% if teacher_pre_registration.image %}
+          <img src="{{ teacher_pre_registration.image.url }}" alt="Imagen del docente" class="w-32 h-32 object-cover rounded-full">
+        {% else %}
+          <span>No hay imagen disponible</span>
+        {% endif %}
+      </p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 transition">
+          Rechazar
+        </button>
+      </form>
+
+      <a href="{% url 'dashboard:docentes_solicitudes' %}" class="mt-4 inline-block text-blue-500 hover:underline">Volver a las solicitudes</a>
+    </div>
+  </div>
+{% endblock %}

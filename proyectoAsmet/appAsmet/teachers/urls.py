@@ -1,9 +1,12 @@
 from django.urls import path
 from . import views
 
-app_name = 'teacher'
+app_name = 'teachers'
 
 urlpatterns = [
-    path('pre-registration/', views.teacher_pre_registration, name='teacher_pre_registration'),
-    path('pre-registration/success/', views.pre_registration_success, name='pre_registration_success'),
+    # Ruta para la preinscripción de docentes
+    path('pre-inscripcion/', views.TeacherPreRegistrationView.as_view(), name='teacher_pre_registration'),
+
+    # Ruta para la página de éxito de la preinscripción
+    path('pre-inscripcion-exito/', views.PreRegistrationSuccessView.as_view(), name='pre_registration_success'),
 ]

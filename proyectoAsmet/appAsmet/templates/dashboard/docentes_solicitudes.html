@@ -1,35 +1,86 @@
-<!-- appAsmet/templates/dashboard/docentes_solicitudes.html -->
 {% extends 'base.html' %}
 
 {% block content %}
-  <h1>Solicitudes de Docentes</h1>
+  <div class="container mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Solicitudes de Docentes</h1>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Nombre del Docente</th>
-        <th>Curso Solicitado</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for solicitud in solicitudes %}
-        <tr>
-          <td>{{ solicitud.teacher.user.first_name }} {{ solicitud.teacher.user.last_name }}</td>
-          <td>{{ solicitud.course.name }}</td>
-          <td>{{ solicitud.get_status_display }}</td>
-          <td>
-            {% if solicitud.status == 'pendiente' %}
-              <a href="{% url 'approve_solicitud' solicitud.id %}" class="btn btn-success">Aprobar</a>
-              <a href="{% url 'reject_solicitud' solicitud.id %}" class="btn btn-danger">Rechazar</a>
-            {% else %}
-              <span class="badge badge-secondary">{{ solicitud.get_status_display }}</span>
-            {% endif %}
-          </td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  
+    <div class="overflow-x-auto">
+      <table class="min-w-full table-auto bg-white border border-gray-300 rounded-lg shadow-md">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Imagen</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Nombre del Docente</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Correo Electrónico</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Especialidad</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Experiencia</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Curso a Dictar</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Cantidad de Estudiantes</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Jornada</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Estado</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for solicitud in solicitudes_docentes %}
+            <tr class="border-t">
+              <!-- Imagen del docente -->
+              <td class="py-2 px-4 text-sm text-gray-800">
+                {% if solicitud.image %}
+                  <img src="{{ solicitud.image.url }}" alt="Imagen de {{ solicitud.first_name }}" class="w-12 h-12 object-cover rounded-full">
+                {% else %}
+                  <span class="text-gray-400">Sin imagen</span>
+                {% endif %}
+              </td>
+
+              <!-- Nombre del docente -->
+              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.first_name }} {{ solicitud.last_name }}</td>
+
+              <!-- Correo electrónico -->
+              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.email }}</td>
+
+              <!-- Especialidad -->
+              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.specialty }}</td>
+
+              <!-- Experiencia -->
+              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.experience }}</td>
+
+              <!-- Curso a dictar -->
+              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.course_name }}</td>
+
+              <!-- Cantidad de estudiantes necesarios -->
+              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.students_needed }}</td>
+
+              <!-- Jornada -->
+              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.schedule }}</td>
+
+              <!-- Estado -->
+              <td class="py-2 px-4">
+                {% if solicitud.is_approved == False %}
+                  <span class="bg-yellow-500 text-white py-1 px-3 rounded">Pendiente</span>
+                {% else %}
+                  <span class="bg-green-500 text-white py-1 px-3 rounded">Aprobado</span>
+                {% endif %}
+              </td>
+
+              <!-- Acciones -->
+              <td class="py-2 px-4">
+                {% if solicitud.is_approved == False %}
+                  <div class="flex space-x-2">
+                    <a href="{% url 'dashboard:approve_teacher' solicitud.id %}" class="bg-green-500 text-white py-1 px-3 rounded hover:bg-green-600 transition">Aprobar</a>
+                    <a href="{% url 'dashboard:reject_teacher' solicitud.id %}" class="bg-red-500 text-white py-1 px-3 rounded hover:bg-red-600 transition">Rechazar</a>
+                  </div>
+                {% else %}
+                  <span class="bg-gray-400 text-white py-1 px-3 rounded">Ninguna acción disponible</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="10" class="text-center py-4 text-sm text-gray-500">No hay solicitudes pendientes de aprobación.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
 {% endblock %}

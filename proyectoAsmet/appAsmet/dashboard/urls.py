@@ -4,20 +4,26 @@ from . import views
 app_name = 'dashboard'
 
 urlpatterns = [
-    # Ruta para el dashboard general (requiere login)
-    path('dashboard/', views.dashboard, name='dashboard'),
+    # Ruta para el Dashboard general (requiere login)
+    path('dashboard/', views.DashboardView.as_view(), name='dashboard'),
 
-    # Ruta para el dashboard específico de estudiantes
-    path('student-dashboard/', views.student_dashboard, name='student_dashboard'),
-    
+    # Ruta para el Dashboard específico de estudiantes
+    path('student-dashboard/', views.StudentDashboardView.as_view(), name='student_dashboard'),
+
+    # Ruta para ver las solicitudes de docentes
     path('docentes_solicitudes/', views.DocenteSolicitudListView.as_view(), name='docentes_solicitudes'),
-    
-    path('aprobar_docente/<int:pk>/', views.DocenteDetailView.as_view(), name='aprobar_docente'),
-    
-    path('teacher-registration-requests/', views.teacher_registration_requests, name='teacher_registration_requests'),
-    
-    path('approve-teacher/<int:teacher_id>/', views.approve_teacher, name='approve_teacher'),
-    
-    path('reject-teacher/<int:teacher_id>/', views.reject_teacher, name='reject_teacher'),
 
+    # Ruta para aprobar o ver el detalle de un docente
+    path('aprobar_docente/<int:pk>/', views.DocenteDetailView.as_view(), name='aprobar_docente'),
+
+    # Ruta para ver las solicitudes de registro de docentes pendientes (solo para admin)
+    path('teacher-registration-requests/', views.TeacherRegistrationRequestsView.as_view(), name='teacher_registration_requests'),
+    
+    # Ruta para aprobar a un docente específico
+    path('approve-teacher/<int:pk>/', views.ApproveTeacherView.as_view(), name='approve_teacher'),
+    
+    # Ruta para rechazar a un docente específico
+    path('reject-teacher/<int:pk>/', views.RejectTeacherView.as_view(), name='reject_teacher'),
+
+    
 ]

@@ -14,7 +14,6 @@ from appAsmet.teachers.models import TeacherPreRegistration, CursosTeacher
 from django.contrib.auth import get_user_model
 
 
-
 # Vista basada en clase para el Dashboard
 class DashboardView(ListView):
     """

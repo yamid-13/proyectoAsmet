@@ -7,13 +7,7 @@
     <form method="POST" enctype="multipart/form-data" class="space-y-4">
       {% csrf_token %}
 
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-            <label for="id_image" class="block text-sm font-medium text-gray-700">Imagen del Docente (Opcional)</label>
-            {{ form.image }}
-        </div>
-    </div>
-      
+      <!-- Nombre y Apellido -->
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label for="id_first_name" class="block text-sm font-medium text-gray-700">Nombre</label>
@@ -24,7 +18,8 @@
           {{ form.last_name }}
         </div>
       </div>
-      
+
+      <!-- Correo electrónico y Especialidad -->
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label for="id_email" class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
@@ -36,6 +31,7 @@
         </div>
       </div>
 
+      <!-- Experiencia -->
       <div class="grid grid-cols-1 gap-4">
         <div>
           <label for="id_experience" class="block text-sm font-medium text-gray-700">Experiencia</label>
@@ -43,9 +39,10 @@
         </div>
       </div>
 
+      <!-- Documentos y Nombre del Curso -->
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label for="id_documents" class="block text-sm font-medium text-gray-700">Documentos (Opcional)</label>
+          <label for="id_documents" class="block text-sm font-medium text-gray-700">Documentos</label>
           {{ form.documents }}
         </div>
         <div>
@@ -54,6 +51,7 @@
         </div>
       </div>
 
+      <!-- Descripción del curso -->
       <div class="grid grid-cols-1 gap-4">
         <div>
           <label for="id_course_description" class="block text-sm font-medium text-gray-700">Descripción del Curso</label>
@@ -61,21 +59,40 @@
         </div>
       </div>
 
-      <div class="flex justify-center">
-        <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none">Enviar</button>
-      </div>
-
+      <!-- Estudiantes necesarios -->
       <div class="mb-4">
         <label for="id_students_needed" class="block text-sm font-medium text-gray-700">Estudiantes Necesarios</label>
         {{ form.students_needed }}
         {% if form.students_needed.errors %}
-            <div class="text-red-500 text-sm mt-1">
-                {{ form.students_needed.errors }}
-            </div>
+          <div class="text-red-500 text-sm mt-1">
+            {{ form.students_needed.errors }}
+          </div>
         {% endif %}
+      </div>
+
+      <!-- Jornada -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="id_schedule" class="block text-sm font-medium text-gray-700">Jornada</label>
+          {{ form.schedule }}
+        </div>
+      </div>
+
+      <!-- Imagen del Curso -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+            <label for="id_course_image" class="block text-sm font-medium text-gray-700">Imagen del Curso</label>
+            {{ form.course_image }}
+        </div>
     </div>
+    
+      <!-- Botón de envío -->
+      <div class="flex justify-center">
+        <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none">Enviar</button>
+      </div>
     </form>
 
+    <!-- Mensajes de éxito o error -->
     {% if messages %}
       <div class="mt-4">
         <ul class="bg-green-100 text-green-700 p-4 rounded-md">
@@ -87,5 +104,3 @@
     {% endif %}
   </div>
 {% endblock %}
-
-

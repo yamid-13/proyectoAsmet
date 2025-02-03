@@ -10,7 +10,7 @@ from appAsmet.teachers.models import Teacher
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.contrib import messages
-from appAsmet.teachers.models import TeacherPreRegistration, CursosTeacher
+from appAsmet.teachers.models import TeacherPreRegistration, Teacher, CursosTeacher
 from django.contrib.auth import get_user_model
 
 
@@ -34,6 +34,7 @@ class DashboardView(ListView):
         context['total_docentes_solicitudes'] = total_docentes_solicitudes
         return context
 
+
 # Vista basada en clase para el Dashboard de Estudiantes
 class StudentDashboardView(ListView):
     """
@@ -47,6 +48,7 @@ class StudentDashboardView(ListView):
         if self.request.user.role != 'student':
             return render(self.request, 'errors/403.html', status=403) # Página de error si no es estudiante
         return CursosTeacher.objects.all()
+
 
 # Vista basada en clase para las Solicitudes de Docentes
 class DocenteSolicitudListView(ListView):
@@ -62,6 +64,7 @@ class DocenteSolicitudListView(ListView):
         if not self.request.user.is_staff and self.request.user.role != 'admin':
             raise PermissionDenied
         return super().get_queryset()
+     
 
 # Vista basada en clase para los detalles y la aprobación de un docente
 class DocenteDetailView(DetailView):
@@ -110,56 +113,6 @@ class TeacherRegistrationRequestsView(ListView):
             raise PermissionDenied
         return Teacher.objects.filter(is_approved=False)
 
-from django.shortcuts import render, redirect
-from django.views.generic import ListView, DetailView
-from django.core.exceptions import PermissionDenied
-from django.http import HttpResponseRedirect
-from django.urls import reverse
-from django.contrib import messages
-from appAsmet.models import Curso, CustomUser
-from appAsmet.teachers.models import Teacher, TeacherPreRegistration
-
-# Vista para el Dashboard general
-class DashboardView(ListView):
-    model = CustomUser
-    template_name = 'dashboard/dashboard.html'
-    context_object_name = 'total_usuarios'
-   
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        if not self.request.user.is_staff and self.request.user.role != 'admin':
-            raise PermissionDenied
-        total_cursos = Curso.objects.count()
-        total_docentes_solicitudes = TeacherPreRegistration.objects.filter(is_approved=False).count()
-
-
-        context['total_cursos'] = total_cursos
-        context['total_docentes_solicitudes'] = total_docentes_solicitudes
-        return context
-# Vista para el Dashboard de Estudiantes
-class StudentDashboardView(ListView):
-    model = Curso
-    template_name = 'dashboard/student_dashboard.html'
-    context_object_name = 'available_courses'
-
-    def get_queryset(self):
-        if self.request.user.role != 'student':
-            return render(self.request, 'errors/403.html', status=403)
-        # Filtrar cursos asociados a docentes aprobados
-        return CursosTeacher.objects.filter(teacher__is_approved=True)
-
-# Vista para listar las solicitudes de docentes pendientes de aprobación
-class DocenteSolicitudListView(ListView):
-    model = TeacherPreRegistration
-    template_name = 'dashboard/docentes_solicitudes.html'
-    context_object_name = 'solicitudes_docentes'
-    queryset = TeacherPreRegistration.objects.filter(is_approved=False)
-
-    def get_queryset(self):
-        if not self.request.user.is_staff and self.request.user.role != 'admin':
-            raise PermissionDenied
-        return super().get_queryset()
-
 # Vista para aprobar un docente
 class ApproveTeacherView(DetailView):
     model = TeacherPreRegistration
@@ -194,7 +147,7 @@ class ApproveTeacherView(DetailView):
             course_name=teacher_pre_registration.course_name,
             course_description=teacher_pre_registration.course_description,
             is_approved=True,
-            image=teacher_pre_registration.image
+            course_image=teacher_pre_registration.course_image
         )
 
         # Crear el curso basado en la solicitud del docente
@@ -210,7 +163,7 @@ class ApproveTeacherView(DetailView):
         teacher_pre_registration.save()
 
         messages.success(request, 'El docente ha sido aprobado y su curso ya está disponible para los estudiantes.')
-        return HttpResponseRedirect(reverse('dashboard:student_dashboard'))
+        return HttpResponseRedirect(reverse('dashboard:docentes_solicitudes'))
 
 
 # Vista para rechazar un docente

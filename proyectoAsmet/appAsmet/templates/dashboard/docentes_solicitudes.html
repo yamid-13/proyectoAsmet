@@ -8,7 +8,7 @@
       <table class="min-w-full table-auto bg-white border border-gray-300 rounded-lg shadow-md">
         <thead>
           <tr class="bg-gray-100">
-            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Imagen</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Imagen del Curso</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Nombre del Docente</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Correo Electrónico</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Especialidad</th>
@@ -20,13 +20,14 @@
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Acciones</th>
           </tr>
         </thead>
+
         <tbody>
           {% for solicitud in solicitudes_docentes %}
             <tr class="border-t">
-              <!-- Imagen del docente -->
+              <!-- Imagen del curso -->
               <td class="py-2 px-4 text-sm text-gray-800">
-                {% if solicitud.image %}
-                  <img src="{{ solicitud.image.url }}" alt="Imagen de {{ solicitud.first_name }}" class="w-12 h-12 object-cover rounded-full">
+                {% if solicitud.course_image %}
+                  <img src="{{ solicitud.course_image.url }}" alt="Imagen del curso" class="w-12 h-12 object-cover rounded" />
                 {% else %}
                   <span class="text-gray-400">Sin imagen</span>
                 {% endif %}

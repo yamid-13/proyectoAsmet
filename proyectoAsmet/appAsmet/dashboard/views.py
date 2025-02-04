@@ -12,7 +12,12 @@ from django.urls import reverse
 from django.contrib import messages
 from appAsmet.teachers.models import TeacherPreRegistration, Teacher, CursosTeacher
 from django.contrib.auth import get_user_model
+from django.views.generic import ListView
+from django.db.models import Q
+from django.utils.dateparse import parse_date
+from django.core.paginator import Paginator
 
+decorators = [login_required, cache_control(no_cache=True, must_revalidate=True, no_store=True)]
 
 # Vista basada en clase para el Dashboard
 class DashboardView(ListView):
@@ -27,9 +32,10 @@ class DashboardView(ListView):
         context = super().get_context_data(**kwargs)
         if not self.request.user.is_staff and self.request.user.role != 'admin':
             raise PermissionDenied
-        total_cursos = Curso.objects.count() # Contamos los cursos desde el modelo Curso
-        total_docentes_solicitudes = Teacher.objects.filter(is_approved=False).count() # Docentes pendientes de aprobación
-
+        total_usuarios = CustomUser.objects.count()
+        total_cursos = CustomUser.objects.count() # Contamos los cursos desde el modelo Curso
+        total_docentes_solicitudes = TeacherPreRegistration.objects.filter(is_approved=False).count() # Docentes pendientes de aprobación
+        context['total_usuarios'] = total_usuarios
         context['total_cursos'] = total_cursos
         context['total_docentes_solicitudes'] = total_docentes_solicitudes
         return context
@@ -40,9 +46,10 @@ class StudentDashboardView(ListView):
     """
     Vista para el Dashboard específico para estudiantes.
     """
-    model = Curso
+    model = CursosTeacher
     template_name = 'dashboard/student_dashboard.html'
     context_object_name = 'available_courses'
+
 
     def get_queryset(self):
         if self.request.user.role != 'student':
@@ -64,7 +71,7 @@ class DocenteSolicitudListView(ListView):
         if not self.request.user.is_staff and self.request.user.role != 'admin':
             raise PermissionDenied
         return super().get_queryset()
-     
+        
 
 # Vista basada en clase para los detalles y la aprobación de un docente
 class DocenteDetailView(DetailView):
@@ -82,22 +89,19 @@ class DocenteDetailView(DetailView):
 
     def post(self, request, *args, **kwargs):
         docente = self.get_object()
-        
         # Verificar si ya está aprobado
         if docente.is_approved:
             messages.error(request, 'Este docente ya ha sido aprobado.')
             return redirect('dashboard:docentes_solicitudes')
-
         docente.is_approved = True
         docente.save()
-
         # Lógica para asignar un curso al docente aprobado
         curso_asignado = Curso.objects.first() # Asigna el primer curso disponible
         docente.curso_asignado = curso_asignado
         docente.save()
-
         messages.success(request, 'El docente ha sido aprobado exitosamente.')
         return redirect('dashboard:docentes_solicitudes')
+    
 
 # Vista basada en clase para las solicitudes de registro de docentes pendientes
 class TeacherRegistrationRequestsView(ListView):
@@ -112,6 +116,7 @@ class TeacherRegistrationRequestsView(ListView):
         if not self.request.user.is_staff and self.request.user.role != 'admin':
             raise PermissionDenied
         return Teacher.objects.filter(is_approved=False)
+
 
 # Vista para aprobar un docente
 class ApproveTeacherView(DetailView):
@@ -156,7 +161,8 @@ class ApproveTeacherView(DetailView):
             description=teacher_pre_registration.course_description,
             teacher=teacher,
             students_required=teacher_pre_registration.students_needed,
-            schedule=teacher_pre_registration.schedule
+            schedule=teacher_pre_registration.schedule,
+            course_image=teacher_pre_registration.course_image
         )
 
         teacher_pre_registration.is_approved = True
@@ -184,4 +190,61 @@ class RejectTeacherView(DetailView):
 
         messages.success(request, 'La solicitud de inscripción ha sido rechazada.')
         return HttpResponseRedirect(reverse('dashboard:docentes_solicitudes'))
+
+
+
+class HistorialSolicitudesView(ListView):
+    """
+    Vista para ver el historial de solicitudes aprobadas y rechazadas de los docentes  (solo para admin).
+    """
+    model = TeacherPreRegistration
+    template_name = 'dashboard/historial_solicitudes.html'
+    context_object_name = 'solicitudes'
+    
+
+    def get_queryset(self):
+        queryset = TeacherPreRegistration.objects.all()
+
+        # Filtros existentes
+        estado = self.request.GET.get('estado')
+        nombre = self.request.GET.get('nombre')
+        especialidad = self.request.GET.get('especialidad')
+
+        if estado == 'aprobado':
+            queryset = queryset.filter(is_approved=True)
+        elif estado == 'rechazado':
+            queryset = queryset.filter(is_approved=False)
+
+        if nombre:
+            queryset = queryset.filter(first_name__icontains=nombre) | queryset.filter(last_name__icontains=nombre)
+
+        if especialidad:
+            queryset = queryset.filter(specialty__icontains=especialidad)
+
+        email = self.request.GET.get('email')
+        fecha_inicio = self.request.GET.get('fecha_inicio')
+        fecha_fin = self.request.GET.get('fecha_fin')
+        ordenar_por = self.request.GET.get('ordenar_por')
+
+        if email:
+            queryset = queryset.filter(email__icontains=email)
+
+        if fecha_inicio:
+            fecha_inicio = parse_date(fecha_inicio)
+            if fecha_inicio:
+                queryset = queryset.filter(created_at__date__gte=fecha_inicio)
+
+        if fecha_fin:
+            fecha_fin = parse_date(fecha_fin)
+            if fecha_fin:
+                queryset = queryset.filter(created_at__date__lte=fecha_fin)
+
+        # Ordenar por fecha
+        if ordenar_por == 'reciente':
+            queryset = queryset.order_by('-created_at')
+        elif ordenar_por == 'antiguo':
+            queryset = queryset.order_by('created_at')
+
+        return queryset
+    
 

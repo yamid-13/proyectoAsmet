@@ -21,8 +21,8 @@
             {% for course in available_courses %}
               <div class="bg-white shadow-md rounded-lg overflow-hidden">
                 <!-- Imagen del curso -->
-                {% if course.image %}
-                  <img src="{{ course.image.url }}" alt="{{ course.name }}" class="w-full h-40 object-cover" />
+                {% if course.course_image %}
+                  <img src="{{ course.course_image.url }}" alt="{{ course.name }}" class="w-full h-40 object-cover" />
                 {% else %}
                   <div class="w-full h-40 bg-gray-200 flex items-center justify-center text-gray-500">
                     Sin imagen

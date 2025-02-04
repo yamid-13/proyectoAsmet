@@ -1,41 +1,43 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <div class="container mx-auto p-6">
-    <h1 class="text-2xl font-bold mb-4">Aprobar Docente</h1>
+  <div class="max-w-3xl mx-auto p-6">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Aprobar Docente</h1>
     
-    <div class="bg-white p-6 rounded-lg shadow-md">
-      <h2 class="text-xl font-semibold mb-4">Detalles del Docente</h2>
+    <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+      <h2 class="text-2xl font-semibold text-gray-700 mb-4">Detalles del Docente</h2>
       
       <!-- Detalles del Docente -->
-      <div class="space-y-4">
-        <p><strong>Nombre:</strong> {{ teacher_pre_registration.first_name }} {{ teacher_pre_registration.last_name }}</p>
-        <p><strong>Email:</strong> {{ teacher_pre_registration.email }}</p>
-        <p><strong>Especialidad:</strong> {{ teacher_pre_registration.specialty }}</p>
-        <p><strong>Curso Propuesto:</strong> {{ teacher_pre_registration.course_name }}</p>
-        <p><strong>Descripción del Curso:</strong> {{ teacher_pre_registration.course_description }}</p>
-        <p><strong>Estudiantes Necesarios:</strong> {{ teacher_pre_registration.students_needed }}</p>
-        <p><strong>Jornada:</strong> {{ teacher_pre_registration.schedule }}</p>
+      <div class="space-y-4 text-gray-600">
+        <p><strong class="font-medium text-gray-800">Nombre:</strong> {{ teacher_pre_registration.first_name }} {{ teacher_pre_registration.last_name }}</p>
+        <p><strong class="font-medium text-gray-800">Email:</strong> {{ teacher_pre_registration.email }}</p>
+        <p><strong class="font-medium text-gray-800">Especialidad:</strong> {{ teacher_pre_registration.specialty }}</p>
+        <p><strong class="font-medium text-gray-800">Curso Propuesto:</strong> {{ teacher_pre_registration.course_name }}</p>
+        <p><strong class="font-medium text-gray-800">Descripción del Curso:</strong> {{ teacher_pre_registration.course_description }}</p>
+        <p><strong class="font-medium text-gray-800">Estudiantes Necesarios:</strong> {{ teacher_pre_registration.students_needed }}</p>
+        <p><strong class="font-medium text-gray-800">Jornada:</strong> {{ teacher_pre_registration.schedule }}</p>
 
         <!-- Imagen del Docente -->
-        <p><strong>Imagen:</strong></p>
-        {% if teacher_pre_registration.image %}
-          <img src="{{ teacher_pre_registration.image.url }}" alt="Imagen del docente" class="w-32 h-32 object-cover rounded-full">
-        {% else %}
-          <span class="text-gray-500">No hay imagen disponible</span>
-        {% endif %}
+        <div class="flex flex-col items-center">
+          <p class="font-medium text-gray-800">Imagen:</p>
+          {% if teacher_pre_registration.course_image %}
+            <img src="{{ teacher_pre_registration.course_image.url }}" alt="Imagen del docente" class="w-32 h-32 object-cover rounded-full border border-gray-300 shadow-sm">
+          {% else %}
+            <span class="text-gray-500">No hay imagen disponible</span>
+          {% endif %}
+        </div>
       </div>
 
       <!-- Formulario de Aprobación -->
       <form method="POST" class="mt-6">
         {% csrf_token %}
-        <button type="submit" class="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition">
+        <button type="submit" class="w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition duration-300">
           Aprobar
         </button>
       </form>
 
       <!-- Enlace de Regreso -->
-      <div class="mt-4">
+      <div class="mt-4 text-center">
         <a href="{% url 'dashboard:docentes_solicitudes' %}" class="text-blue-500 hover:underline">
           Volver a las solicitudes
         </a>

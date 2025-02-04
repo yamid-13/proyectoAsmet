@@ -2,7 +2,15 @@
 
 {% block content %}
   <div class="container mx-auto p-6">
-    <h1 class="text-2xl font-bold mb-4">Solicitudes de Docentes</h1>
+    <h1 class="text-3xl font-bold mb-6 text-center">Solicitudes de Docentes</h1>
+
+    <div class="mb-4 flex justify-between">
+      <a href="{% url 'dashboard:dashboard' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded">
+          Atrás
+      </a>
+      <a href="{% url 'dashboard:historial_solicitudes' %}" class="btn btn-primary">Ver Historial</a>
+    </div>
+  
 
     <div class="overflow-x-auto">
       <table class="min-w-full table-auto bg-white border border-gray-300 rounded-lg shadow-md">

@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from .views import HistorialSolicitudesView
 
 app_name = 'dashboard'
 
@@ -24,6 +25,6 @@ urlpatterns = [
     
     # Ruta para rechazar a un docente específico
     path('reject-teacher/<int:pk>/', views.RejectTeacherView.as_view(), name='reject_teacher'),
-
     
+    path('historial-solicitudes/', HistorialSolicitudesView.as_view(), name='historial_solicitudes'),
 ]

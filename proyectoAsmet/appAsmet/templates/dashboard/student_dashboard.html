@@ -39,13 +39,21 @@
                     <strong>Estudiantes Requeridos:</strong> {{ course.students_required }}
                   </p>
                   <div class="mt-4">
-                    <a href="" class="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition">
-                      Ver
-                    </a>
+                    <a href="javascript:void(0);" 
+                    class="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition" 
+                    onclick="openModal(
+                        '{{ course.name }}', 
+                        '{% if course.course_image %}{{ course.course_image.url }}{% else %}/static/images/default.jpg{% endif %}',
+                        '{{ course.description }}',  
+                        '{{ course.teacher.full_name }}', 
+                        '{{ course.schedule }}', 
+                        '{{ course.students_required }}'
+                    )">
+                    Ver
+                 </a>
                   </div>
                 </div>
               </div>
-              
             {% endfor %}
           </div>
         {% else %}
@@ -55,4 +63,36 @@
       </div>
     </div>
   </div>
+
+   <!-- Modal -->
+   <div id="courseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+        <h2 class="text-xl font-bold mb-4" id="modalCourseName"></h2>
+        <img id="modalCourseImage" class="w-full h-40 object-cover rounded" src="" alt="">
+        <p class="text-sm text-gray-500 mt-2"><strong>Descripción:</strong> <span id="modalDescriptions"></span></p>
+        <p class="text-sm text-gray-500 mt-2"><strong>Profesor:</strong> <span id="modalTeacher"></span></p>
+        <p class="text-sm text-gray-500 mt-2"><strong>Horario:</strong> <span id="modalSchedule"></span></p>
+        <p class="text-sm text-gray-500 mt-2"><strong>Estudiantes Requeridos:</strong> <span id="modalStudents"></span></p>
+        <button onclick="closeModal()" class="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 transition w-full">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(name, imageUrl, description, teacher, schedule, students) {
+        document.getElementById("modalCourseName").innerText = name;
+        document.getElementById("modalCourseImage").src = imageUrl;
+        document.getElementById("modalDescriptions").innerText = description;
+        document.getElementById("modalTeacher").innerText = teacher;
+        document.getElementById("modalSchedule").innerText = schedule;
+        document.getElementById("modalStudents").innerText = students;
+    
+        document.getElementById("courseModal").classList.remove("hidden");
+        document.getElementById("courseModal").classList.add("flex");
+    }
+    
+    function closeModal() {
+        document.getElementById("courseModal").classList.add("hidden");
+    }
+    </script>
+
 {% endblock %}

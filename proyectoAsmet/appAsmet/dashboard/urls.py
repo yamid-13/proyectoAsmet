@@ -11,6 +11,8 @@ urlpatterns = [
     # Ruta para el Dashboard específico de estudiantes
     path('student-dashboard/', views.StudentDashboardView.as_view(), name='student_dashboard'),
 
+    path('teacher-dashboard/', views.TeachersDashboardView.as_view(), name='teacher_dashboard'),
+
     # Ruta para ver las solicitudes de docentes
     path('docentes_solicitudes/', views.DocenteSolicitudListView.as_view(), name='docentes_solicitudes'),
 
@@ -27,4 +29,5 @@ urlpatterns = [
     path('reject-teacher/<int:pk>/', views.RejectTeacherView.as_view(), name='reject_teacher'),
     
     path('historial-solicitudes/', HistorialSolicitudesView.as_view(), name='historial_solicitudes'),
+
 ]

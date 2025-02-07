@@ -16,6 +16,12 @@ from django.views.generic import ListView
 from django.db.models import Q
 from django.utils.dateparse import parse_date
 from django.core.paginator import Paginator
+from django.core.mail import send_mail
+from django.conf import settings
+from django.contrib.auth.mixins import LoginRequiredMixin
+import random
+import string
+
 
 decorators = [login_required, cache_control(no_cache=True, must_revalidate=True, no_store=True)]
 
@@ -33,7 +39,7 @@ class DashboardView(ListView):
         if not self.request.user.is_staff and self.request.user.role != 'admin':
             raise PermissionDenied
         total_usuarios = CustomUser.objects.count()
-        total_cursos = CustomUser.objects.count() # Contamos los cursos desde el modelo Curso
+        total_cursos = CursosTeacher.objects.count() # Contamos los cursos desde el modelo Curso
         total_docentes_solicitudes = TeacherPreRegistration.objects.filter(is_approved=False).count() # Docentes pendientes de aprobación
         context['total_usuarios'] = total_usuarios
         context['total_cursos'] = total_cursos
@@ -49,12 +55,29 @@ class StudentDashboardView(ListView):
     model = CursosTeacher
     template_name = 'dashboard/student_dashboard.html'
     context_object_name = 'available_courses'
-
-
+    
     def get_queryset(self):
         if self.request.user.role != 'student':
             return render(self.request, 'errors/403.html', status=403) # Página de error si no es estudiante
         return CursosTeacher.objects.all()
+
+
+# Vista basada en clase para el Dashboard de Teachers
+class TeachersDashboardView(LoginRequiredMixin, ListView):
+    """
+    Vista para el Dashboard específico para docentes.
+    """
+    model = Teacher
+    template_name = 'dashboard/teacher_dashboard.html'
+    context_object_name = 'approve_courses'
+
+    def get_queryset(self):
+        # Verificar si el usuario logueado es un docente
+        if self.request.user.role != 'teacher':
+            return HttpResponseForbidden("No tienes permiso para acceder a esta página.")
+
+        # Obtener solo el docente que corresponde al usuario autenticado
+        return Teacher.objects.filter(user=self.request.user)  
 
 
 # Vista basada en clase para las Solicitudes de Docentes
@@ -66,6 +89,7 @@ class DocenteSolicitudListView(ListView):
     template_name = 'dashboard/docentes_solicitudes.html'
     context_object_name = 'solicitudes_docentes'
     queryset = TeacherPreRegistration.objects.filter(is_approved=False)
+   
 
     def get_queryset(self):
         if not self.request.user.is_staff and self.request.user.role != 'admin':
@@ -118,32 +142,60 @@ class TeacherRegistrationRequestsView(ListView):
         return Teacher.objects.filter(is_approved=False)
 
 
-# Vista para aprobar un docente
 class ApproveTeacherView(DetailView):
+    """Vista para aprobar la preinscripción de un docente."""
+    
     model = TeacherPreRegistration
     template_name = 'dashboard/approve_teacher.html'
     context_object_name = 'teacher_pre_registration'
 
     def post(self, request, *args, **kwargs):
+        """Se maneja la lógica de aprobación del docente al recibir una solicitud POST."""
+
         teacher_pre_registration = self.get_object()
 
+        # Verificar si el docente ya ha sido aprobado
         if teacher_pre_registration.is_approved:
             messages.error(request, 'Este docente ya ha sido aprobado.')
             return HttpResponseRedirect(reverse('dashboard:docentes_solicitudes'))
 
-        # Si no hay un usuario asignado, crear uno automáticamente
+        # Si no hay un usuario asociado, se crea uno automáticamente
         if not teacher_pre_registration.user:
             User = get_user_model()
+
+            # Generar una contraseña aleatoria para el nuevo usuario
+            password = ''.join(random.choices(string.ascii_letters + string.digits, k=12))
+
+            # Crear el usuario
             user = User.objects.create_user(
-                username=teacher_pre_registration.email,  # Usar el email como nombre de usuario
+                username=teacher_pre_registration.email,
                 email=teacher_pre_registration.email,
-                password='password_temporal',  # Puedes generar una contraseña temporal
-                role='teacher'  # Asignar el rol de docente
+                password=password,  
+                role='teacher' # Asigna el rol de docente
             )
+
+            # Asociar el usuario creado a la preinscripción
             teacher_pre_registration.user = user
             teacher_pre_registration.save()
 
-        # Crear el docente aprobado
+            # Intentar enviar el correo con las credenciales al docente
+            try:
+                send_mail(
+                    subject="Tu cuenta ha sido aprobada",
+                    message=f"Hola {teacher_pre_registration.first_name},\n\n"
+                            f"Tu solicitud ha sido aprobada. Tus credenciales son:\n\n"
+                            f"Usuario: {teacher_pre_registration.email}\n"
+                            f"Contraseña: {password}\n\n"
+                            f"Saludos,\nEquipo de Administración",
+                    from_email=settings.EMAIL_HOST_USER,
+                    recipient_list=[teacher_pre_registration.email],
+                    fail_silently=False,
+                )
+                print("Correo enviado correctamente")
+            except Exception as e:
+                print(f"Error al enviar el correo: {e}")
+
+        # Crear el objeto Teacher basado en la preinscripción aprobada
         teacher = Teacher.objects.create(
             user=teacher_pre_registration.user,
             full_name=f"{teacher_pre_registration.first_name} {teacher_pre_registration.last_name}",
@@ -155,8 +207,8 @@ class ApproveTeacherView(DetailView):
             course_image=teacher_pre_registration.course_image
         )
 
-        # Crear el curso basado en la solicitud del docente
-        curso_asignado = CursosTeacher.objects.create(
+        # Crear el curso en CursosTeacher con la información de la solicitud
+        CursosTeacher.objects.create(
             name=teacher_pre_registration.course_name,
             description=teacher_pre_registration.course_description,
             teacher=teacher,
@@ -165,11 +217,13 @@ class ApproveTeacherView(DetailView):
             course_image=teacher_pre_registration.course_image
         )
 
+        # Marcar la solicitud como aprobada
         teacher_pre_registration.is_approved = True
         teacher_pre_registration.save()
 
-        messages.success(request, 'El docente ha sido aprobado y su curso ya está disponible para los estudiantes.')
-        return HttpResponseRedirect(reverse('dashboard:docentes_solicitudes'))
+        # Mensaje de éxito y redirección al historial de solicitudes
+        messages.success(request, f'El docente {teacher_pre_registration.first_name} ha sido aprobado y se le ha enviado un correo con sus credenciales.')
+        return redirect('dashboard:historial_solicitudes')
 
 
 # Vista para rechazar un docente
@@ -190,7 +244,6 @@ class RejectTeacherView(DetailView):
 
         messages.success(request, 'La solicitud de inscripción ha sido rechazada.')
         return HttpResponseRedirect(reverse('dashboard:docentes_solicitudes'))
-
 
 
 class HistorialSolicitudesView(ListView):
@@ -246,5 +299,3 @@ class HistorialSolicitudesView(ListView):
             queryset = queryset.order_by('created_at')
 
         return queryset
-    
-

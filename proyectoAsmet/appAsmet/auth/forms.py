@@ -4,7 +4,7 @@ from appAsmet.models import CustomUser
 
 # Formulario para inicio de sesión con campos 'username' y 'password'.
 class LoginForm(forms.Form):
-    username = forms.CharField()
+    email = forms.EmailField(label="Correo Electronico")
     password = forms.CharField(widget=forms.PasswordInput)
 
 

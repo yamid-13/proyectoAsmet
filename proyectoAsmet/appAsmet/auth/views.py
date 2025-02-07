@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.contrib.auth.views import (PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView)
 from django.urls import reverse_lazy
 from .forms import LoginForm, UserRegistrationForm
+from appAsmet.models import CustomUser
 
 
 # Vista para iniciar sesión
@@ -19,18 +20,25 @@ def user_login(request):
         form = LoginForm(request.POST)
         if form.is_valid():
             cd = form.cleaned_data
-            user = authenticate(request, username=cd['username'], password=cd['password'])
+            try:
+                user = CustomUser.objects.get(email=cd['email'])
+                user = authenticate(request, username=user.email, password=cd['password'])  # Autenticación con email
+            except CustomUser.DoesNotExist:
+                user = None
+
             if user:
                 if user.is_active:
                     login(request, user)
-                    
+
                     # Redirección basada en el rol del usuario
                     if user.role == 'student':
-                        return redirect('dashboard:student_dashboard') # Cambia esta URL por la que corresponda
+                        return redirect('dashboard:student_dashboard')
+
                     elif user.role == 'teacher':
-                        return redirect('teachers:teacher_list') # Redirige a la lista de profesores
+                        return redirect('dashboard:teacher_dashboard')
+
                     elif user.is_staff or user.role == 'admin':
-                        return redirect('dashboard:dashboard') # Cambia esta URL por la que corresponda
+                        return redirect('dashboard:dashboard')
                     else:
                         messages.error(request, 'No tienes acceso a esta plataforma.')
                         return redirect('auth:login')
@@ -42,7 +50,7 @@ def user_login(request):
             messages.error(request, "Por favor corrige los errores en el formulario.")
     else:
         form = LoginForm()
-    return render(request, 'auth/login.html', {'form': form})
+    return render(request, 'auth/login.html', {'form': form})   
 
 
 # Vista para cerrar sesión

@@ -72,7 +72,7 @@ WSGI_APPLICATION = 'proyectoAsmet.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'postgres',  # Nombre de tu base de datos
+        'NAME': 'lenovoCasa',  # Nombre de tu base de datos
         'USER': 'postgres',  # Usuario de PostgreSQL
         'PASSWORD': 'root',  # Cambia esto por tu contraseña
         'HOST': 'localhost',  # Servidor, usa localhost si está en tu máquina local

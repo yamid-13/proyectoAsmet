@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model
-from .models import TeacherPreRegistration
+from .models import TeacherPreRegistration, CursosTeacher
 
 class TeacherPreRegistrationForm(forms.ModelForm):
     class Meta:
@@ -15,21 +15,21 @@ class TeacherPreRegistrationForm(forms.ModelForm):
             'course_name', 
             'course_description', 
             'students_needed', 
-            'schedule', 
-            'image'
+            'schedule',
+            'course_image' 
         ]
         widgets = {
-            'first_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'last_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'email': forms.EmailInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'specialty': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'experience': forms.Textarea(attrs={'class': 'form-textarea w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'documents': forms.ClearableFileInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'course_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'course_description': forms.Textarea(attrs={'class': 'form-textarea w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'students_needed': forms.NumberInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'schedule': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
-            'image': forms.ClearableFileInput(attrs={'class': 'form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}),
+            'first_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'email': forms.EmailInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'specialty': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'experience': forms.Textarea(attrs={'class': 'form-textarea w-full px-4 py-2 border rounded-md'}),
+            'documents': forms.ClearableFileInput(attrs={'class': 'file-input'}),
+            'course_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'course_description': forms.Textarea(attrs={'class': 'form-textarea w-full px-4 py-2 border rounded-md'}),
+            'students_needed': forms.NumberInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'schedule': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'course_image': forms.ClearableFileInput(attrs={'class': 'file-input'}),
         }
 
     def save(self, commit=True):
@@ -42,13 +42,27 @@ class TeacherPreRegistrationForm(forms.ModelForm):
         if not instance.user:
             User = get_user_model()
             user = User.objects.create_user(
-                username=self.cleaned_data['email'],  # Usar el email como nombre de usuario
+                username=self.cleaned_data['email'],  
                 email=self.cleaned_data['email'],
-                password='password_temporal',  # Puedes generar una contraseña temporal
-                role='teacher'  # Asignar el rol de docente
+                password='password_temporal',  
+                role='teacher'  
             )
             instance.user = user
         
         if commit:
             instance.save()
         return instance
+
+
+# Formulario para la creación de cursos (incluye imagen)
+class CursosTeacherForm(forms.ModelForm):
+    class Meta:
+        model = CursosTeacher
+        fields = ['name', 'description', 'students_required', 'schedule', 'course_image']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'description': forms.Textarea(attrs={'class': 'form-textarea w-full px-4 py-2 border rounded-md'}),
+            'students_required': forms.NumberInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'schedule': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'course_image': forms.ClearableFileInput(attrs={'class': 'file-input'}),
+        }

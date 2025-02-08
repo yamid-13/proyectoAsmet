@@ -72,7 +72,6 @@
     </form>
 
     
-    
     <!-- Resultado de búsqueda -->
     {% if cursos %}
     <div class="overflow-x-auto">
@@ -81,7 +80,7 @@
                 <tr class="bg-gray-100 border-b">
                     <th class="py-3 px-6 text-left">Nombre</th>
                     <th class="py-3 px-6 text-left">Descripción</th>
-                    <th class="py-3 px-6 text-center">Duración (hrs)</th>
+                    <th class="py-3 px-6 text-center">Estudiantes Requeridos</th>
                     <th class="py-3 px-6 text-center">Imagen</th>
                     <th class="py-3 px-6 text-center">Acciones</th>
                 </tr>
@@ -89,15 +88,16 @@
             <tbody>
                 {% for curso in cursos %}
                 <tr class="border-b hover:bg-gray-50">
-                    <td class="py-3 px-6">{{ curso.nombre }}</td>
-                    <td class="py-3 px-6">{{ curso.descripcion }}</td>
-                    <td class="py-3 px-6 text-center">{{ curso.duracion }}</td>
+                    <td class="py-3 px-6">{{ curso.name }}</td>
+                    <td class="py-3 px-6">{{ curso.description }}</td>
+                    <td class="py-3 px-6 text-center">{{ curso.students_required }}</td>  <!-- O cualquier otro dato relevante -->
                     <td class="py-3 px-6 text-center">
-                        {% if curso.imagen %}
-                        <img src="{{ curso.imagen.url }}" alt="{{ curso.nombre }}" class="h-16 w-16 object-cover mx-auto">
+                        {% if curso.course_image %}
+                        <img src="{{ curso.course_image.url }}" alt="{{ curso.name }}" class="h-16 w-16 object-cover mx-auto">
                         {% else %}
                         <span>Sin imagen</span>
                         {% endif %}
+                    </td>
                     </td>
                     <td class="py-3 px-6 text-center">
                         <a href="{% url 'course:curso_update' curso.pk %}" class="text-blue-500 hover:underline mx-2">Editar</a>

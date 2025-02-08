@@ -24,12 +24,15 @@ class Curso(models.Model):
 
 
 class CustomUser(AbstractUser):
-    ROLE_CHOICES = [
-        ('admin', 'Administrador'),
-        ('teacher', 'Profesor'),
+    ROLE_CHOICES = [ 
         ('student', 'Estudiante'),
     ]
+    email = models.EmailField(unique=True)
     role = models.CharField(max_length=10, choices=ROLE_CHOICES)
+
+    # Definir email como el identificador principal
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['username']
 
     def is_admin(self):
         return self.role == 'admin'
@@ -41,4 +44,7 @@ class CustomUser(AbstractUser):
         return self.role == 'student'
 
     class Meta:
-        ordering = ['username']  # Ordena los registros por username
+        ordering = ['email']  # Ordena por email en lugar de username
+
+
+         

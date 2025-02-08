@@ -24,8 +24,9 @@ class TeacherPreRegistration(models.Model):
     students_needed = models.IntegerField(default=0)  # Cantidad de estudiantes necesarios para iniciar el curso
     schedule = models.CharField(max_length=100, blank=True, null=True)  # Jornada en la que se dictará el curso
     is_approved = models.BooleanField(default=False)  # Aprobado por el administrador
+    course_image = models.ImageField(upload_to='images/courses/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    image = models.ImageField(upload_to='images/teacher_preregistration/', blank=True, null=True)  # Imagen del docente
+
 
     def __str__(self):
         return f"{self.first_name} {self.last_name} - {self.specialty} - {self.course_name}"
@@ -60,14 +61,14 @@ class Teacher(models.Model):
     course_name = models.CharField(max_length=200, default='Curso no especificado', blank=True, null=True)
     course_description = models.TextField(default='Sin descripción', blank=True, null=True)
     is_approved = models.BooleanField(default=False)  # Campo para aprobación
+    course_image = models.ImageField(upload_to='images/courses/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    image = models.ImageField(upload_to='images/teacher/', blank=True, null=True)  # Imagen del docente
 
     def __str__(self):
         return f"{self.full_name} ({self.title}) - {self.course_name}"
 
 
-# Modelo para almacenar los cursos (ya que se requiere crear estos cursos al aprobar el docente)
+# Modelo para almacenar los cursos
 class CursosTeacher(models.Model):
     """
     Modelo para almacenar los cursos disponibles en la plataforma.
@@ -81,6 +82,7 @@ class CursosTeacher(models.Model):
     )  # Relación con el docente
     students_required = models.IntegerField(default=0)  # Estudiantes requeridos
     schedule = models.CharField(max_length=100, blank=True, null=True)  # Jornada del curso
+    course_image = models.ImageField(upload_to='images/courses/', blank=True, null=True)  # Imagen del curso
 
     def __str__(self):
         return self.name

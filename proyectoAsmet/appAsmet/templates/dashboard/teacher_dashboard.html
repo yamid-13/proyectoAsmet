@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="flex h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <div class="w-64 bg-green-600 text-white flex-col">
+      <h1 class="fa-solid fa-graduation-cap text-2xl font-bold mb-4 p-10 py-10">
+      </h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-6">
+      <!-- Contenedor de tarjetas -->
+      <div class="container mx-auto">
+        <h1 class="text-2xl font-bold mb-4 text-center">Bienvenido  {{ request.user.first_name|default:request.user.username }} aqui podras llevar a un  control de tus cursos y estudiantes</h1>
+      </div>
+    </div>
+  </div>
+{% endblock %}

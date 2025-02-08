@@ -1,27 +1,29 @@
 from django import forms
-from appAsmet.models import Curso
+from appAsmet.teachers.models import CursosTeacher
 
-# Formulario para crear y editar cursos. Permite ingresar nombre, descripción, duración e imagen del curso.
-# Los campos incluyen widgets personalizados para mejorar la apariencia y la experiencia del usuario.
 class CursoForm(forms.ModelForm):
     class Meta:
-        model = Curso
-        fields = ['nombre', 'descripcion', 'duracion', 'imagen']
+        model = CursosTeacher
+        fields = ['name', 'description', 'students_required', 'schedule', 'course_image']
         widgets = {
-            'nombre': forms.TextInput(attrs={
+            'name': forms.TextInput(attrs={
                 'class': 'block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm',
                 'placeholder': 'Nombre del curso'
             }),
-            'descripcion': forms.Textarea(attrs={
+            'description': forms.Textarea(attrs={
                 'class': 'block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm',
                 'rows': 3,
                 'placeholder': 'Descripción del curso'
             }),
-            'duracion': forms.NumberInput(attrs={
+            'students_required': forms.NumberInput(attrs={
                 'class': 'block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm',
-                'placeholder': 'Duración en horas'
+                'placeholder': 'Cantidad de estudiantes requeridos'
             }),
-            'imagen': forms.ClearableFileInput(attrs={
+            'schedule': forms.TextInput(attrs={
+                'class': 'block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm',
+                'placeholder': 'Horario del curso'
+            }),
+            'course_image': forms.ClearableFileInput(attrs={
                 'class': 'block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm',
             }),
         }

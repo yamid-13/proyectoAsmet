@@ -15,10 +15,8 @@ class TeacherPreRegistrationView(CreateView):
     success_url = reverse_lazy('teachers:pre_registration_success')
 
     def form_valid(self, form):
-        """
-        Método que se ejecuta cuando el formulario es válido.
-        """
-        messages.success(self.request, '¡Tu preinscripción fue exitosa! El administrador revisará tu solicitud.')
+        form.instance.course_image = self.request.FILES.get('course_image')
+        messages.success(self.request, '¡Tu preinscripción fue exitosa!')
         return super().form_valid(form)
 
     def form_invalid(self, form):

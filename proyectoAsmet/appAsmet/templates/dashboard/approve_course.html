@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Aprobar Curso</h2>
+
+<p><strong>Nombres:</strong> {{ curso.name }}</p>
+<p><strong>Docente:</strong> {{ curso.teacher.full_name }}</p>
+<p><strong>Descripción:</strong> {{ curso.description }}</p>
+<p><strong>Estudiantes requeridos:</strong> {{ curso.students_required }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">Aprobar Curso</button>
+    <a href="{% url 'cursos_pendientes' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+
+{% endblock %}

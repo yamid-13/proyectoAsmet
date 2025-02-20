@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Revisar Curso: {{ object.name }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-4">
+        <label for="status" class="block text-gray-700">Estado del curso</label>
+        {{ form.status }}
+    </div>
+
+    <div class="mb-4">
+        <label for="admin_comments" class="block text-gray-700">Comentarios del Administrador</label>
+        {{ form.admin_comments }}
+    </div>
+
+    <button type="submit" class="bg-green-500 text-white py-2 px-4 rounded">Guardar</button>
+</form>
+{% endblock %}

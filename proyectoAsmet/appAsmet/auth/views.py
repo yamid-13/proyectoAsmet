@@ -65,7 +65,6 @@ def user_logout(request):
     return redirect('auth:login')
 
 
-# Vista para registrar nuevos usuarios
 def register(request):
     """
     Vista para registrar nuevos usuarios.
@@ -74,27 +73,38 @@ def register(request):
     """
     if request.method == 'POST':
         user_form = UserRegistrationForm(request.POST)
+
         if user_form.is_valid():
+            # Guardamos el nuevo usuario, pero no commit todavía
             new_user = user_form.save(commit=False)
+
+            # Validamos que el rol sea 'admin' solo si el usuario es superusuario
             if new_user.role == 'admin' and not request.user.is_superuser:
                 messages.error(request, "No tienes permiso para crear un administrador.")
                 return redirect('auth:register')
+
+            # Guardamos el usuario y la contraseña
             new_user.set_password(user_form.cleaned_data['password'])
             new_user.save()
 
-            # Si el usuario es un estudiante, iniciar sesión automáticamente y redirigir
+            # Si el rol es estudiante, lo logueamos automáticamente
             if new_user.role == 'student':
                 login(request, new_user)
                 return redirect('dashboard:student_dashboard')
 
             messages.success(request, 'Registro exitoso. Ahora puedes iniciar sesión.')
             return redirect('auth:login')
+
         else:
-            # Imprime los errores de validación en la consola para depuración
-            print(user_form.errors)
+            # En caso de errores, mostramos los mensajes
             messages.error(request, "Por favor corrige los errores en el formulario.")
+            for field in user_form:
+                for error in field.errors:
+                    print(f"Error en {field.name}: {error}")
+            
     else:
         user_form = UserRegistrationForm()
+
     return render(request, 'auth/register.html', {'user_form': user_form})
 
 

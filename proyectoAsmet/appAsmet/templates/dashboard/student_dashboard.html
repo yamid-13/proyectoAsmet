@@ -1,83 +1,82 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <div class="flex h-screen bg-gray-100">
+<div class="flex h-screen bg-gray-100">
     <!-- Sidebar -->
-    <div class="w-60 bg-blue-600 text-white flex-col">
+    <div class="w-60 bg-blue-600 text-white flex flex-col items-center py-10">
+        <h1 class="text-2xl font-bold">Panel Estudiante</h1>
+        <i class="fa-solid fa-book-open text-4xl mt-4"></i>
     </div>
 
     <!-- Main Content -->
-    <div class="flex-1 p-4">
-      <!-- Contenedor de tarjetas -->
-      <div class="container mx-auto">
-        <h1 class="text-2xl font-bold mb-5 p-4 text-center">Bienvenido, {{ request.user.first_name|default:request.user.username }} aqui encontras Cursos Disponibles </h1>
-  
-        <!-- Verificar si hay cursos disponibles -->
-        {% if available_courses %}
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {% for course in available_courses %}
-              <div class="bg-white shadow-md rounded-lg overflow-hidden">
-                <!-- Imagen del curso -->
-                {% if course.course_image %}
-                  <img src="{{ course.course_image.url }}" alt="{{ course.name }}" class="w-full h-40 object-cover" />
-                {% else %}
-                  <div class="w-full h-40 bg-gray-200 flex items-center justify-center text-gray-500">
-                    Sin imagen
-                  </div>
-                {% endif %}
+    <div class="flex-1 p-6">
+        <div class="container mx-auto">
+          <h1 class="text-2xl font-bold text-center mb-6">
+            Bienvenido(a) | {{ request.user.username}} {{request.user.first_name}}
+        </h1>
+            <p class="text-center text-gray-600 mb-4">Aquí encontrarás los cursos disponibles.</p>
 
-                <!-- Detalles del curso -->
-                <div class="p-4">
-                  <h2 class="text-xl font-bold">{{ course.name }}</h2>
-                  <p class="text-sm text-gray-500 mt-2">
-                    <strong>Profesor:</strong> {{ course.teacher.full_name }}
-                  </p>
-                  <p class="text-sm text-gray-500 mt-2">
-                    <strong>Horario:</strong> {{ course.schedule }}
-                  </p>
-                  <p class="text-sm text-gray-500 mt-2">
-                    <strong>Estudiantes Requeridos:</strong> {{ course.students_required }}
-                  </p>
-                  <div class="mt-4">
-                    <a href="javascript:void(0);" 
-                    class="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition" 
-                    onclick="openModal(
-                        '{{ course.name }}', 
-                        '{% if course.course_image %}{{ course.course_image.url }}{% else %}/static/images/default.jpg{% endif %}',
-                        '{{ course.description }}',  
-                        '{{ course.teacher.full_name }}', 
-                        '{{ course.schedule }}', 
-                        '{{ course.students_required }}'
-                    )">
-                    Ver
-                 </a>
-                  </div>
+            <!-- Verificar si hay cursos disponibles -->
+            {% if available_courses %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    {% for course in available_courses %}
+                        <div class="bg-white shadow-lg rounded-lg overflow-hidden hover:shadow-xl transition">
+                            <!-- Imagen del curso -->
+                            {% if course.course_image %}
+                                <img src="{{ course.course_image.url }}" alt="{{ course.name }}" class="w-full h-40 object-cover">
+                            {% else %}
+                                <div class="w-full h-40 bg-gray-200 flex items-center justify-center text-gray-500">
+                                    Sin imagen
+                                </div>
+                            {% endif %}
+
+                            <!-- Detalles del curso -->
+                            <div class="p-4">
+                                <h2 class="text-lg font-semibold text-gray-800">{{ course.name }}</h2>
+                                <p class="text-sm text-gray-600 mt-2"><strong>Profesor:</strong> {{ course.teacher.full_name }}</p>
+                                <p class="text-sm text-gray-600 mt-2"><strong>Horario:</strong> {{ course.schedule|default:"No definido" }}</p>
+                                <p class="text-sm text-gray-600 mt-2"><strong>Estudiantes Requeridos:</strong> {{ course.students_required }}</p>
+                                <div class="mt-4">
+                                    <button class="bg-blue-500 text-white py-2 px-4 rounded w-full hover:bg-blue-700 transition" 
+                                        onclick="openModal(
+                                            '{{ course.name }}', 
+                                            '{% if course.course_image %}{{ course.course_image.url }}{% else %}/static/images/default.jpg{% endif %}',
+                                            '{{ course.description }}',  
+                                            '{{ course.teacher.full_name }}', 
+                                            '{{ course.schedule }}', 
+                                            '{{ course.students_required }}'
+                                        )">
+                                        Ver detalles
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
                 </div>
-              </div>
-            {% endfor %}
-          </div>
-        {% else %}
-          <!-- Mensaje si no hay cursos disponibles -->
-          <p class="text-center text-gray-500 mt-6">No hay cursos disponibles en este momento.</p>
-        {% endif %}
-      </div>
+            {% else %}
+                <!-- Mensaje si no hay cursos disponibles -->
+                <p class="text-center text-gray-500 mt-6">No hay cursos disponibles en este momento.</p>
+            {% endif %}
+        </div>
     </div>
-  </div>
+</div>
 
-   <!-- Modal -->
-   <div id="courseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
-    <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+<!-- Modal -->
+<div id="courseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96 transform transition-all scale-95">
         <h2 class="text-xl font-bold mb-4" id="modalCourseName"></h2>
         <img id="modalCourseImage" class="w-full h-40 object-cover rounded" src="" alt="">
-        <p class="text-sm text-gray-500 mt-2"><strong>Descripción:</strong> <span id="modalDescriptions"></span></p>
-        <p class="text-sm text-gray-500 mt-2"><strong>Profesor:</strong> <span id="modalTeacher"></span></p>
-        <p class="text-sm text-gray-500 mt-2"><strong>Horario:</strong> <span id="modalSchedule"></span></p>
-        <p class="text-sm text-gray-500 mt-2"><strong>Estudiantes Requeridos:</strong> <span id="modalStudents"></span></p>
-        <button onclick="closeModal()" class="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 transition w-full">Cerrar</button>
+        <p class="text-sm text-gray-600 mt-2"><strong>Descripción:</strong> <span id="modalDescriptions"></span></p>
+        <p class="text-sm text-gray-600 mt-2"><strong>Profesor:</strong> <span id="modalTeacher"></span></p>
+        <p class="text-sm text-gray-600 mt-2"><strong>Horario:</strong> <span id="modalSchedule"></span></p>
+        <p class="text-sm text-gray-600 mt-2"><strong>Estudiantes Requeridos:</strong> <span id="modalStudents"></span></p>
+        <button onclick="closeModal()" class="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-700 transition w-full">
+            Cerrar
+        </button>
     </div>
-  </div>
+</div>
 
-  <script>
+<script>
     function openModal(name, imageUrl, description, teacher, schedule, students) {
         document.getElementById("modalCourseName").innerText = name;
         document.getElementById("modalCourseImage").src = imageUrl;
@@ -85,14 +84,18 @@
         document.getElementById("modalTeacher").innerText = teacher;
         document.getElementById("modalSchedule").innerText = schedule;
         document.getElementById("modalStudents").innerText = students;
-    
-        document.getElementById("courseModal").classList.remove("hidden");
-        document.getElementById("courseModal").classList.add("flex");
+
+        const modal = document.getElementById("courseModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        modal.querySelector(".transform").classList.add("scale-100");
     }
-    
+
     function closeModal() {
-        document.getElementById("courseModal").classList.add("hidden");
+        const modal = document.getElementById("courseModal");
+        modal.classList.add("hidden");
+        modal.querySelector(".transform").classList.remove("scale-100");
     }
-    </script>
+</script>
 
 {% endblock %}

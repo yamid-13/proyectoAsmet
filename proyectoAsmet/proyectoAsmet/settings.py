@@ -1,6 +1,7 @@
 from pathlib import Path
 from decouple import config
-import os  # Importación necesaria para MEDIA_ROOT
+import os 
+# Importación necesaria para MEDIA_ROOT
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -66,6 +67,25 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'proyectoAsmet.wsgi.application'
 
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'file': {
+            'level': 'ERROR',
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'errors.log',
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['file'],
+            'level': 'ERROR',
+            'propagate': True,
+        },
+    },
+}
+
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
@@ -128,13 +148,12 @@ LOGIN_REDIRECT_URL = '/dashboard/dashboard/'  # O la URL a la que quieres rediri
 LOGIN_URL = '/auth/login'
 LOGOUT_URL = 'logout'
 
-# Configuración de correo (desarrollo)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-# Configuración de correo (producción)
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'pruebassoftware202@gmail.com'
-EMAIL_HOST_PASSWORD = 'uzaq qwjg cdch tyep'
+# Configuración de correo con Mailtrap
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "sandbox.smtp.mailtrap.io"  # Host SMTP de Mailtrap
+EMAIL_PORT = '2525'  # Puerto SMTP de Mailtrap
+EMAIL_HOST_USER = 'ce1c47500f9f45'  # Copia el usuario SMTP desde Mailtrap
+EMAIL_HOST_PASSWORD = 'd920e5f27013cb'  # Copia la contraseña SMTP desde Mailtrap
+EMAIL_USE_TLS = True  # Habilita TLS (seguro)
+EMAIL_USE_SSL = False  # No es necesario SSL en Mailtrap

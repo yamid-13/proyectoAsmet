@@ -45,46 +45,7 @@
           <label for="id_documents" class="block text-sm font-medium text-gray-700">Documentos</label>
           {{ form.documents }}
         </div>
-        <div>
-          <label for="id_course_name" class="block text-sm font-medium text-gray-700">Nombre del Curso</label>
-          {{ form.course_name }}
-        </div>
       </div>
-
-      <!-- Descripción del curso -->
-      <div class="grid grid-cols-1 gap-4">
-        <div>
-          <label for="id_course_description" class="block text-sm font-medium text-gray-700">Descripción del Curso</label>
-          {{ form.course_description }}
-        </div>
-      </div>
-
-      <!-- Estudiantes necesarios -->
-      <div class="mb-4">
-        <label for="id_students_needed" class="block text-sm font-medium text-gray-700">Estudiantes Necesarios</label>
-        {{ form.students_needed }}
-        {% if form.students_needed.errors %}
-          <div class="text-red-500 text-sm mt-1">
-            {{ form.students_needed.errors }}
-          </div>
-        {% endif %}
-      </div>
-
-      <!-- Jornada -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label for="id_schedule" class="block text-sm font-medium text-gray-700">Jornada</label>
-          {{ form.schedule }}
-        </div>
-      </div>
-
-      <!-- Imagen del Curso -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-            <label for="id_course_image" class="block text-sm font-medium text-gray-700">Imagen del Curso</label>
-            {{ form.course_image }}
-        </div>
-    </div>
     
       <!-- Botón de envío -->
       <div class="flex justify-center">

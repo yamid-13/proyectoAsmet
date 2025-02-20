@@ -11,12 +11,8 @@ class TeacherPreRegistrationForm(forms.ModelForm):
             'email', 
             'specialty', 
             'experience', 
-            'documents', 
-            'course_name', 
-            'course_description', 
-            'students_needed', 
-            'schedule',
-            'course_image' 
+            'documents'
+           
         ]
         widgets = {
             'first_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
@@ -25,11 +21,6 @@ class TeacherPreRegistrationForm(forms.ModelForm):
             'specialty': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
             'experience': forms.Textarea(attrs={'class': 'form-textarea w-full px-4 py-2 border rounded-md'}),
             'documents': forms.ClearableFileInput(attrs={'class': 'file-input'}),
-            'course_name': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
-            'course_description': forms.Textarea(attrs={'class': 'form-textarea w-full px-4 py-2 border rounded-md'}),
-            'students_needed': forms.NumberInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
-            'schedule': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
-            'course_image': forms.ClearableFileInput(attrs={'class': 'file-input'}),
         }
 
     def save(self, commit=True):
@@ -65,4 +56,5 @@ class CursosTeacherForm(forms.ModelForm):
             'students_required': forms.NumberInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
             'schedule': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
             'course_image': forms.ClearableFileInput(attrs={'class': 'file-input'}),
+            
         }

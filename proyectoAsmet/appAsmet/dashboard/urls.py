@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import HistorialSolicitudesView
+from .views import HistorialSolicitudesView, CreateCourseView, ApproveCoursesView, ApproveCourseDetailView
 
 app_name = 'dashboard'
 
@@ -29,5 +29,12 @@ urlpatterns = [
     path('reject-teacher/<int:pk>/', views.RejectTeacherView.as_view(), name='reject_teacher'),
     
     path('historial-solicitudes/', HistorialSolicitudesView.as_view(), name='historial_solicitudes'),
+    
+    path('crear-curso/', CreateCourseView.as_view(), name='crear_curso'),
+    
+    path('cursos/pendientes/', ApproveCoursesView.as_view(), name="approve_courses"),
+    
+    path('cursos/revision/<int:pk>/', ApproveCourseDetailView.as_view(), name="approve_course_detail"),
+
 
 ]

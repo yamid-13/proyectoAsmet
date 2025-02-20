@@ -1,78 +1,100 @@
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, View
+from django.contrib import messages
+from appAsmet.teachers.models import CursosTeacher
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_control
-from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
-from django.db.models import Q
-from django.http import Http404
-from appAsmet.teachers.models import CursosTeacher
-from .forms import CursoForm # Asegúrate de que el formulario sea compatible con CursosTeacher
+from django.views.generic import View
+from appAsmet.course.forms import CursoRechazoForm  # Asegúrate de crear este formulario
 
-# Decoradores para requerir inicio de sesión y deshabilitar caché
-decorators = [login_required, cache_control(no_cache=True, must_revalidate=True, no_store=True)]
 
-@method_decorator(decorators, name='dispatch')
+# Vista para listar cursos
 class CursoListView(ListView):
     model = CursosTeacher
-    template_name = 'course/curso_list.html'
-    context_object_name = 'cursos'
-    paginate_by = 5
+    template_name = "course/curso_list.html"
+    context_object_name = "cursos"
+    paginate_by = 10
 
     def get_queryset(self):
-        try:
-            queryset = super().get_queryset()
-            query = self.request.GET.get('q', '').strip()
-            con_imagen = self.request.GET.get('con_imagen', '').strip()
-            orden = self.request.GET.get('orden', '').strip()
+        queryset = CursosTeacher.objects.all()
+        query = self.request.GET.get("q")
+        estado = self.request.GET.get("estado")
+        orden = self.request.GET.get("orden")
 
-            if query:
-                queryset = queryset.filter(
-                    Q(name__icontains=query) |
-                    Q(description__icontains=query)
-                )
+        if query:
+            queryset = queryset.filter(name__icontains=query)
 
-            if con_imagen == 'yes':
-                queryset = queryset.filter(course_image__isnull=False).exclude(course_image='')
-            elif con_imagen == 'no':
-                queryset = queryset.filter(Q(course_image__isnull=True) | Q(course_image=''))
+        if estado == "aprobado":
+            queryset = queryset.filter(is_approved=True)
+        elif estado == "pendiente":
+            queryset = queryset.filter(is_approved=False)
 
-            orden_opciones = {
-                'nombre_asc': 'name',
-                'nombre_desc': '-name',
-            }
-            if orden in orden_opciones:
-                queryset = queryset.order_by(orden_opciones[orden])
-            else:
-                queryset = queryset.order_by('name')
+        if orden == "nombre_asc":
+            queryset = queryset.order_by("name")
+        elif orden == "nombre_desc":
+            queryset = queryset.order_by("-name")
 
-            return queryset
-        except Exception as e:
-            print(f"Error al filtrar o ordenar los cursos: {e}")
-            raise Http404("Ocurrió un error al intentar buscar cursos.") from e
+        return queryset
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['query'] = self.request.GET.get('q', '').strip()
-        context['con_imagen'] = self.request.GET.get('con_imagen', '').strip()
-        context['orden'] = self.request.GET.get('orden', '').strip()
-        return context
 
+# Vista para aprobar un curso
+decorators = [login_required]
 @method_decorator(decorators, name='dispatch')
+class CursoAprobarView(View):
+    """
+    Vista para aprobar un curso.
+    """
+    def post(self, request, pk):
+        curso = get_object_or_404(CursosTeacher, pk=pk)
+        curso.status = "aprobado" 
+        curso.save()
+        messages.success(request, f'El curso "{curso.name}" ha sido aprobado exitosamente.')
+        return redirect('course:curso_list')
+
+
+# Vista para rechazar un curso
+@method_decorator(decorators, name='dispatch')
+class CursoRechazarView(View):
+    """
+    Vista para rechazar un curso con un comentario.
+    """
+
+    def get(self, request, pk):
+        curso = get_object_or_404(CursosTeacher, pk=pk)
+        form = CursoRechazoForm()
+        return render(request, 'course/curso_rechazar.html', {'curso': curso, 'form': form})
+
+    def post(self, request, pk):
+        curso = get_object_or_404(CursosTeacher, pk=pk)
+        form = CursoRechazoForm(request.POST)
+        
+        if form.is_valid():
+            comentario = form.cleaned_data['comentario']
+            curso.status = "rechazado"  # Ajusta según tu modelo
+            curso.rejection_reason = comentario  # Asegúrate de que tu modelo tenga este campo
+            curso.save()
+
+            messages.warning(request, f'El curso "{curso.name}" ha sido rechazado.')
+            return redirect('course:curso_list')
+
+        return render(request, 'course/curso_rechazar.html', {'curso': curso, 'form': form})
+
+
+# Vistas para CRUD de cursos
 class CursoCreateView(CreateView):
     model = CursosTeacher
-    form_class = CursoForm # Asegúrate de que CursoForm sea compatible con CursosTeacher
-    template_name = 'course/curso_form.html'
-    success_url = reverse_lazy('course:curso_list')
+    template_name = "course/curso_form.html"
+    fields = ["name", "description", "students_required", "course_image"]
+    
 
-@method_decorator(decorators, name='dispatch')
 class CursoUpdateView(UpdateView):
     model = CursosTeacher
-    form_class = CursoForm
-    template_name = 'course/curso_form.html'
-    success_url = reverse_lazy('course:curso_list')
+    template_name = "course/curso_form.html"
+    fields = ["name", "description", "students_required", "course_image"]
+    
 
-@method_decorator(decorators, name='dispatch')
 class CursoDeleteView(DeleteView):
     model = CursosTeacher
-    template_name = 'course/curso_confirm_delete.html'
-    success_url = reverse_lazy('course:curso_list')
+    template_name = "course/curso_confirm_delete.html"
+    success_url = reverse_lazy("course:curso_list")

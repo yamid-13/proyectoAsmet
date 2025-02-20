@@ -10,21 +10,38 @@
       </a>
       <a href="{% url 'dashboard:historial_solicitudes' %}" class="btn btn-primary">Ver Historial</a>
     </div>
+
+      <!-- Mostrar mensajes al usuario -->
+      {% if messages %}
+      <div class="mb-4">
+          {% for message in messages %}
+          <div class="p-4 mb-2 text-sm rounded-md
+              {% if message.tags == 'success' %}
+                  bg-green-100 text-green-800
+              {% elif message.tags == 'error' %}
+                  bg-red-100 text-red-800
+              {% else %}
+                  bg-gray-100 text-gray-800
+              {% endif %}
+          ">
+              {{ message }}
+          </div>
+          {% endfor %}
+      </div>
+      {% endif %}
   
 
     <div class="overflow-x-auto">
       <table class="min-w-full table-auto bg-white border border-gray-300 rounded-lg shadow-md">
         <thead>
           <tr class="bg-gray-100">
-            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Imagen del Curso</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Nombre del Docente</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Correo Electrónico</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Especialidad</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Experiencia</th>
-            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Curso a Dictar</th>
-            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Cantidad de Estudiantes</th>
-            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Jornada</th>
+            <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Documento</th>
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Estado</th>
+            
             <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Acciones</th>
           </tr>
         </thead>
@@ -32,15 +49,6 @@
         <tbody>
           {% for solicitud in solicitudes_docentes %}
             <tr class="border-t">
-              <!-- Imagen del curso -->
-              <td class="py-2 px-4 text-sm text-gray-800">
-                {% if solicitud.course_image %}
-                  <img src="{{ solicitud.course_image.url }}" alt="Imagen del curso" class="w-12 h-12 object-cover rounded" />
-                {% else %}
-                  <span class="text-gray-400">Sin imagen</span>
-                {% endif %}
-              </td>
-
               <!-- Nombre del docente -->
               <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.first_name }} {{ solicitud.last_name }}</td>
 
@@ -53,14 +61,14 @@
               <!-- Experiencia -->
               <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.experience }}</td>
 
-              <!-- Curso a dictar -->
-              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.course_name }}</td>
-
-              <!-- Cantidad de estudiantes necesarios -->
-              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.students_needed }}</td>
-
-              <!-- Jornada -->
-              <td class="py-2 px-4 text-sm text-gray-800">{{ solicitud.schedule }}</td>
+              <!-- Documento -->
+              <td class="py-2 px-4 text-sm text-gray-800">
+                {% if solicitud.documents %}
+                    <a href="{{ solicitud.documents.url }}" target="_blank" class="text-blue-500 hover:underline">Ver documento</a>
+                {% else %}
+                    <span class="text-gray-500">No disponible</span>
+                {% endif %}
+              </td>
 
               <!-- Estado -->
               <td class="py-2 px-4">

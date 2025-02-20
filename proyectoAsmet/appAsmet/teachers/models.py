@@ -19,29 +19,20 @@ class TeacherPreRegistration(models.Model):
     specialty = models.CharField(max_length=200)
     experience = models.TextField()
     documents = models.FileField(upload_to='documents/teacher_preregistration/', blank=True, null=True)
-    course_name = models.CharField(max_length=200, default='Curso no especificado', blank=True)
-    course_description = models.TextField(default='Descripción no disponible', blank=True)
-    students_needed = models.IntegerField(default=0)  # Cantidad de estudiantes necesarios para iniciar el curso
-    schedule = models.CharField(max_length=100, blank=True, null=True)  # Jornada en la que se dictará el curso
-    is_approved = models.BooleanField(default=False)  # Aprobado por el administrador
-    course_image = models.ImageField(upload_to='images/courses/', blank=True, null=True)
+    is_approved = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
-
     def __str__(self):
-        return f"{self.first_name} {self.last_name} - {self.specialty} - {self.course_name}"
+        return f"{self.first_name} {self.last_name} - {self.specialty}"
 
     def save(self, *args, **kwargs):
-        """
-        Sobrescribimos el método save para asignar automáticamente un usuario si no existe.
-        """
-        if not self.user:
+        if self.is_approved and not self.user:
             User = get_user_model()
             user = User.objects.create_user(
-                username=self.email,  # Usar el email como nombre de usuario
+                username=self.email,  
                 email=self.email,
-                password='password_temporal',  # Puedes generar una contraseña temporal
-                role='teacher'  # Asignar el rol de docente
+                password=User.objects.make_random_password(),  
+                role='teacher'
             )
             self.user = user
         super().save(*args, **kwargs)
@@ -58,14 +49,11 @@ class Teacher(models.Model):
     bio = models.TextField(blank=True, null=True)
     title = models.CharField(max_length=100, blank=True, null=True)
     specialization = models.CharField(max_length=100, blank=True, null=True)
-    course_name = models.CharField(max_length=200, default='Curso no especificado', blank=True, null=True)
-    course_description = models.TextField(default='Sin descripción', blank=True, null=True)
-    is_approved = models.BooleanField(default=False)  # Campo para aprobación
-    course_image = models.ImageField(upload_to='images/courses/', blank=True, null=True)
+    is_approved = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.full_name} ({self.title}) - {self.course_name}"
+        return f"{self.full_name} ({self.title})"
 
 
 # Modelo para almacenar los cursos
@@ -73,16 +61,27 @@ class CursosTeacher(models.Model):
     """
     Modelo para almacenar los cursos disponibles en la plataforma.
     """
+    STATUS_CHOICES = [
+        ('pendiente', 'Pendiente'),
+        ('aprobado', 'Aprobado'),
+        ('rechazado', 'Rechazado'),
+    ]
+
     name = models.CharField(max_length=200)
     description = models.TextField()
     teacher = models.ForeignKey(
         Teacher, 
         on_delete=models.CASCADE, 
         related_name='courses'
-    )  # Relación con el docente
-    students_required = models.IntegerField(default=0)  # Estudiantes requeridos
-    schedule = models.CharField(max_length=100, blank=True, null=True)  # Jornada del curso
-    course_image = models.ImageField(upload_to='images/courses/', blank=True, null=True)  # Imagen del curso
+    )
+    students_required = models.IntegerField(default=0)
+    schedule = models.CharField(max_length=100, blank=True, null=True)
+    course_image = models.ImageField(upload_to='images/courses/', blank=True, null=True)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pendiente')
+    admin_comments = models.TextField(blank=True, null=True)  # Comentarios del admin
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)  # Guarda la última actualización  
+    reject_reason = models.TextField(blank=True, null=True)
 
     def __str__(self):
         return self.name

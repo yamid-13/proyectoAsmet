@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Cursos Pendientes de Aprobación</h2>
+
+<table class="min-w-full bg-white">
+    <thead>
+        <tr>
+            <th class="py-2">Nombre</th>
+            <th class="py-2">Docente</th>
+            <th class="py-2">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for curso in cursos_pendientes %}
+        <tr>
+            <td class="py-2">{{ curso.name }}</td>
+            <td class="py-2">{{ curso.teacher.full_name }}</td>
+            <td class="py-2">
+                <a href="{% url 'course:curso_review' curso.pk %}" class="text-blue-500">Revisar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="text-center text-gray-500">No hay cursos pendientes.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

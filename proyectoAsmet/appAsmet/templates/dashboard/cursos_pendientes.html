@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mx-auto p-6">
+    <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center">Cursos Pendientes de Aprobación</h2>
+
+    {% if cursos_pendientes %}
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse bg-white shadow-md rounded-lg">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="p-3 text-left">Nombre</th>
+                        <th class="p-3 text-left">Docente</th>
+                        <th class="p-3 text-left">Descripción</th>
+                        <th class="p-3 text-center">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for curso in cursos_pendientes %}
+                        <tr class="border-b hover:bg-gray-100">
+                            <td class="p-3">{{ curso.name }}</td>
+                            <td class="p-3">{{ curso.teacher.full_name }}</td>
+                            <td class="p-3">{{ curso.description }}</td>
+                            <td class="p-3 text-center">
+                                <a href="{% url 'aprobar_curso' curso.id %}" 
+                                   class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                                    Aprobar
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-gray-600 text-center mt-4">No hay cursos pendientes de aprobación.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

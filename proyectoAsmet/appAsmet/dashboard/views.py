@@ -76,7 +76,6 @@ class StudentDashboardView(ListView):
         return CursosTeacher.objects.filter(status='aprobado')
 
 
-
 # Vista basada en clase para el Dashboard de Teachers
 class TeachersDashboardView(LoginRequiredMixin, ListView):
     """
@@ -94,23 +93,27 @@ class TeachersDashboardView(LoginRequiredMixin, ListView):
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
-        """Filtrar cursos del docente autenticado"""
-        return CursosTeacher.objects.filter(teacher__user=self.request.user)
+        queryset = CursosTeacher.objects.filter(teacher__user=self.request.user)
+        
+        search_query = self.request.GET.get('search')
+        if search_query:
+            queryset = queryset.filter(name__icontains=search_query)
+        
+        status_filter = self.request.GET.get('status')
+        if status_filter:
+            queryset = queryset.filter(status=status_filter)
+        
+        return queryset
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        
-        # Agregar estadísticas de cursos
-        total_courses = CursosTeacher.objects.filter(teacher__user=self.request.user).count()
-        approved_courses = CursosTeacher.objects.filter(teacher__user=self.request.user, status='aprobado').count()
-        total_students = sum(course.students_required for course in context['courses'])
+        context['total_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user).count()
+        context['approved_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='aprobado').count()
+        context['total_students'] = sum([course.students_required for course in context['courses']])
+        context['avg_students'] = context['total_students'] / len(context['courses']) if context['courses'] else 0
 
-        context['total_courses'] = total_courses
-        context['approved_courses'] = approved_courses
-        context['total_students'] = total_students
-        
+        context['rejected_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='rechazado').count()
         return context
-
 
 
 class CreateCourseView(LoginRequiredMixin, CreateView):
@@ -145,7 +148,7 @@ class DocenteSolicitudListView(ListView):
         if not self.request.user.is_staff and self.request.user.role != 'admin':
             raise PermissionDenied
         return super().get_queryset()
-        
+
 
 # Vista basada en clase para los detalles y la aprobación de un docente
 class DocenteDetailView(DetailView):

@@ -9,12 +9,12 @@ from django.views.generic import View
 from appAsmet.course.forms import CursoRechazoForm  # Asegúrate de crear este formulario
 
 
-# Vista para listar cursos
+# Vista para listar cursos, esta vista permite filtrar los cursos en el dashboard del admin
 class CursoListView(ListView):
     model = CursosTeacher
     template_name = "course/curso_list.html"
     context_object_name = "cursos"
-    paginate_by = 10
+    paginate_by = 3
 
     def get_queryset(self):
         queryset = CursosTeacher.objects.all()
@@ -25,17 +25,22 @@ class CursoListView(ListView):
         if query:
             queryset = queryset.filter(name__icontains=query)
 
+        # Filtros por estado (aprobado, pendiente, rechazado)
         if estado == "aprobado":
-            queryset = queryset.filter(is_approved=True)
+            queryset = queryset.filter(status="aprobado")
         elif estado == "pendiente":
-            queryset = queryset.filter(is_approved=False)
+            queryset = queryset.filter(status="pendiente")
+        elif estado == "rechazado":
+            queryset = queryset.filter(status="rechazado")
 
+        # Filtros por orden
         if orden == "nombre_asc":
             queryset = queryset.order_by("name")
         elif orden == "nombre_desc":
             queryset = queryset.order_by("-name")
 
         return queryset
+
 
 
 # Vista para aprobar un curso
@@ -51,6 +56,35 @@ class CursoAprobarView(View):
         curso.save()
         messages.success(request, f'El curso "{curso.name}" ha sido aprobado exitosamente.')
         return redirect('course:curso_list')
+    
+
+# Vista para confirmar la aprobación del curso
+@method_decorator(decorators, name='dispatch')
+class CursoAprobarConfirmarView(View):
+    """
+    Vista para confirmar la aprobación de un curso.
+    """
+    def get(self, request, pk):
+        curso = get_object_or_404(CursosTeacher, pk=pk)
+        
+        # Renderizamos la plantilla de confirmación
+        return render(request, 'course/curso_aprobar_confirmar.html', {'curso': curso})
+
+    def post(self, request, pk):
+        curso = get_object_or_404(CursosTeacher, pk=pk)
+        
+        # Actualizamos el estado del curso a 'aprobado'
+        curso.status = 'aprobado'
+        curso.is_approved = True
+        curso.save()
+
+        # Enviar mensaje de éxito
+        messages.success(request, f'El curso "{curso.name}" ha sido aprobado exitosamente.')
+        
+        # Redirigir a la lista de cursos
+        return redirect('course:curso_list')
+
+
 
 
 # Vista para rechazar un curso

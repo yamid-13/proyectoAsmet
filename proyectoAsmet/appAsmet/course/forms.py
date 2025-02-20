@@ -1,9 +1,9 @@
 from django import forms
-from appAsmet.teachers.models import CursosTeacher
+from appAsmet.teachers.models import CursosTeacher, Teacher
 
 class CursoForm(forms.ModelForm):
     class Meta:
-        model = CursosTeacher
+        model = CursosTeacher  # Solo el modelo CursosTeacher
         fields = ['name', 'description', 'students_required', 'schedule', 'course_image']
         widgets = {
             'name': forms.TextInput(attrs={
@@ -26,8 +26,8 @@ class CursoForm(forms.ModelForm):
             'course_image': forms.ClearableFileInput(attrs={
                 'class': 'block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm',
             }),
-            
         }
+
 
 
 class CursoRechazoForm(forms.Form):

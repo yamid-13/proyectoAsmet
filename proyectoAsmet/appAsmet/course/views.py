@@ -52,9 +52,13 @@ class CursoAprobarView(View):
     """
     def post(self, request, pk):
         curso = get_object_or_404(CursosTeacher, pk=pk)
-        curso.status = "aprobado" 
+        curso.status = "aprobado"  # Cambiar el estado a aprobado
         curso.save()
+        
+        # Mensaje de éxito
         messages.success(request, f'El curso "{curso.name}" ha sido aprobado exitosamente.')
+        
+        # Redirigir a la lista de cursos
         return redirect('course:curso_list')
     
 
@@ -86,7 +90,6 @@ class CursoAprobarConfirmarView(View):
 
 
 
-
 # Vista para rechazar un curso
 @method_decorator(decorators, name='dispatch')
 class CursoRechazarView(View):
@@ -106,7 +109,7 @@ class CursoRechazarView(View):
         if form.is_valid():
             comentario = form.cleaned_data['comentario']
             curso.status = "rechazado"  # Ajusta según tu modelo
-            curso.rejection_reason = comentario  # Asegúrate de que tu modelo tenga este campo
+            curso.reject_reason = comentario  # Asegúrate de que tu modelo tenga este campo
             curso.save()
 
             messages.warning(request, f'El curso "{curso.name}" ha sido rechazado.')

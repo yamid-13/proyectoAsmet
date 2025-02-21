@@ -84,7 +84,7 @@ class TeachersDashboardView(LoginRequiredMixin, ListView):
     model = CursosTeacher
     template_name = 'dashboard/teacher_dashboard.html'
     context_object_name = 'courses'
-    paginate_by = 10  # Paginar cursos en 10 por página (opcional)
+    paginate_by = 6  # Paginar cursos en 10 por página (opcional)
 
     def dispatch(self, request, *args, **kwargs):
         """Verificación si el usuario es un docente"""
@@ -108,11 +108,24 @@ class TeachersDashboardView(LoginRequiredMixin, ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['total_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user).count()
+        
         context['approved_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='aprobado').count()
+        
+        context['rejected_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='rechazado').count()
+        
+        context['rejected_revise'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='pendiente').count()
+        
         context['total_students'] = sum([course.students_required for course in context['courses']])
+        
         context['avg_students'] = context['total_students'] / len(context['courses']) if context['courses'] else 0
 
-        context['rejected_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='rechazado').count()
+        # Añadir los comentarios de rechazo a los cursos rechazados
+        rejected_courses_with_comments = CursosTeacher.objects.filter(
+            teacher__user=self.request.user, status='rechazado'
+        ).values('name', 'reject_reason')  # Extraer solo el nombre y comentario
+
+        context['rejected_courses_with_comments'] = rejected_courses_with_comments
+        
         return context
 
 

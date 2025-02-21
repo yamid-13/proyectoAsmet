@@ -1,10 +1,13 @@
 from django.db import models
 from django.contrib.auth import get_user_model
 
+
 # Modelo para la preinscripción de docentes
 class TeacherPreRegistration(models.Model):
     """
-    Modelo para almacenar los datos de la preinscripción de docentes.
+    Modelo para almacenar los datos de la preinscripción de docentes, 
+    estos datos seran enviados para que el admin apruebe 
+    su solicitud o preinscripción.
     """
     user = models.OneToOneField(
         get_user_model(), 
@@ -40,6 +43,10 @@ class TeacherPreRegistration(models.Model):
 
 # Modelo para almacenar los docentes aprobados
 class Teacher(models.Model):
+    """
+    Modelo para almacenar los datos del de docentes aprobado,
+    este usuario se crea una vez sea aprobado por el admin.
+    """
     user = models.OneToOneField(
         get_user_model(), 
         on_delete=models.CASCADE, 
@@ -59,7 +66,10 @@ class Teacher(models.Model):
 # Modelo para almacenar los cursos
 class CursosTeacher(models.Model):
     """
-    Modelo para almacenar los cursos disponibles en la plataforma.
+    Modelo para almacenar los cursos disponibles en la plataforma segun su estado, 
+    este modelo almacena los cursos creados por los docentes 
+    una vez sean aprobados por el admin, para crear un curso el docente 
+    debe estar aprobado de lo contrario no podra crear un curso.
     """
     STATUS_CHOICES = [
         ('pendiente', 'Pendiente'),
@@ -82,6 +92,6 @@ class CursosTeacher(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)  # Guarda la última actualización  
     reject_reason = models.TextField(blank=True, null=True)
-
+    
     def __str__(self):
         return self.name

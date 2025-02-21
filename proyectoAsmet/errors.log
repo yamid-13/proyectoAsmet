@@ -6479,3 +6479,201 @@ Traceback (most recent call last):
     return func(_wrapped, *args)
 AttributeError: 'AnonymousUser' object has no attribute 'role'
 "GET /dashboard/student-dashboard/ HTTP/1.1" 500 88384
+Internal Server Error: /dashboard/student-dashboard/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\dashboard\views.py", line 72, in get_queryset
+    if self.request.user.role != 'student':
+       ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+AttributeError: 'AnonymousUser' object has no attribute 'role'
+"GET /dashboard/student-dashboard/ HTTP/1.1" 500 87010
+Internal Server Error: /dashboard/docentes_solicitudes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\dashboard\views.py", line 148, in get_queryset
+    if not self.request.user.is_staff and self.request.user.role != 'admin':
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+AttributeError: 'AnonymousUser' object has no attribute 'role'
+"GET /dashboard/docentes_solicitudes/ HTTP/1.1" 500 87503
+Internal Server Error: /dashboard/docentes_solicitudes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\dashboard\views.py", line 148, in get_queryset
+    if not self.request.user.is_staff and self.request.user.role != 'admin':
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+AttributeError: 'AnonymousUser' object has no attribute 'role'
+"GET /dashboard/docentes_solicitudes/ HTTP/1.1" 500 87640
+Internal Server Error: /dashboard/docentes_solicitudes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\dashboard\views.py", line 148, in get_queryset
+    if not self.request.user.is_staff and self.request.user.role != 'admin':
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+AttributeError: 'AnonymousUser' object has no attribute 'role'
+"GET /dashboard/docentes_solicitudes/ HTTP/1.1" 500 87503
+Internal Server Error: /dashboard/dashboard/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 174, in get
+    context = self.get_context_data()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\dashboard\views.py", line 49, in get_context_data
+    if not self.request.user.is_staff and self.request.user.role != 'admin':
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+AttributeError: 'AnonymousUser' object has no attribute 'role'
+"GET /dashboard/dashboard/ HTTP/1.1" 500 89319
+Internal Server Error: /dashboard/teacher-dashboard/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loader_tags.py", line 295, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 483, in parse
+    raise self.error(
+        token, "Empty variable tag on line %d" % token.lineno
+    )
+django.template.exceptions.TemplateSyntaxError: Empty variable tag on line 63
+"GET /dashboard/teacher-dashboard/ HTTP/1.1" 500 197196
+"POST /user/usuarios/46/eliminar/ HTTP/1.1" 500 140971
+"POST /user/usuarios/43/eliminar/ HTTP/1.1" 500 141035
+Internal Server Error: /course/5/editar/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\edit.py", line 123, in get_success_url
+    url = self.object.get_absolute_url()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'get_absolute_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\edit.py", line 205, in post
+    return super().post(request, *args, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\edit.py", line 151, in post
+    return self.form_valid(form)
+           ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\edit.py", line 134, in form_valid
+    return super().form_valid(form)
+           ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\edit.py", line 63, in form_valid
+    return HttpResponseRedirect(self.get_success_url())
+                                ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\edit.py", line 125, in get_success_url
+    raise ImproperlyConfigured(
+    ...<2 lines>...
+    )
+django.core.exceptions.ImproperlyConfigured: No URL to redirect to.  Either provide a url or define a get_absolute_url method on the Model.
+"POST /course/5/editar/ HTTP/1.1" 500 102455

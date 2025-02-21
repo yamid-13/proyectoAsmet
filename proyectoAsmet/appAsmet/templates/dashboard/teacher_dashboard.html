@@ -1,135 +1,141 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="flex h-screen bg-gray-100">
+<div class="flex h-screen bg-gray-50">
   <!-- Sidebar -->
-  <div class="w-64 bg-green-600 text-white flex flex-col p-6">
-    <h1 class="text-2xl font-bold mb-6">Panel Docente</h1>
+  <div class="w-64 bg-teal-600 text-white flex flex-col p-6 shadow-xl">
+    <h1 class="text-2xl font-bold mb-6 text-center">Panel Docente</h1>
 
     <!-- Menu de navegación -->
     <ul class="space-y-4">
       <li>
-        <a href="{% url 'teachers:create_course' %}" class="flex items-center text-white hover:text-gray-200">
-            <i class="fas fa-book mr-3"></i>Crear curso
+        <a href="{% url 'teachers:create_course' %}" class="flex items-center text-white hover:text-teal-200 transition duration-200">
+            <i class="fas fa-book mr-3"></i> Crear curso
         </a>
       </li>
       
       <li>
-        <a href="" class="flex items-center text-white hover:text-gray-200">
-          <i class="fas fa-user mr-3"></i>Perfil
+        <a href="#" class="flex items-center text-white hover:text-teal-200 transition duration-200">
+          <i class="fas fa-user mr-3"></i> Perfil
         </a>
       </li>
     </ul>
   </div>
 
   <!-- Main Content -->
-  <div class="flex-1 p-6">
+  <div class="flex-1 p-6 bg-white overflow-y-auto">
     <div class="container mx-auto">
-      <p class="text-3xl font-bold mb-6 text-center">Bienvenido(a) | {{ request.user.username|default:request.user.first_name }}</strong></p>
-      <h1 class="text-3xl font-bold mb-6 text-center">Mis Cursos</h1>
+      <p class="text-3xl font-bold mb-6 text-center text-gray-800">Bienvenido(a), {{ request.user.username|default:request.user.first_name }}</p>
+      <h1 class="text-3xl font-semibold mb-6 text-center text-gray-700"></h1>
 
-      <!-- Mostrar mensajes al usuario -->
-      {% if messages %}
+        <!-- Mostrar mensajes al usuario -->
+        {% if messages %}
         <div class="mb-4">
           {% for message in messages %}
-            <div class="p-4 mb-2 text-sm rounded-md
-                {% if message.tags == 'success' %}
-                    bg-green-100 text-green-800
-                {% elif message.tags == 'error' %}
-                    bg-red-100 text-red-800
-                {% else %}
-                    bg-gray-100 text-gray-800
-                {% endif %}
-            ">
+            <div class="p-4 mb-2 text-sm rounded-md 
+                {% if message.tags == 'success' %} bg-green-100 text-green-800 
+                {% elif message.tags == 'error' %} bg-red-100 text-red-800 
+                {% else %} bg-gray-100 text-gray-800 {% endif %}">
                 {{ message }}
             </div>
           {% endfor %}
         </div>
-      {% endif %}
+        {% endif %}
 
-      
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-8">
         <!-- Estadísticas -->
-        <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
-          <h2 class="text-xl font-semibold text-gray-700">Total Cursos</h2>
-          <p class="text-3xl font-bold text-green-600">{{ total_courses }}</p>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white p-6 rounded-2xl shadow-2xl hover:shadow-3xl transition duration-300">
+            <h2 class="text-xl font-semibold text-gray-700">Total Cursos</h2>
+            <p class="text-3xl font-bold text-teal-600">{{ total_courses }}</p>
+          </div>
 
-        <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
-          <h2 class="text-xl font-semibold text-gray-700">Cursos Aprobados</h2>
-          <p class="text-3xl font-bold text-blue-600">{{ approved_courses }}</p>
-        </div>
+          <div class="bg-white p-6 rounded-2xl shadow-2xl hover:shadow-3xl transition duration-300">
+            <h2 class="text-xl font-semibold text-gray-700">Cursos Aprobados</h2>
+            <p class="text-3xl font-bold text-blue-600">{{ approved_courses }}</p>
+            <h2 class="text-xl font-semibold text-gray-700">En Revisión</h2>
+            <p class="text-3xl font-bold text-yellow-500">{{ rejected_revise }}</p>
+            <h2 class="text-xl font-semibold text-gray-700">Cursos Rechazados</h2>
+            <p class="text-3xl font-bold text-red-600">{{ rejected_courses }}</p>
+          </div>
 
-        <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
-          <h2 class="text-xl font-semibold text-gray-700">Estudiantes Inscritos</h2>
-          <p class="text-3xl font-bold text-red-600">{{ total_students }}</p>
-        </div>
-      </div>
-
-      <!-- Mostrar cursos -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-8">
-        {% for course in courses %}
-        <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
-          <h2 class="text-xl font-semibold text-gray-700">{{ course.name }}</h2>
-          <p class="text-sm text-gray-500 mt-2"><strong>Descripción:</strong> {{ course.description }}</p>
-          <p class="text-sm text-gray-500 mt-2"><strong>Horario:</strong> {{ course.schedule }}</p>
-          <p class="text-sm text-gray-500 mt-2"><strong>Estudiantes Requeridos:</strong> {{ course.students_required }}</p>
-
-          <p class="text-sm mt-2 {% if course.status == 'aprobado' %}text-green-600{% else %}text-red-600{% endif %}">
-            <strong>Estado:</strong> {% if course.status == 'aprobado' %}Aprobado{% else %}En Revisión{% endif %}
-          </p>
-
-          <!-- Botón para más detalles -->
-          <div class="mt-4">
-            <a href="javascript:void(0);" class="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition"
-              onclick="openModal(
-                  '{{ course.name }}', 
-                  '{% if course.course_image %}{{ course.course_image.url }}{% else %}/static/images/default.jpg{% endif %}',
-                  '{{ course.description }}',  
-                  '{{ course.schedule }}', 
-                  '{{ course.students_required }}',
-                  '{% if course.status == 'aprobado' %}Aprobado{% else %}En Revisión{% endif %}'
-              )">
-              Ver Detalles
-            </a>
+          <div class="bg-white p-6 rounded-2xl shadow-2xl hover:shadow-3xl transition duration-300">
+            <h2 class="text-xl font-semibold text-gray-700">Estudiantes Inscritos</h2>
+            <p class="text-3xl font-bold text-red-600">{{ total_students }}</p>
           </div>
         </div>
-        {% endfor %}
+
+        <!-- Mostrar cursos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          {% for course in courses %}
+          <div class="bg-white p-4 rounded-lg shadow-lg hover:shadow-2xl transition duration-300">
+            <h2 class="text-xl font-semibold text-gray-700">{{ course.name }}</h2>
+            <p class="text-sm text-gray-500 mt-2"><strong>Horario:</strong> {{ course.schedule }}</p>
+            <p class="text-sm text-gray-500 mt-2"><strong>Estudiantes Requeridos:</strong> {{ course.students_required }}</p>
+
+            <p class="text-sm mt-2 
+              {% if course.status == 'aprobado' %}text-green-600
+              {% elif course.status == 'rechazado' %}text-red-600
+              {% else %}text-yellow-600 {% endif %}">
+                <strong>Estado:</strong> 
+                {% if course.status == 'aprobado' %}Aprobado
+                {% elif course.status == 'rechazado' %}Rechazado
+                {% else %}En Revisión{% endif %}
+            </p>
+
+            <!-- Botón para más detalles -->
+            <div class="mt-4 text-center">
+              <a href="javascript:void(0);" class="bg-teal-500 text-white py-2 px-4 rounded-full hover:bg-teal-600 transition"
+              onclick="openModal(
+              '{{ course.name }}', 
+              '{% if course.course_image %}{{ course.course_image.url }}{% else %}/static/images/default.jpg{% endif %}',
+              '{{ course.description }}',  
+              '{{ course.schedule }}', 
+              '{{ course.students_required }}',
+              '{% if course.status == 'aprobado' %}Aprobado{% elif course.status == 'rechazado' %}Rechazado{% else %}En Revisión{% endif %}',
+              '{% if course.status == 'rechazado' %}{{ course.reject_reason }}{% else %}No hay comentario{% endif %}'
+            )">
+                Ver Detalles
+              </a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
       </div>
-      
     </div>
   </div>
 </div>
 
-<!-- Modal (igual que antes) -->
-<div id="courseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+<!-- Modal -->
+<div id="courseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center transition duration-300">
   <div class="bg-white p-6 rounded-lg shadow-lg w-96">
     <h2 class="text-xl font-bold mb-4" id="modalCourseName"></h2>
-    <img id="modalCourseImage" class="w-full h-40 object-cover rounded" src="" alt="">
-    <p class="text-sm text-gray-500 mt-2"><strong>Descripción:</strong> <span id="modalDescriptions"></span></p>
-    <p class="text-sm text-gray-500 mt-2"><strong>Horario:</strong> <span id="modalSchedule"></span></p>
-    <p class="text-sm text-gray-500 mt-2"><strong>Estudiantes Requeridos:</strong> <span id="modalStudents"></span></p>
+    <img id="modalCourseImage" class="w-full h-40 object-cover rounded mb-4" src="" alt="">
+    <p class="text-sm text-gray-500"><strong>Descripción:</strong> <span id="modalDescriptions"></span></p>
+    <p class="text-sm text-gray-500"><strong>Horario:</strong> <span id="modalSchedule"></span></p>
+    <p class="text-sm text-gray-500"><strong>Estudiantes Requeridos:</strong> <span id="modalStudents"></span></p>
     <p class="text-sm mt-2"><strong>Estado:</strong> <span id="modalStatus"></span></p>
-    <button onclick="closeModal()" class="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 transition w-full">Cerrar</button>
+    <p class="text-sm mt-2"><strong>Comentario de Rechazo:</strong> <span id="modalRejectReason"></span></p>
+    <button onclick="closeModal()" class="mt-4 bg-red-500 text-white py-2 px-4 rounded-full hover:bg-red-600 transition w-full">Cerrar</button>
   </div>
 </div>
 
 <script>
-  function openModal(name, imageUrl, description, schedule, students, status) {
+  function openModal(name, imageUrl, description, schedule, students, status, rejectReason) {
     document.getElementById("modalCourseName").innerText = name;
     document.getElementById("modalCourseImage").src = imageUrl;
     document.getElementById("modalDescriptions").innerText = description;
     document.getElementById("modalSchedule").innerText = schedule;
     document.getElementById("modalStudents").innerText = students;
     document.getElementById("modalStatus").innerText = status;
+    document.getElementById("modalRejectReason").innerText = rejectReason;
 
     document.getElementById("courseModal").classList.remove("hidden");
     document.getElementById("courseModal").classList.add("flex");
   }
-  
+
   function closeModal() {
     document.getElementById("courseModal").classList.add("hidden");
   }
 </script>
+
 {% endblock %}

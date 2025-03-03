@@ -5,6 +5,10 @@ from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import TeacherPreRegistrationForm, CursosTeacherForm
 from .models import TeacherPreRegistration, Teacher, CursosTeacher
+from django.shortcuts import redirect
+from django.views import View
+
+
 
 class TeacherPreRegistrationView(CreateView):
     """
@@ -63,3 +67,40 @@ class CreateCourseView(LoginRequiredMixin, CreateView):
         form.instance.is_approved = False  # El curso debe ser revisado por el admin
         messages.success(self.request, "Tu curso ha sido enviado para revisión.")
         return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        """
+        Añadimos el número de estudiantes inscritos y si el curso puede comenzar o no
+        """
+        context = super().get_context_data(**kwargs)
+
+        # Verificamos si 'self.object' tiene un valor antes de proceder
+        if self.object:
+            curso = self.object  # Esto es el curso que acaba de crear el docente
+            curso.update_can_start()  # Actualiza la lógica del curso para verificar si puede comenzar
+            context['can_start'] = curso.can_start  # Añadimos el estado del curso a la vista
+        else:
+            context['can_start'] = False  # Si el objeto no existe, asignamos un valor predeterminado
+
+        return context
+
+
+
+class StartCourseView(View):
+    """
+    Vista para que el docente inicie el curso una vez que tenga los 10 estudiantes necesarios.
+    """
+    def post(self, request, *args, **kwargs):
+        curso_id = self.kwargs.get('curso_id')
+        curso = CursosTeacher.objects.get(id=curso_id)
+
+        # Verificamos si el curso tiene al menos 10 estudiantes
+        if curso.count_students() >= 10:
+            curso.status = 'aprobado'  # o el estado que corresponda
+            curso.save()
+            messages.success(request, "El curso ha comenzado.")
+        else:
+            messages.error(request, "El curso aún no tiene suficientes estudiantes para comenzar.")
+
+        return redirect('dashboard:teacher_dashboard')
+    

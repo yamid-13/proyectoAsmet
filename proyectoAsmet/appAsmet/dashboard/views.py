@@ -25,7 +25,7 @@ import logging
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView
-from appAsmet.teachers.models import CursosTeacher
+from appAsmet.teachers.models import CursosTeacher, StudentCourseEnrollment
 from appAsmet.teachers.forms import CursosTeacherForm
 from django.views.generic import DetailView
 from django.urls import reverse
@@ -78,60 +78,67 @@ class StudentDashboardView(ListView):
 
 # Vista basada en clase para el Dashboard de Teachers
 class TeachersDashboardView(LoginRequiredMixin, ListView):
-    """
-    Vista para el Dashboard específico para docentes.
-    """
     model = CursosTeacher
     template_name = 'dashboard/teacher_dashboard.html'
     context_object_name = 'courses'
-    paginate_by = 6  # Paginar cursos en 10 por página (opcional)
+    paginate_by = 7  
 
     def dispatch(self, request, *args, **kwargs):
         """Verificación si el usuario es un docente"""
         if request.user.role != 'teacher':
-            return render(request, 'errors/403.html', status=403)  # Página de error si no es docente
+            return render(request, 'errors/403.html', status=403)
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
         queryset = CursosTeacher.objects.filter(teacher__user=self.request.user)
-        
+
+        # Filtrado por búsqueda de nombre de curso
         search_query = self.request.GET.get('search')
         if search_query:
             queryset = queryset.filter(name__icontains=search_query)
-        
+
+        # Filtrado por estado
         status_filter = self.request.GET.get('status')
         if status_filter:
             queryset = queryset.filter(status=status_filter)
-        
+
+        # Ordenamiento (por ejemplo, por nombre o estado)
+        order_by = self.request.GET.get('order_by', 'name')  # Por defecto se ordena por nombre
+        if order_by in ['name', 'status', 'created_at']:  # Campos válidos para ordenar
+            queryset = queryset.order_by(order_by)  # Aquí ordenamos la consulta
+
         return queryset
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+
+        # Contadores de cursos
         context['total_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user).count()
-        
         context['approved_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='aprobado').count()
-        
         context['rejected_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='rechazado').count()
-        
-        context['rejected_revise'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='pendiente').count()
-        
-        context['total_students'] = sum([course.students_required for course in context['courses']])
-        
+        context['pending_courses'] = CursosTeacher.objects.filter(teacher__user=self.request.user, status='pendiente').count()
+
+        # Contar estudiantes inscritos en cursos del docente
+        enrolled_students = StudentCourseEnrollment.objects.filter(
+            course__teacher__user=self.request.user
+        ).values('student').distinct()  # Obtenemos los estudiantes únicos
+        context['total_students'] = len(enrolled_students)
+
+        # Promedio de estudiantes por curso
         context['avg_students'] = context['total_students'] / len(context['courses']) if context['courses'] else 0
 
-        # Añadir los comentarios de rechazo a los cursos rechazados
+        # Cursos rechazados con comentarios
         rejected_courses_with_comments = CursosTeacher.objects.filter(
             teacher__user=self.request.user, status='rechazado'
-        ).values('name', 'reject_reason')  # Extraer solo el nombre y comentario
-
+        ).values('name', 'reject_reason')  
         context['rejected_courses_with_comments'] = rejected_courses_with_comments
-        
+
         return context
 
 
 class CreateCourseView(LoginRequiredMixin, CreateView):
     """
-    Vista para que los docentes creen nuevos cursos.
+    Vista para que los docentes creen nuevos cursos. rol (teacher)
     """
     model = CursosTeacher
     form_class = CursosTeacherForm
@@ -150,12 +157,12 @@ class CreateCourseView(LoginRequiredMixin, CreateView):
 # Vista basada en clase para las Solicitudes de Docentes
 class DocenteSolicitudListView(ListView):
     """
-    Vista para listar las solicitudes de docentes pendientes de aprobación.
+    Vista para listar las solicitudes de docentes pendientes de aprobación.(admin)
     """
     model = TeacherPreRegistration
     template_name = 'dashboard/docentes_solicitudes.html'
     context_object_name = 'solicitudes_docentes'
-    queryset = TeacherPreRegistration.objects.filter(is_approved=False)
+    queryset = TeacherPreRegistration.objects.filter(is_approved=False).order_by('created_at')  # Ordenamos por fecha
 
     def get_queryset(self):
         if not self.request.user.is_staff and self.request.user.role != 'admin':
@@ -166,7 +173,7 @@ class DocenteSolicitudListView(ListView):
 # Vista basada en clase para los detalles y la aprobación de un docente
 class DocenteDetailView(DetailView):
     """
-    Vista para ver los detalles de un docente y aprobarlo.
+    Vista para ver los detalles de un docente y aprobarlo.(admiin)
     """
     model = Teacher
     template_name = 'dashboard/aprobar_docente.html'
@@ -207,10 +214,9 @@ class TeacherRegistrationRequestsView(ListView):
             raise PermissionDenied
         return Teacher.objects.filter(is_approved=False)
 
-
 class ApproveTeacherView(DetailView):
     """
-    Vista para aprobar la preinscripción de un docente.
+    Vista para aprobar la preinscripción de un docente.(admin)
     """
     model = TeacherPreRegistration
     template_name = 'dashboard/approve_teacher.html'
@@ -231,11 +237,11 @@ class ApproveTeacherView(DetailView):
             return HttpResponseRedirect(reverse('dashboard:docentes_solicitudes'))
 
         # Crear usuario
-        user = self.create_or_update_user(teacher_pre_registration)
+        password, user = self.create_or_update_user(teacher_pre_registration)
 
         # Enviar credenciales por correo
         if user:
-            self.send_approval_email(teacher_pre_registration, user)
+            self.send_approval_email(teacher_pre_registration, user, password)
 
         # Crear el objeto Teacher
         try:
@@ -257,6 +263,7 @@ class ApproveTeacherView(DetailView):
 
     def create_or_update_user(self, teacher_pre_registration):
         """Crea o actualiza un usuario para el docente."""
+        # Generar una contraseña aleatoria en texto plano
         password = ''.join(random.choices(string.ascii_letters + string.digits, k=12))
         print(f"Contraseña generada: {password}")
 
@@ -264,10 +271,11 @@ class ApproveTeacherView(DetailView):
             print("No se encontró un usuario asociado, creando uno nuevo...")
             User = get_user_model()
 
+            # Crear el usuario con la contraseña en texto plano (Django encriptará la contraseña automáticamente)
             user = User.objects.create_user(
                 username=teacher_pre_registration.email,
                 email=teacher_pre_registration.email,
-                password=password,  
+                password=password,  # Se guardará encriptada
                 role='teacher'
             )
             print(f"Usuario creado: {user.email}")
@@ -275,21 +283,24 @@ class ApproveTeacherView(DetailView):
             teacher_pre_registration.save()
         else:
             print("El usuario ya existía, se usará el existente.")
+            # Si el usuario ya existe, asignamos la contraseña en texto claro y luego la encriptamos
             teacher_pre_registration.user.set_password(password)
             teacher_pre_registration.user.save()
             user = teacher_pre_registration.user
 
-        return user
+        return password, user  # Regresamos la contraseña en texto claro para enviarla en el correo
 
-    def send_approval_email(self, teacher_pre_registration, user):
+    def send_approval_email(self, teacher_pre_registration, user, password):
         """Envía el correo con las credenciales al docente."""
         print("Preparando para enviar el correo...")
+
+        # Aquí se usa la contraseña en texto plano (sin encriptar)
         result = send_mail(
             subject="Tu cuenta ha sido aprobada",
             message=f"Hola {teacher_pre_registration.first_name},\n\n"
                     f"Tu solicitud ha sido aprobada. Tus credenciales son:\n\n"
                     f"Usuario: {teacher_pre_registration.email}\n"
-                    f"Contraseña: {user.password}\n\n"
+                    f"Contraseña: {password}\n\n"  # Usamos la contraseña en texto claro
                     f"Saludos,\nEquipo de Administración",
             from_email=settings.EMAIL_HOST_USER,
             recipient_list=[teacher_pre_registration.email],
@@ -311,8 +322,9 @@ class ApproveTeacherView(DetailView):
         return teacher
 
 
+
 class ApproveCoursesView(ListView):
-    """Vista para listar y aprobar/rechazar cursos pendientes."""
+    """Vista para listar y aprobar/rechazar cursos pendientes. (admin)"""
 
     model = CursosTeacher
     template_name = "dashboard/approve_courses.html"
@@ -323,46 +335,7 @@ class ApproveCoursesView(ListView):
         return CursosTeacher.objects.filter(is_approved=False)
 
 
-class ApproveCourseDetailView(DetailView):
-    """Vista para aprobar o rechazar un curso específico."""
 
-    model = CursosTeacher
-    template_name = "dashboard/approve_course_detail.html"
-    context_object_name = "curso"
-
-    def post(self, request, *args, **kwargs):
-        curso = self.get_object()
-        action = request.POST.get("action")
-
-        if action == "approve":
-            curso.is_approved = True
-            curso.save()
-            self.send_notification(curso, approved=True)
-            messages.success(request, f"El curso '{curso.name}' ha sido aprobado.")
-
-        elif action == "reject":
-            curso.delete()
-            self.send_notification(curso, approved=False)
-            messages.error(request, f"El curso '{curso.name}' ha sido rechazado y eliminado.")
-
-        return redirect("dashboard:approve_courses")
-
-    def send_notification(self, curso, approved):
-        """Envía una notificación por correo al docente."""
-        subject = "Estado de tu curso"
-        if approved:
-            message = f"Hola {curso.teacher.user.first_name},\n\nTu curso '{curso.name}' ha sido aprobado."
-        else:
-            message = f"Hola {curso.teacher.user.first_name},\n\nTu curso '{curso.name}' ha sido rechazado."
-
-        send_mail(
-            
-            subject=subject,
-            message=message,
-            from_email=settings.EMAIL_HOST_USER,
-            recipient_list=[curso.teacher.user.email],
-            fail_silently=False,
-        )
 
 
 class HistorialSolicitudesView(ListView):
@@ -418,7 +391,6 @@ class HistorialSolicitudesView(ListView):
             queryset = queryset.order_by('created_at')
 
         return queryset
-
 
 
 class RejectTeacherView(DetailView):

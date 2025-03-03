@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto py-6">
+    <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">Cursos disponibles - estudiantes inscritos</h1>
+
+    <div class="mb-4 flex justify-between">
+        <a href="{% url 'dashboard:teacher_dashboard' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+            Atrás
+        </a>
+    </div>
+
+    <!-- Mostrar mensajes al usuario -->
+    {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+        <div class="p-4 mb-2 text-sm rounded-md 
+            {% if message.tags == 'success' %} bg-green-100 text-green-800 
+            {% elif message.tags == 'error' %} bg-red-100 text-red-800 
+            {% else %} bg-gray-100 text-gray-800 {% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+        <thead>
+            <tr class="border-b bg-gray-100">
+                <th class="px-6 py-3 text-left text-gray-700">Curso disponible</th>
+                <th class="px-6 py-3 text-left text-gray-700">Total estudiantes</th>
+                <th class="px-6 py-3 text-left text-gray-700"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr class="border-b">
+                <td class="px-6 py-4">{{ course.name }}</td>
+                <td class="px-6 py-4">{{ course.count_students }}</td>
+
+                <td class="px-6 py-4">
+                    <a href="{% url 'course:view_course_details' pk=course.id %}" class="text-blue-500 hover:text-blue-700">Ver Detalles</a>
+
+                    <!-- Botón para impartir curso si el curso tiene al menos 10 estudiantes -->
+                    {% if course.can_start %}
+                    <form method="post" action="{% url 'teachers:start_course' curso_id=course.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+                            Impartir curso
+                        </button>
+                    </form>
+                    {% else %}
+                    <p class="text-gray-500">El curso aún no tiene suficientes estudiantes.</p>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="px-6 py-4 text-center text-gray-500">No hay cursos aprobados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

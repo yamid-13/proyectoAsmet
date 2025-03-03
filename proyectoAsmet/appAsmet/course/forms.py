@@ -3,7 +3,7 @@ from appAsmet.teachers.models import CursosTeacher, Teacher
 
 class CursoForm(forms.ModelForm):
     class Meta:
-        model = CursosTeacher  # Solo el modelo CursosTeacher
+        model = CursosTeacher 
         fields = ['name', 'description', 'students_required', 'schedule', 'course_image']
         widgets = {
             'name': forms.TextInput(attrs={

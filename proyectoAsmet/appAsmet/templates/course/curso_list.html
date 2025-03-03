@@ -4,31 +4,31 @@
 <div class="container mx-auto p-6">
     <h1 class="text-3xl font-bold mb-6 text-center">Lista de Cursos</h1>
 
-    <div class="mb-4 flex justify-between">
+    <div class="mb-4 flex items-center justify-between">
+        <!-- Botón Atrás -->
         <a href="{% url 'dashboard:dashboard' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
             Atrás
         </a>
-        <a href="{% url 'course:curso_create' %}" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
-            Crear Curso
-        </a>
+    
+        <!-- Formulario de filtros -->
+        <form method="GET" class="flex space-x-4 ml-6 items-center">
+            <input type="text" name="q" placeholder="Buscar curso..." value="{{ request.GET.q }}" class="p-2 border rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <select name="estado" class="p-2 border rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="pendiente" {% if request.GET.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                <option value="aprobado" {% if request.GET.estado == 'aprobado' %}selected{% endif %}>Aprobado</option>
+                <option value="rechazado" {% if request.GET.estado == 'rechazado' %}selected{% endif %}>Rechazado</option>
+            </select>
+            
+            <select name="orden" class="p-2 border rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="nombre_asc" {% if request.GET.orden == 'nombre_asc' %}selected{% endif %}>Nombre Ascendente</option>
+                <option value="nombre_desc" {% if request.GET.orden == 'nombre_desc' %}selected{% endif %}>Nombre Descendente</option>
+            </select>
+            
+            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white p-2 rounded-lg shadow-md transition-colors duration-300">Filtrar</button>
+        </form>
     </div>
-
-    <form method="GET" class="mb-6 flex space-x-4">
-        <input type="text" name="q" placeholder="Buscar curso..." value="{{ request.GET.q }}" class="p-2 border rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-        
-        <select name="estado" class="p-2 border rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="pendiente" {% if request.GET.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
-            <option value="aprobado" {% if request.GET.estado == 'aprobado' %}selected{% endif %}>Aprobado</option>
-            <option value="rechazado" {% if request.GET.estado == 'rechazado' %}selected{% endif %}>Rechazado</option>
-        </select>
-        
-        <select name="orden" class="p-2 border rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="nombre_asc" {% if request.GET.orden == 'nombre_asc' %}selected{% endif %}>Nombre Ascendente</option>
-            <option value="nombre_desc" {% if request.GET.orden == 'nombre_desc' %}selected{% endif %}>Nombre Descendente</option>
-        </select>
-        
-        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white p-2 rounded-lg shadow-md transition-colors duration-300">Filtrar</button>
-    </form>
+    
     
     <!-- Mostrar mensajes al usuario -->
     {% if messages %}

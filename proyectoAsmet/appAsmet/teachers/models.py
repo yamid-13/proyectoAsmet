@@ -11,7 +11,7 @@ class TeacherPreRegistration(models.Model):
     """
     user = models.OneToOneField(
         get_user_model(), 
-        on_delete=models.CASCADE, 
+        on_delete=models.SET_NULL, 
         related_name='teacher_preregistration', 
         null=True, 
         blank=True
@@ -49,8 +49,9 @@ class Teacher(models.Model):
     """
     user = models.OneToOneField(
         get_user_model(), 
-        on_delete=models.CASCADE, 
-        related_name='teacher'
+        on_delete=models.SET_NULL, 
+        related_name='teacher',
+        null=True, 
     )
     full_name = models.CharField(max_length=200)
     bio = models.TextField(blank=True, null=True)
@@ -66,10 +67,9 @@ class Teacher(models.Model):
 # Modelo para almacenar los cursos
 class CursosTeacher(models.Model):
     """
-    Modelo para almacenar los cursos disponibles en la plataforma segun su estado, 
-    este modelo almacena los cursos creados por los docentes 
-    una vez sean aprobados por el admin, para crear un curso el docente 
-    debe estar aprobado de lo contrario no podra crear un curso.
+    Modelo para almacenar los cursos disponibles en la plataforma según su estado.
+    Este modelo almacena los cursos creados por los docentes una vez sean aprobados por el admin.
+    Para crear un curso, el docente debe estar aprobado, de lo contrario no podrá crear un curso.
     """
     STATUS_CHOICES = [
         ('pendiente', 'Pendiente'),
@@ -81,8 +81,9 @@ class CursosTeacher(models.Model):
     description = models.TextField()
     teacher = models.ForeignKey(
         Teacher, 
-        on_delete=models.CASCADE, 
-        related_name='courses'
+        on_delete=models.SET_NULL,
+        related_name='courses',
+        null=True,
     )
     students_required = models.IntegerField(default=0)
     schedule = models.CharField(max_length=100, blank=True, null=True)
@@ -93,5 +94,54 @@ class CursosTeacher(models.Model):
     updated_at = models.DateTimeField(auto_now=True)  # Guarda la última actualización  
     reject_reason = models.TextField(blank=True, null=True)
     
+    # Campo adicional para saber si el curso puede comenzar
+    can_start = models.BooleanField(default=False)
+
     def __str__(self):
         return self.name
+
+    def count_students(self):
+        """
+        Contamos el número de estudiantes inscritos en este curso.
+        """
+        return self.enrollments.count()
+
+    def update_can_start(self):
+        """
+        Actualiza el campo 'can_start' si el número de estudiantes es 10 o más.
+        """
+        if self.count_students() >= 10:
+            self.can_start = True
+        else:
+            self.can_start = False
+        self.save()
+
+
+
+class StudentCourseEnrollment(models.Model):
+    """
+    Modelo para registrar la inscripción de los estudiantes en los cursos.
+    """
+    student = models.ForeignKey(
+        get_user_model(),
+        on_delete=models.CASCADE,
+        related_name='enrollments'
+    )
+    course = models.ForeignKey(
+        CursosTeacher,
+        on_delete=models.CASCADE,
+        related_name='enrollments'
+    )
+    enrolled_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.student.get_full_name()} - {self.course.name}"
+
+    # Sobreescribir el método save para actualizar el estado del curso al inscribir a un estudiante
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        # Después de guardar la inscripción, actualizamos el estado del curso
+        self.course.update_can_start()
+
+    
+    

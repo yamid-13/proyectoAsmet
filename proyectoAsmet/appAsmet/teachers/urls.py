@@ -11,4 +11,8 @@ urlpatterns = [
     path('pre-inscripcion-exito/', views.PreRegistrationSuccessView.as_view(), name='pre_registration_success'),
     
     path('crear-curso/', views.CreateCourseView.as_view(), name='create_course'),
+    
+    path('impartir-curso/<int:curso_id>/', views.StartCourseView.as_view(), name='start_course'),
+    
+    
 ]

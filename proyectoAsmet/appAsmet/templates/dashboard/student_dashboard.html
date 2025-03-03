@@ -3,13 +3,13 @@
 {% block content %}
 <div class="flex h-screen bg-gray-100">
     <!-- Sidebar -->
-    <div class="w-60 bg-blue-600 text-white flex flex-col items-center py-10">
+    <div class="w-64 bg-green-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
         <h1 class="text-2xl font-bold">Panel Estudiante</h1>
         <i class="fa-solid fa-book-open text-4xl mt-4"></i>
     </div>
 
     <!-- Main Content -->
-    <div class="flex-1 p-6">
+    <div class="flex-1 p-6 bg-white ml-64 max-h-screen overflow-hidden">
         <div class="container mx-auto">
           <h1 class="text-2xl font-bold text-center mb-6">
             Bienvenido(a) | {{ request.user.username}} {{request.user.first_name}}
@@ -38,14 +38,7 @@
                                 <p class="text-sm text-gray-600 mt-2"><strong>Estudiantes Requeridos:</strong> {{ course.students_required }}</p>
                                 <div class="mt-4">
                                     <button class="bg-blue-500 text-white py-2 px-4 rounded w-full hover:bg-blue-700 transition" 
-                                        onclick="openModal(
-                                            '{{ course.name }}', 
-                                            '{% if course.course_image %}{{ course.course_image.url }}{% else %}/static/images/default.jpg{% endif %}',
-                                            '{{ course.description }}',  
-                                            '{{ course.teacher.full_name }}', 
-                                            '{{ course.schedule }}', 
-                                            '{{ course.students_required }}'
-                                        )">
+                                    onclick="openModal('{{ course.name }}', '{{ course.course_image.url }}', '{{ course.description }}', '{{ course.teacher.full_name }}', '{{ course.schedule }}', '{{ course.students_required }}', '{{ course.id }}')">
                                         Ver detalles
                                     </button>
                                 </div>
@@ -73,29 +66,57 @@
         <button onclick="closeModal()" class="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-700 transition w-full">
             Cerrar
         </button>
+        <button id="inscriptionButton" class="mt-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 transition w-full">
+            Inscribirse
+        </button>
     </div>
 </div>
 
 <script>
-    function openModal(name, imageUrl, description, teacher, schedule, students) {
+    document.getElementById("inscriptionButton").addEventListener("click", function () {
+        let courseId = document.getElementById("modalCourseName").getAttribute("data-course-id");
+
+        fetch("{% url 'course:inscribir_curso' %}", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: "course_id=" + courseId,
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(data.message);
+                closeModal();
+            } else if (data.error) {
+                alert(data.error);
+            }
+        })
+        .catch(error => console.error("Error en la inscripción:", error));
+    });
+
+    function openModal(name, imageUrl, description, teacher, schedule, students, courseId) {
         document.getElementById("modalCourseName").innerText = name;
         document.getElementById("modalCourseImage").src = imageUrl;
         document.getElementById("modalDescriptions").innerText = description;
         document.getElementById("modalTeacher").innerText = teacher;
         document.getElementById("modalSchedule").innerText = schedule;
         document.getElementById("modalStudents").innerText = students;
+        document.getElementById("modalCourseName").setAttribute("data-course-id", courseId);
 
         const modal = document.getElementById("courseModal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
         modal.querySelector(".transform").classList.add("scale-100");
     }
-
     function closeModal() {
         const modal = document.getElementById("courseModal");
+        modal.classList.remove("flex");
         modal.classList.add("hidden");
         modal.querySelector(".transform").classList.remove("scale-100");
     }
+    
 </script>
 
 {% endblock %}

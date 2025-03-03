@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mx-auto p-6 bg-white shadow-lg rounded-lg">
+    <h3 class="text-3xl font-bold mb-6 text-center text-gray-800">Estudiantes inscritos</h3>
+
+    <div class="mb-4 flex justify-between">
+      <a href="{% url 'course:approved_courses_list' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+          Atrás
+      </a>
+     
+  </div>
+
+      <!-- Mostrar mensajes al usuario -->
+      {% if messages %}
+      <div class="mb-4">
+        {% for message in messages %}
+          <div class="p-4 mb-2 text-sm rounded-md 
+              {% if message.tags == 'success' %} bg-green-100 text-green-800 
+              {% elif message.tags == 'error' %} bg-red-100 text-red-800 
+              {% else %} bg-gray-100 text-gray-800 {% endif %}">
+              {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    <!-- Tabla para mostrar estudiantes inscritos -->
+    <table class="min-w-full bg-white shadow-md rounded-lg border border-gray-300">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="py-2 px-4 border-b text-left text-gray-600">#</th>
+          <th class="py-2 px-4 border-b text-left text-gray-600">Nombre</th>
+          <th class="py-2 px-4 border-b text-left text-gray-600">Correo</th>
+          <th class="py-2 px-4 border-b text-left text-gray-600">Fecha de Inscripción</th>
+          <th class="py-2 px-4 border-b text-left text-gray-600">Acciones</th>
+        </tr>
+      </thead>
+      
+      <tbody>
+        {% for enrollment in enrolled_students %}
+          <tr class="hover:bg-gray-50">
+            <td class="py-3 px-4 border-b text-gray-700">{{ forloop.counter }}</td>
+            <td class="py-3 px-4 border-b text-gray-700">{{ enrollment.student.username }} {{ enrollment.student.get_full_name }}</td>
+            <td class="py-3 px-4 border-b text-gray-700">{{ enrollment.student.email }}</td>
+            <td class="py-3 px-4 border-b text-gray-700">{{ enrollment.enrolled_at|date:"Y-m-d H:i" }}</td>
+            <td class="py-3 px-4 border-b text-gray-700">
+
+                <form method="post" action="{% url 'course:desinscribir_estudiante' enrollment.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded">Desinscribir</button>
+                </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="py-3 px-4 text-center text-gray-500">No hay estudiantes inscritos en este curso.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </div>
+{% endblock %}

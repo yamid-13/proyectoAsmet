@@ -1,16 +1,14 @@
 {% extends "base.html" %} {% block content %}
 <div class="flex h-screen bg-gray-100">
   <!-- Sidebar -->
-  <div class="w-64 bg-blue-600 text-white flex flex-col">
-    <i class="fa-solid fa-user-tie py-10 p-20"></i>
-    <h1 class="text-2xl font-bold mb-4 p-10 py-10">
-      {{ request.user.first_name|default:request.user.username }}
-    </h1>
+  <div class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
+
+    <h1 class="text-2xl font-bold mb-6 text-center">Panel Administrador</h1>
   </div>
 
   <!-- Main Content -->
-  <div class="flex-1 p-6">
-    <h1 class="text-2xl font-bold mb-4 text-center">Administración</h1>
+  <div class="flex-1 p-6 bg-white ml-64 max-h-screen overflow-hidden">
+    <p class="text-3xl font-bold mb-6 text-center text-gray-800">Bienvenido(a), {{ request.user.username|default:request.user.first_name }}</p>
 
     <div class="grid grid-cols-3 gap-6">
       <!-- Card 1: Usuarios -->

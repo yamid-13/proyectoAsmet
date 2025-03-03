@@ -5,44 +5,50 @@
   <title>{% block title %}Cursos Web{% endblock %}</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
-<body>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <header class="bg-blue-600 text-white w-full">
+</head>
+<body class="bg-gray-50">
+
+  <!-- Header fijo en la parte superior -->
+  <header class="bg-blue-600 text-white w-full shadow-md fixed top-0 left-0 z-50">
+
     <div class="w-full p-6 flex justify-between items-center">
         <h1 class="text-2xl font-bold">Cursos Web</h1>
-        <nav>
+        <nav class="ml-auto"> <!-- ml-auto para empujar el nav a la derecha -->
             <ul class="flex space-x-4">
-                <li><a href="/" class="hover:underline">Inicio</a></li>
-                <li><a href="/contact/" class="hover:underline">Contacto</a></li>
-
+                <li><a href="/" class="hover:text-teal-200 transition-colors duration-200">Inicio</a></li>
+                <li><a href="/contact/" class="hover:text-teal-200 transition-colors duration-200">Contacto</a></li>
                 {% if user.is_authenticated %}
                     <!-- Formulario para el cierre de sesión -->
                     <li>
                         <form method="post" action="{% url 'auth:logout' %}" class="inline">
                             {% csrf_token %}
-                            <button type="submit" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
-                                Cerrar Sesión
+                            <button type="submit" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 flex items-center space-x-2">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Cerrar Sesión</span>
                             </button>
                         </form>
                     </li>
                 {% else %}
                     <li>
-                        <a href="{% url 'auth:login' %}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200">
-                            Iniciar Sesión
+                        <a href="{% url 'auth:login' %}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 flex items-center space-x-2">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Iniciar Sesión</span>
                         </a>
                     </li>
                 {% endif %}
             </ul>
         </nav>
     </div>
+
   </header>
 
-  <!-- Contenido principal -->
-  <div>
+  <!-- Contenido principal desplazable hacia abajo -->
+  <main class="mt-24"> <!-- Ajustamos el margen superior para que el contenido no quede cubierto por el header fijo -->
     {% block content %}
     {% endblock %}
-  </div>
+  </main>
 
 </body>
 </html>

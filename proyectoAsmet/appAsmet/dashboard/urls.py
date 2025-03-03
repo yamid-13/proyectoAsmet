@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import HistorialSolicitudesView, CreateCourseView, ApproveCoursesView, ApproveCourseDetailView
+from .views import HistorialSolicitudesView, CreateCourseView, ApproveCoursesView
 
 app_name = 'dashboard'
 
@@ -34,7 +34,4 @@ urlpatterns = [
     
     path('cursos/pendientes/', ApproveCoursesView.as_view(), name="approve_courses"),
     
-    path('cursos/revision/<int:pk>/', ApproveCourseDetailView.as_view(), name="approve_course_detail"),
-
-
 ]

@@ -11,9 +11,9 @@
     <!-- Main Content -->
     <div class="flex-1 p-6 bg-white ml-64 max-h-screen overflow-hidden">
         <div class="container mx-auto">
-            <h1 class="text-2xl font-bold text-center mb-6">
-                Bienvenido(a) | {{ request.user.username }} {{ request.user.first_name }}
-            </h1>
+          <h1 class="text-2xl font-bold text-center mb-6">
+            Bienvenido(a) | {{ request.user.username}} {{request.user.first_name}}
+        </h1>
             <p class="text-center text-gray-600 mb-4">Aquí encontrarás los cursos disponibles.</p>
 
             <!-- Verificar si hay cursos disponibles -->
@@ -30,6 +30,7 @@
                                 </div>
                             {% endif %}
 
+
                             <!-- Detalles del curso -->
                             <div class="p-4">
                                 <h2 class="text-lg font-semibold text-gray-800">{{ course.name }}</h2>
@@ -39,20 +40,22 @@
                                 <div class="mt-4">
                                     <button class="bg-blue-500 text-white py-2 px-4 rounded w-full hover:bg-blue-700 transition"
                                         onclick="openModal('{{ course.name }}', 
-                                                           '{% if course.course_image and course.course_image.url %}{{ course.course_image.url }}{% else %}/static/img/default-course.jpg{% endif %}', 
-                                                           '{{ course.description }}', 
-                                                           '{{ course.teacher.full_name }}', 
-                                                           '{{ course.schedule }}', 
-                                                           '{{ course.students_required }}', 
-                                                           '{{ course.id }}')">
+                                                            '{% if course.course_image and course.course_image.url %}{{ course.course_image.url }}{% else %}/static/img/default-course.jpg{% endif %}', 
+                                                            '{{ course.description }}', 
+                                                            '{{ course.teacher.full_name }}', 
+                                                            '{{ course.schedule }}', 
+                                                            '{{ course.students_required }}', 
+                                                            '{{ course.id }}')">
                                         Ver detalles
                                     </button>
+
                                 </div>
                             </div>
                         </div>
                     {% endfor %}
                 </div>
             {% else %}
+                <!-- Mensaje si no hay cursos disponibles -->
                 <p class="text-center text-gray-500 mt-6">No hay cursos disponibles en este momento.</p>
             {% endif %}
         </div>
@@ -78,6 +81,29 @@
 </div>
 
 <script>
+    document.getElementById("inscriptionButton").addEventListener("click", function () {
+        let courseId = document.getElementById("modalCourseName").getAttribute("data-course-id");
+
+        fetch("{% url 'course:inscribir_curso' %}", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: "course_id=" + courseId,
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(data.message);
+                closeModal();
+            } else if (data.error) {
+                alert(data.error);
+            }
+        })
+        .catch(error => console.error("Error en la inscripción:", error));
+    });
+
     function openModal(name, imageUrl, description, teacher, schedule, students, courseId) {
         document.getElementById("modalCourseName").innerText = name;
         document.getElementById("modalCourseImage").src = imageUrl;
@@ -86,19 +112,19 @@
         document.getElementById("modalSchedule").innerText = schedule;
         document.getElementById("modalStudents").innerText = students;
         document.getElementById("modalCourseName").setAttribute("data-course-id", courseId);
-    
+
         const modal = document.getElementById("courseModal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
         modal.querySelector(".transform").classList.add("scale-100");
     }
-    
-    
     function closeModal() {
         const modal = document.getElementById("courseModal");
         modal.classList.remove("flex");
         modal.classList.add("hidden");
+        modal.querySelector(".transform").classList.remove("scale-100");
     }
+    
 </script>
 
 {% endblock %}

@@ -47,6 +47,8 @@ class PreRegistrationSuccessView(TemplateView):
     template_name = 'teachers/pre-registrations_success.html'
 
 
+
+
 # Vista para la creación de cursos por parte de los docentes
 class CreateCourseView(LoginRequiredMixin, CreateView):
     """
@@ -58,34 +60,47 @@ class CreateCourseView(LoginRequiredMixin, CreateView):
     success_url = reverse_lazy('dashboard:teacher_dashboard')
 
     def form_valid(self, form):
+        """
+        Se ejecuta si el formulario es válido. Aquí validamos que el docente sea aprobado antes de enviar el curso.
+        """
         teacher = Teacher.objects.filter(user=self.request.user, is_approved=True).first()
         if not teacher:
             messages.error(self.request, "No puedes crear un curso porque aún no eres un docente aprobado.")
             return redirect('dashboard:teacher_dashboard')
 
+        # Asignamos el docente y el estado del curso.
         form.instance.teacher = teacher
         form.instance.is_approved = False  # El curso debe ser revisado por el admin
         messages.success(self.request, "Tu curso ha sido enviado para revisión.")
         return super().form_valid(form)
 
+    def form_invalid(self, form):
+        """
+        Si el formulario es inválido (es decir, si alguna validación falla), mostramos los errores y no lo guardamos.
+        """
+        messages.error(self.request, "Por favor, corrige los errores del formulario.")
+        return super().form_invalid(form)
+
     def get_context_data(self, **kwargs):
         """
-        Añadimos el número de estudiantes inscritos y si el curso puede comenzar o no
+        Añadimos el número de estudiantes inscritos y si el curso puede comenzar o no.
         """
         context = super().get_context_data(**kwargs)
 
-        # Verificamos si 'self.object' tiene un valor antes de proceder
         if self.object:
-            curso = self.object  # Esto es el curso que acaba de crear el docente
-            curso.update_can_start()  # Actualiza la lógica del curso para verificar si puede comenzar
-            context['can_start'] = curso.can_start  # Añadimos el estado del curso a la vista
+            curso = self.object
+            curso.update_can_start()
+            context['can_start'] = curso.can_start
         else:
-            context['can_start'] = False  # Si el objeto no existe, asignamos un valor predeterminado
+            context['can_start'] = False
 
         return context
 
-
-
+     
+     
+     
+     
+     
 class StartCourseView(View):
     """
     Vista para que el docente inicie el curso una vez que tenga los 10 estudiantes necesarios.

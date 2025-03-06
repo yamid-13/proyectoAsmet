@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 from . import views
 
 app_name = 'teachers'
@@ -14,5 +14,5 @@ urlpatterns = [
     
     path('impartir-curso/<int:curso_id>/', views.StartCourseView.as_view(), name='start_course'),
     
-    
+     
 ]

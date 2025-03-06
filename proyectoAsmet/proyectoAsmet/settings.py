@@ -34,7 +34,11 @@ AUTH_USER_MODEL = 'appAsmet.CustomUser'
 
 THIRD_PARTY_APPS = [
     'widget_tweaks',
+    'django_ckeditor_5',
+   
+   
 ]
+
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
@@ -132,7 +136,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
+# Configuración de archivos estáticos
+STATIC_URL = '/static/'
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+#STATICFILES_DIRS = [
+    #BASE_DIR / "static", 
+#]
 
 # Configuración para manejar archivos de medios
 MEDIA_URL = '/media/'  # URL para acceder a archivos de medios
@@ -157,3 +168,37 @@ EMAIL_HOST_USER = 'ce1c47500f9f45'  # Copia el usuario SMTP desde Mailtrap
 EMAIL_HOST_PASSWORD = 'd920e5f27013cb'  # Copia la contraseña SMTP desde Mailtrap
 EMAIL_USE_TLS = True  # Habilita TLS (seguro)
 EMAIL_USE_SSL = False  # No es necesario SSL en Mailtrap
+
+CKEDITOR_5_CONFIGS = {
+    'default': {
+        "blockToolbar": [
+            "heading", "|",
+            "bold", "italic", "underline", "link", "|",
+            "bulletedList", "numberedList", "|",
+            "blockQuote"
+        ],
+        "toolbar": [
+            "heading", "|",
+            "bold", "italic", "underline", "|",
+            "bulletedList", "numberedList", "|",
+            "link", "blockQuote"
+        ],
+        "image": {
+            "toolbar": [
+                "imageTextAlternative", "|",
+                "imageStyle:alignLeft", "imageStyle:full",
+                "imageStyle:alignRight"
+            ],
+        },
+        "table": {
+            "contentToolbar": [
+                "tableColumn", "tableRow", "mergeTableCells"
+            ],
+        },
+    }
+}
+
+
+
+
+

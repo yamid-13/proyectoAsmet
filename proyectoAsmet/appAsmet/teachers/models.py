@@ -1,5 +1,7 @@
 from django.db import models
+from django_ckeditor_5.fields import CKEditor5Field
 from django.contrib.auth import get_user_model
+
 
 
 # Modelo para la preinscripción de docentes
@@ -78,7 +80,7 @@ class CursosTeacher(models.Model):
     ]
 
     name = models.CharField(max_length=200)
-    description = models.TextField()
+    description = CKEditor5Field('Descripción', config_name='default')  # Asegúrate de que este campo exista
     teacher = models.ForeignKey(
         Teacher, 
         on_delete=models.SET_NULL,

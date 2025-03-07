@@ -169,6 +169,7 @@ EMAIL_HOST_PASSWORD = 'd920e5f27013cb'  # Copia la contraseña SMTP desde Mailtr
 EMAIL_USE_TLS = True  # Habilita TLS (seguro)
 EMAIL_USE_SSL = False  # No es necesario SSL en Mailtrap
 
+
 CKEDITOR_5_CONFIGS = {
     'default': {
         "blockToolbar": [

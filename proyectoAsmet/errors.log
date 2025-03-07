@@ -15935,3 +15935,253 @@ Traceback (most recent call last):
     )
 ValueError: The 'course_image' attribute has no file associated with it.
 "GET /dashboard/student-dashboard/ HTTP/1.1" 500 213838
+Internal Server Error: /course/approved-courses/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 36, in get_queryset
+    raise ImproperlyConfigured(
+    ...<3 lines>...
+    )
+django.core.exceptions.ImproperlyConfigured: ApprovedCoursesListView is missing a QuerySet. Define ApprovedCoursesListView.model, ApprovedCoursesListView.queryset, or override ApprovedCoursesListView.get_queryset().
+"GET /course/approved-courses/ HTTP/1.1" 500 86227
+Internal Server Error: /course/inscribir/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\decorators.py", line 60, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 225, in post
+    enrollment = StudentCourseEnrollment.objects.create(student=request.user, course=course)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\teachers\models.py", line 134, in save
+    self.course.update_can_start()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'update_can_start'
+"POST /course/inscribir/ HTTP/1.1" 500 105807
+Internal Server Error: /course/inscribir/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\decorators.py", line 60, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 225, in post
+    enrollment = StudentCourseEnrollment.objects.create(student=request.user, course=course)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\teachers\models.py", line 134, in save
+    self.course.update_can_start()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'update_can_start'
+"POST /course/inscribir/ HTTP/1.1" 500 105865
+Internal Server Error: /course/inscribir/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\decorators.py", line 60, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 225, in post
+    enrollment = StudentCourseEnrollment.objects.create(student=request.user, course=course)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\teachers\models.py", line 134, in save
+    self.course.update_can_start()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'update_can_start'
+"POST /course/inscribir/ HTTP/1.1" 500 105862
+Internal Server Error: /course/inscribir/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\decorators.py", line 60, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 225, in post
+    enrollment = StudentCourseEnrollment.objects.create(student=request.user, course=course)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\teachers\models.py", line 134, in save
+    self.course.update_can_start()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'update_can_start'
+"POST /course/inscribir/ HTTP/1.1" 500 105950
+Internal Server Error: /course/inscribir/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\decorators.py", line 60, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 225, in post
+    enrollment = StudentCourseEnrollment.objects.create(student=request.user, course=course)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\teachers\models.py", line 134, in save
+    self.course.update_can_start()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'update_can_start'
+"POST /course/inscribir/ HTTP/1.1" 500 105862
+Internal Server Error: /dashboard/docentes_solicitudes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\dashboard\views.py", line 168, in get_queryset
+    if not self.request.user.is_staff and self.request.user.role != 'admin':
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+AttributeError: 'AnonymousUser' object has no attribute 'role'
+"GET /dashboard/docentes_solicitudes/ HTTP/1.1" 500 90207
+Internal Server Error: /dashboard/docentes_solicitudes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\dashboard\views.py", line 168, in get_queryset
+    if not self.request.user.is_staff and self.request.user.role != 'admin':
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\functional.py", line 253, in inner
+    return func(_wrapped, *args)
+AttributeError: 'AnonymousUser' object has no attribute 'role'
+"GET /dashboard/docentes_solicitudes/ HTTP/1.1" 500 90344
+Internal Server Error: /course/inscribir/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\decorators.py", line 60, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 225, in post
+    enrollment = StudentCourseEnrollment.objects.create(student=request.user, course=course)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\db\models\query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\teachers\models.py", line 134, in save
+    self.course.update_can_start()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'update_can_start'
+"POST /course/inscribir/ HTTP/1.1" 500 105829
+Internal Server Error: /course/approved-courses/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 154, in get
+    self.object_list = self.get_queryset()
+                       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\list.py", line 36, in get_queryset
+    raise ImproperlyConfigured(
+    ...<3 lines>...
+    )
+django.core.exceptions.ImproperlyConfigured: ApprovedCoursesListView is missing a QuerySet. Define ApprovedCoursesListView.model, ApprovedCoursesListView.queryset, or override ApprovedCoursesListView.get_queryset().
+"GET /course/approved-courses/ HTTP/1.1" 500 86304

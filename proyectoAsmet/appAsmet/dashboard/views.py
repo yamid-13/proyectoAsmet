@@ -214,6 +214,7 @@ class TeacherRegistrationRequestsView(ListView):
             raise PermissionDenied
         return Teacher.objects.filter(is_approved=False)
 
+
 class ApproveTeacherView(DetailView):
     """
     Vista para aprobar la preinscripción de un docente.(admin)
@@ -226,7 +227,7 @@ class ApproveTeacherView(DetailView):
         """Se maneja la lógica de aprobación del docente sin aprobar su curso automáticamente."""
 
         teacher_pre_registration = self.get_object()
-        print(f"Iniciando aprobación del docente: {teacher_pre_registration.first_name} {teacher_pre_registration.last_name}")
+        #print(f"Iniciando aprobación del docente: {teacher_pre_registration.first_name} {teacher_pre_registration.last_name}")
 
         if teacher_pre_registration.is_approved:
             messages.error(request, 'Este docente ya ha sido aprobado.')
@@ -250,14 +251,14 @@ class ApproveTeacherView(DetailView):
             # Marcar la solicitud como aprobada
             teacher_pre_registration.is_approved = True
             teacher_pre_registration.save()
-            print("Solicitud de preinscripción marcada como aprobada.")
+            # print("Solicitud de preinscripción marcada como aprobada.")
 
             messages.success(request, f'El docente {teacher_pre_registration.first_name} ha sido aprobado y se le ha enviado un correo con sus credenciales.')
             return redirect('dashboard:historial_solicitudes')
 
         except Exception as e:
             logger.error(f"Error al aprobar al docente: {e}")
-            print(f"Error al aprobar al docente: {e}")
+            # print(f"Error al aprobar al docente: {e}")
             messages.error(request, 'Ocurrió un error al aprobar al docente.')
             return HttpResponseRedirect(reverse('dashboard:docentes_solicitudes'))
 
@@ -265,10 +266,10 @@ class ApproveTeacherView(DetailView):
         """Crea o actualiza un usuario para el docente."""
         # Generar una contraseña aleatoria en texto plano
         password = ''.join(random.choices(string.ascii_letters + string.digits, k=12))
-        print(f"Contraseña generada: {password}")
+        # print(f"Contraseña generada: {password}")
 
         if not teacher_pre_registration.user:
-            print("No se encontró un usuario asociado, creando uno nuevo...")
+          # print("No se encontró un usuario asociado, creando uno nuevo...")
             User = get_user_model()
 
             # Crear el usuario con la contraseña en texto plano (Django encriptará la contraseña automáticamente)
@@ -278,11 +279,11 @@ class ApproveTeacherView(DetailView):
                 password=password,  # Se guardará encriptada
                 role='teacher'
             )
-            print(f"Usuario creado: {user.email}")
+            # print(f"Usuario creado: {user.email}")
             teacher_pre_registration.user = user
             teacher_pre_registration.save()
         else:
-            print("El usuario ya existía, se usará el existente.")
+            # print("El usuario ya existía, se usará el existente.")
             # Si el usuario ya existe, asignamos la contraseña en texto claro y luego la encriptamos
             teacher_pre_registration.user.set_password(password)
             teacher_pre_registration.user.save()
@@ -292,7 +293,7 @@ class ApproveTeacherView(DetailView):
 
     def send_approval_email(self, teacher_pre_registration, user, password):
         """Envía el correo con las credenciales al docente."""
-        print("Preparando para enviar el correo...")
+      # print("Preparando para enviar el correo...")
 
         # Aquí se usa la contraseña en texto plano (sin encriptar)
         result = send_mail(
@@ -306,11 +307,11 @@ class ApproveTeacherView(DetailView):
             recipient_list=[teacher_pre_registration.email],
             fail_silently=False,
         )
-        print(f"Resultado del envío de correo: {result} (1 o más indica éxito)")
+        # print(f"Resultado del envío de correo: {result} (1 o más indica éxito)")
 
     def create_teacher(self, teacher_pre_registration, user):
         """Crea el objeto Teacher sin asociar un curso todavía."""
-        print("Creando objeto Teacher...")
+        # print("Creando objeto Teacher...")
         teacher = Teacher.objects.create(
             user=user,
             full_name=f"{teacher_pre_registration.first_name} {teacher_pre_registration.last_name}",
@@ -318,7 +319,7 @@ class ApproveTeacherView(DetailView):
             specialization=teacher_pre_registration.specialty,
             is_approved=True
         )
-        print(f"Docente creado: {teacher.full_name}")
+        # print(f"Docente creado: {teacher.full_name}")
         return teacher
 
 

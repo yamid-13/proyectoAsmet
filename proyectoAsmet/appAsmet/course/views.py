@@ -9,7 +9,8 @@ from django.views.generic import View
 from appAsmet.course.forms import CursoRechazoForm  # Asegúrate de crear este formulario
 from django.http import Http404, JsonResponse
 from django.views.generic import DetailView
-
+from django.db.models import Count
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 # Vista para listar cursos, esta vista permite filtrar los cursos en el dashboard del admin
 class CursoListView(ListView):
@@ -19,7 +20,7 @@ class CursoListView(ListView):
     paginate_by = 3
 
     def get_queryset(self):
-        queryset = CursosTeacher.objects.all()
+        queryset = CursosTeacher.objects.all().order_by("created_at")  # Asegura un orden
         query = self.request.GET.get("q")
         estado = self.request.GET.get("estado")
         orden = self.request.GET.get("orden")
@@ -27,7 +28,7 @@ class CursoListView(ListView):
         if query:
             queryset = queryset.filter(name__icontains=query)
 
-        # Filtros por estado (aprobado, pendiente, rechazado)
+        # Filtros por estado
         if estado == "aprobado":
             queryset = queryset.filter(status="aprobado")
         elif estado == "pendiente":
@@ -35,7 +36,7 @@ class CursoListView(ListView):
         elif estado == "rechazado":
             queryset = queryset.filter(status="rechazado")
 
-        # Filtros por orden
+        # Aplicar orden si se selecciona en los filtros
         if orden == "nombre_asc":
             queryset = queryset.order_by("name")
         elif orden == "nombre_desc":
@@ -44,23 +45,16 @@ class CursoListView(ListView):
         return queryset
 
 
-class ApprovedCoursesListView(ListView):
-    """
-    vista para ver listado de los cursos con con el total de estudiantes inscritos en cada curso.
-    """
+class ApprovedCoursesListView(LoginRequiredMixin, ListView):
     model = CursosTeacher
     template_name = 'course/approved_courses_list.html'
     context_object_name = 'courses'
 
     def get_queryset(self):
-        return CursosTeacher.objects.filter(status='aprobado')
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        for course in context['courses']:
-            course.num_students = course.enrollments.count()
-        return context
-    
+        return CursosTeacher.objects.filter(
+            status='aprobado',
+            teacher__user=self.request.user  # Filtra por el usuario autenticado
+        ).annotate(num_students=Count('enrollments'))
   
     
 class CourseDetailView(DetailView):

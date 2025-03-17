@@ -96,11 +96,11 @@ LOGGING = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'postgres2',  # Nombre de tu base de datos
+        'NAME': 'lenovoCasa',  # Nombre de tu base de datos
         'USER': 'postgres',  # Usuario de PostgreSQL
         'PASSWORD': 'root',  # Cambia esto por tu contraseña
         'HOST': 'localhost',  # Servidor, usa localhost si está en tu máquina local
-        'PORT': '5433',  # Puerto por defecto de PostgreSQL
+        'PORT': '5432',  # Puerto por defecto de PostgreSQL
     }
 }
 

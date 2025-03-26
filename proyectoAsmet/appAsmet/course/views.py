@@ -1,8 +1,10 @@
+import logging
+from venv import logger
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, View
 from django.contrib import messages
-from appAsmet.teachers.models import CursosTeacher, StudentCourseEnrollment
+from appAsmet.teachers.models import CourseSchedule, CursosTeacher, StudentCourseEnrollment
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
 from django.views.generic import View
@@ -10,7 +12,13 @@ from appAsmet.course.forms import CursoRechazoForm  # Asegúrate de crear este f
 from django.http import Http404, JsonResponse
 from django.views.generic import DetailView
 from django.db.models import Count
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from appAsmet.course.forms import CourseScheduleForm
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.views.generic import ListView
+from django.db.models import Count
+from django.core.exceptions import ObjectDoesNotExist
+
 
 # Vista para listar cursos, esta vista permite filtrar los cursos en el dashboard del admin
 class CursoListView(ListView):
@@ -49,17 +57,35 @@ class ApprovedCoursesListView(LoginRequiredMixin, ListView):
     model = CursosTeacher
     template_name = 'course/approved_courses_list.html'
     context_object_name = 'courses'
+    #permission_required = 'teachers.view_cursosteacher'
 
     def get_queryset(self):
-        return CursosTeacher.objects.filter(
-            status='aprobado',
-            teacher__user=self.request.user  # Filtra por el usuario autenticado
-        ).annotate(num_students=Count('enrollments'))
-  
+        try:
+            return CursosTeacher.objects.filter(
+                status='aprobado',
+                teacher__user=self.request.user
+            ).annotate(num_students=Count('enrollments')).select_related('teacher').prefetch_related('enrollments')
+        except ObjectDoesNotExist:
+            logger.warning(f"No se encontraron cursos aprobados para el usuario {self.request.user}.")
+            return CursosTeacher.objects.none()
+        except Exception as e:
+            logger.error(f"Error al obtener los cursos para {self.request.user}: {str(e)}")
+            return CursosTeacher.objects.none()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        for course in context.get('courses', []):
+            setattr(course, 'can_manage_course', course.num_students >= 10)
+        return context
+
+    def handle_no_permission(self):
+        messages.error(self.request, "No tienes permiso para ver esta página.")
+        return redirect('dashboard:teacher_dashboard') 
+   
     
 class CourseDetailView(DetailView):
     """
-    Vista para mostrar los estudiantes inscritos en determinado curso.
+    Vista para mostrar los estudiantes inscritos en determinado curso rol teacher dashboard_teacher.
     """
     model = CursosTeacher
     template_name = 'course/course_detail.html' 
@@ -81,7 +107,7 @@ class CourseDetailView(DetailView):
 
 class DesinscripcionView(View):
     """
-    Vista para desinscribir a un estudiante de un curso.
+    Vista para desinscribir a un estudiante de un curso rol teacher dashboard_teacher.
     """
 
     def post(self, request, enrollment_id):
@@ -100,7 +126,6 @@ class DesinscripcionView(View):
 
         # Redirigir al detalle del curso
         return redirect('course:view_course_details', pk=enrollment.course.pk)
-
 
 
 # Vista para aprobar un curso rol admin
@@ -126,7 +151,7 @@ class CursoAprobarView(View):
 @method_decorator(decorators, name='dispatch')
 class CursoAprobarConfirmarView(View):
     """
-    Vista para confirmar la aprobación de un curso.
+    Vista para confirmar la aprobación de un curso rol admin.
     """
     def get(self, request, pk):
         curso = get_object_or_404(CursosTeacher, pk=pk)
@@ -196,25 +221,95 @@ class CursoDeleteView(DeleteView):
     template_name = "course/curso_confirm_delete.html"
     success_url = reverse_lazy("course:curso_list")
     
-
-@method_decorator(login_required, name='dispatch')
+    
+@method_decorator(login_required, name="dispatch")
 class RegisterCourseStudentView(View):
-    """
-    Vista para manejar la inscripción de un estudiante a un curso.
-    """
+    
+    def post(self, request, *args, **kwargs): 
 
-    def post(self, request, *args, **kwargs):
-        course_id = request.POST.get('course_id')
+        course_id = request.POST.get("course_id")
+
         course = CursosTeacher.objects.filter(id=course_id, status="aprobado").first()
-
         if not course:
-            return JsonResponse({"error": "El curso no está disponible o no existe."}, status=400)
+            return JsonResponse({"status": "error", "message": "El curso no está disponible o no existe."})
 
-        # Verificar si el estudiante ya está inscrito
-        existing_enrollment = StudentCourseEnrollment.objects.filter(student=request.user, course=course).exists()
-        if existing_enrollment:
-            return JsonResponse({"error": "Ya estás inscrito en este curso."}, status=400)
+        if StudentCourseEnrollment.objects.filter(student=request.user, course=course).exists():
+            return JsonResponse({"status": "warning", "message": "Ya estás inscrito en este curso."})
 
-        # Registrar la inscripción
-        enrollment = StudentCourseEnrollment.objects.create(student=request.user, course=course)
-        return JsonResponse({"message": "Inscripción exitosa.", "enrollment_id": enrollment.id}, status=200)
+        try:
+            StudentCourseEnrollment.objects.create(student=request.user, course=course)
+            return JsonResponse({"status": "success", "message": "¡Inscripción exitosa!"})
+        except Exception as e:
+            return JsonResponse({"status": "error", "message": "Error al inscribirse."})
+
+
+class MisCursosView(LoginRequiredMixin, ListView):
+    """
+    Vista para que el estudiante pueda ver los cursos a los que se a inscrito.
+    """
+    model = StudentCourseEnrollment
+    template_name = "course/mis_cursos.html"
+    context_object_name = "cursos_inscritos"
+
+    def get_queryset(self):
+        """Filtrar cursos solo del usuario autenticado"""
+        return StudentCourseEnrollment.objects.filter(student=self.request.user)
+    
+
+class CourseDetailStudentView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
+    model = StudentCourseEnrollment
+    template_name = "course/course_detail_student.html"
+    context_object_name = "enrollment"
+
+    def test_func(self):
+        """Permite el acceso solo a los estudiantes que están inscritos en el curso."""
+        enrollment = self.get_object()
+        return enrollment.student == self.request.user
+    
+    
+class CourseScheduleView(LoginRequiredMixin, View):
+    """
+    Vista para gestionar el horario del curso.
+    """
+    template_name = 'course/course_schedule.html'
+
+    def get(self, request, curso_id):
+        course = get_object_or_404(CursosTeacher, id=curso_id, teacher__user=request.user)
+        schedule = CourseSchedule.objects.filter(course=course)
+        form = CourseScheduleForm()
+        return render(request, self.template_name, {'course': course, 'schedule': schedule, 'form': form})
+
+    def post(self, request, curso_id):
+        course = get_object_or_404(CursosTeacher, id=curso_id, teacher__user=request.user)
+        form = CourseScheduleForm(request.POST)
+        if form.is_valid():
+            schedule = form.save(commit=False)
+            schedule.course = course
+            schedule.save()
+            return redirect('course:course_schedule', curso_id=course.id)
+        schedule = CourseSchedule.objects.filter(course=course)
+        return render(request, self.template_name, {'course': course, 'schedule': schedule, 'form': form})
+
+
+class CourseDashboardView(DetailView):
+    model = CursosTeacher
+    template_name = 'course/course_dashboard.html'
+    context_object_name = 'curso'
+
+
+class DeleteScheduleView(LoginRequiredMixin, View):
+    def delete(self, request, schedule_id, *args, **kwargs):
+        try:
+            schedule = CourseSchedule.objects.select_related('course__teacher__user').filter(id=schedule_id).first()
+            
+            if not schedule:
+                return JsonResponse({'success': False, 'error': 'El horario no existe'}, status=404)
+
+            if request.user != schedule.course.teacher.user:
+                return JsonResponse({'success': False, 'error': 'No tienes permisos para eliminar este horario'}, status=403)
+
+            schedule.delete()
+            return JsonResponse({'success': True, 'message': 'Horario eliminado correctamente'})
+
+        except Exception as e:
+            return JsonResponse({'success': False, 'error': f'Error al eliminar el horario: {str(e)}'}, status=500)

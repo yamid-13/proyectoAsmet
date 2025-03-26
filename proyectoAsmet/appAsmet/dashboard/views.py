@@ -82,6 +82,7 @@ class TeachersDashboardView(LoginRequiredMixin, ListView):
     template_name = 'dashboard/teacher_dashboard.html'
     context_object_name = 'courses'
     paginate_by = 7  
+    
 
     def dispatch(self, request, *args, **kwargs):
         """Verificación si el usuario es un docente"""
@@ -336,9 +337,6 @@ class ApproveCoursesView(ListView):
         return CursosTeacher.objects.filter(is_approved=False)
 
 
-
-
-
 class HistorialSolicitudesView(ListView):
     """
     Vista para ver el historial de solicitudes aprobadas y rechazadas de los docentes  (solo para admin).
@@ -420,5 +418,5 @@ class RejectTeacherView(DetailView):
         except Exception as e:
             messages.error(request, 'Ocurrió un error al rechazar al docente.')
             print(f"Error al rechazar al docente: {e}")
-
+        
         return redirect('dashboard:docentes_solicitudes')

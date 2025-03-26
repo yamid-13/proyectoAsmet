@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+ <!-- Sidebar -->
+ <div class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
+        <div class="flex flex-col items-center">
+        <i class="fas fa-chalkboard-teacher text-5xl mb-2"></i>
+        <h1 class="text-2xl font-bold">Panel Docente</h1>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav class="mt-6 space-y-4">
+        <a href="{% url 'dashboard:teacher_dashboard' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-home"></i> Inicio
+        </a>
+
+        <a href="{% url 'teachers:create_course' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-plus-circle"></i> Crear Curso
+        </a>
+
+        <a href="{% url 'course:approved_courses_list' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-list-alt"></i> Cursos e Inscripciones
+        </a>
+
+        <a href="#" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-user-circle"></i> Perfil
+        </a>
+        </nav>
+  </div>
+
+  <div class="flex-1 p-6 bg-white ml-64 max-h-screen overflow-hidden">
+    <h1 class="text-3xl font-bold text-center text-gray-800">Horario de {{ course.name }}</h1>
+
+        <!-- Formulario para agregar horarios -->
+        <div class="mt-6 bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold mb-4">Agregar horario</h2>
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-gray-700">Día</label>
+                        {{ form.day_of_week }}
+                    </div>
+                    <div>
+                        <label class="block text-gray-700">Hora de inicio</label>
+                        {{ form.start_time }}
+                    </div>
+                    <div>
+                        <label class="block text-gray-700">Hora de fin</label>
+                        {{ form.end_time }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg shadow-md transition duration-300">
+                    Agregar horario
+                </button>
+            </form>
+        </div>
+
+        <!-- Lista de horarios -->
+        <div class="mt-8">
+            <h2 class="text-xl font-semibold mb-4">Horarios del curso</h2>
+            <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+                <thead>
+                    <tr class="border-b bg-gray-100">
+                        <th class="px-6 py-3 text-left text-gray-700">Día</th>
+                        <th class="px-6 py-3 text-left text-gray-700">Hora de inicio</th>
+                        <th class="px-6 py-3 text-left text-gray-700">Hora de fin</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in schedule %}
+                    <tr id="schedule-{{ entry.id }}" class="border-b">
+                        <td class="px-6 py-4">{{ entry.get_day_of_week_display }}</td>
+                        <td class="px-6 py-4">{{ entry.start_time }}</td>
+                        <td class="px-6 py-4">{{ entry.end_time }}</td>
+                        <td>
+                            <button class="btn-delete bg-red-500 text-white px-3 py-1 rounded" data-id="{{ entry.id }}">
+                                ❌ Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">No hay horarios asignados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botón para regresar -->
+        <div class="mt-6">
+            <a href="{% url 'course:course_dashboard' course.pk %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md transition duration-300">
+                Volver
+            </a>
+        </div>
+  </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll(".btn-delete").forEach(button => {
+            button.addEventListener("click", function() {
+                let scheduleId = this.getAttribute("data-id");
+
+                fetch(`/course/curso/horario/${scheduleId}/eliminar/`, {
+                    method: "DELETE",
+                    headers: {
+                        "X-CSRFToken": "{{ csrf_token }}",
+                        "Content-Type": "application/json"
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById(`schedule-${scheduleId}`).remove();
+                        alert("Horario eliminado con éxito.");
+                    } else {
+                        alert("Error: " + data.error);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+            });
+        });
+    });
+    </script>
+
+
+
+{% endblock %}

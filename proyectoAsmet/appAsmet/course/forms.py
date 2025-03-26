@@ -1,5 +1,5 @@
 from django import forms
-from appAsmet.teachers.models import CursosTeacher, Teacher
+from appAsmet.teachers.models import CourseSchedule, CursosTeacher, Teacher
 
 class CursoForm(forms.ModelForm):
     class Meta:
@@ -36,3 +36,12 @@ class CursoRechazoForm(forms.Form):
         label="Comentario de rechazo",
         required=True
     )
+    
+class CourseScheduleForm(forms.ModelForm):
+    class Meta:
+        model = CourseSchedule
+        fields = ['day_of_week', 'start_time', 'end_time']
+        widgets = {
+            'start_time': forms.TimeInput(attrs={'type': 'time'}),
+            'end_time': forms.TimeInput(attrs={'type': 'time'}),
+        }

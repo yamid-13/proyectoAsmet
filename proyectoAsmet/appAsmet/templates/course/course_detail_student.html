@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <div class="w-64 bg-green-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
+        <div class="flex flex-col items-center">
+            <i class="fa-solid fa-book-open text-5xl mb-2"></i>
+            <h1 class="text-2xl font-bold">Panel Estudiante</h1>
+        </div>  
+        <nav class="mt-6 space-y-4">
+            <a href="{% url 'dashboard:student_dashboard' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+                <i class="fa-solid fa-house"></i> Inicio
+            </a>
+            <a href="#" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+                <i class="fa-solid fa-folder-open"></i> Materiales de Estudio
+            </a>
+            <a href="#" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+                <i class="fa-solid fa-comments"></i> Foro
+            </a>
+            <a href="#" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+                <i class="fa-solid fa-gear"></i> Configuración
+            </a>
+        </nav>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="ml-64 flex flex-col items-center w-full p-6">
+        <!-- Portada del curso -->
+        <div class="relative w-full max-w-4xl">
+            <img src="{{ enrollment.course.course_image.url }}" alt="{{ enrollment.course.name }}" class="w-full h-64 object-cover rounded-lg shadow-lg">
+            <div class="absolute bottom-0 left-0 bg-black bg-opacity-50 text-white p-4 w-full rounded-b-lg">
+                <h1 class="text-3xl font-bold">{{ enrollment.course.name }}</h1>
+            </div>
+        </div>
+        
+        <!-- Barra de progreso -->
+        <div class="w-full max-w-4xl bg-white p-6 mt-6 shadow-lg rounded-lg">
+            <h2 class="text-xl font-bold mb-2">Progreso del Curso</h2>
+            <div class="w-full bg-gray-200 rounded-full h-6 overflow-hidden">
+                <div class="bg-blue-500 h-6 text-white text-sm text-center leading-6" style="width: {{ enrollment.progress }}%">
+                    {{ enrollment.progress }}%
+                </div>
+            </div>
+        </div>
+        
+        <!-- Información del curso -->
+        <div class="w-full max-w-4xl bg-white p-6 mt-6 shadow-lg rounded-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <p class="text-gray-600"><strong>Profesor:</strong> {{ enrollment.course.teacher.full_name }}</p>
+                    <p class="text-gray-600"><strong>Horario:</strong> {{ enrollment.course.schedule }}</p>
+                    <p class="text-gray-600"><strong>Fecha de inscripción:</strong> {{ enrollment.date_enrolled }}</p>
+                </div>
+                <div>
+                    <p class="text-gray-600"><strong>Estado:</strong> 
+                        {% if enrollment.status == 'aprobado' %}
+                            <span class="text-green-600 font-bold">Aprobado</span>
+                        {% elif enrollment.status == 'pendiente' %}
+                            <span class="text-yellow-600 font-bold">Pendiente</span>
+                        {% else %}
+                            <span class="text-red-600 font-bold">Rechazado</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            <p class="text-gray-600 mt-4">{{ enrollment.course.description|safe }}</p>
+        </div>
+
+        <!-- Asistencias e Inasistencias -->
+        <div class="w-full max-w-4xl bg-white p-6 mt-6 shadow-lg rounded-lg">
+            <h2 class="text-xl font-bold mb-4">Registro de Asistencia</h2>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2 text-green-600 text-lg">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Asistencias: {{ enrollment.attendance_count }}/{{ enrollment.total_classes }}</span>
+                </div>
+                <div class="flex items-center gap-2 text-red-600 text-lg">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <span>Inasistencias: {{ enrollment.absences }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Próximos eventos/tareas -->
+        <div class="w-full max-w-4xl bg-white p-6 mt-6 shadow-lg rounded-lg">
+            <h2 class="text-xl font-bold mb-2">Próximos Eventos</h2>
+            <ul class="list-disc ml-6 text-gray-700">
+                {% for event in upcoming_events %}
+                    <li>{{ event.title }} - {{ event.date }}</li>
+                {% empty %}
+                    <li>No hay eventos próximos.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <!-- Acciones rápidas -->
+        <div class="mt-6 flex flex-wrap gap-4">
+            <a href="{% url 'course:mis_cursos' %}" class="bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded-md shadow-md">Volver a mis cursos</a>
+            <a href="#" class="bg-green-500 hover:bg-green-700 text-white px-4 py-2 rounded-md shadow-md">Acceder al material</a>
+            <a href="#" class="bg-purple-500 hover:bg-purple-700 text-white px-4 py-2 rounded-md shadow-md">Foro del curso</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

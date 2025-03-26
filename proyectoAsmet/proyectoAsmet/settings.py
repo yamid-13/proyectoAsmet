@@ -96,7 +96,7 @@ LOGGING = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'CursosWeb',  # Nombre de tu base de datos
+        'NAME': 'CursosWeb1',  # Nombre de tu base de datos
         'USER': 'postgres',  # Usuario de PostgreSQL
         'PASSWORD': 'root',  # Cambia esto por tu contraseña
         'HOST': 'localhost',  # Servidor, usa localhost si está en tu máquina local
@@ -198,6 +198,8 @@ CKEDITOR_5_CONFIGS = {
         },
     }
 }
+
+DEBUG = True  # Asegúrate de que esté activado en desarrollo
 
 
 

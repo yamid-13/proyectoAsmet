@@ -29,7 +29,6 @@
         </form>
     </div>
     
-    
     <!-- Mostrar mensajes al usuario -->
     {% if messages %}
     <div class="mb-4">
@@ -67,7 +66,7 @@
                 {% for curso in cursos %}
                 <tr class="border-b hover:bg-gray-50">
                     <td class="py-3 px-6">{{ curso.name }}</td>
-                    <td class="py-3 px-6">{{ curso.description }}</td>
+                    <td class="py-3 px-6">{{ curso.description|safe }}</td>
                     <td class="py-3 px-6 text-center">{{ curso.teacher.full_name }}</td>
                     <td class="py-3 px-6 text-center">{{ curso.students_required }}</td>  
                     <td class="py-3 px-6 text-center">

@@ -1,132 +1,195 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %} {% block content %}
 
-{% block content %}
-
-<div class="flex h-screen bg-gray-50 overflow-hidden">
-  <!-- Sidebar -->
-  <div class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-screen top-0 left-0 z-10 pt-24">
-    <h1 class="text-2xl font-bold mb-6 text-center">Panel Docente</h1>
-
-    <!-- Menú de navegación -->
-    <ul class="space-y-4">
-      <li>
-        <a href="{% url 'teachers:create_course' %}" class="flex items-center text-white hover:text-teal-200 transition duration-200">
-            <i class="fas fa-book mr-3"></i> Crear curso
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'course:approved_courses_list' %}" class="flex items-center text-white hover:text-teal-200 transition duration-200">
-            <i class="fas fa-check-circle mr-3"></i> Cursos disponibles e inscripciones
-        </a>
-      </li>
-      <li>
-        <a href="#" class="flex items-center text-white hover:text-teal-200 transition duration-200">
-          <i class="fas fa-user mr-3"></i> Perfil
-        </a>
-      </li>
-    </ul>
+<!-- Sidebar -->
+<div
+  class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24"
+>
+  <div class="flex flex-col items-center">
+    <i class="fas fa-chalkboard-teacher text-5xl mb-2"></i>
+    <h1 class="text-2xl font-bold">Panel Docente</h1>
   </div>
 
-  <!-- Contenedor principal -->
-  <div class="flex-1 pl-64 flex items-center justify-center">
-    <!-- Formulario -->
-    <div class="bg-white p-6 rounded-lg shadow-md w-full max-w-2xl">
-      <h1 class="text-xl font-semibold text-center text-gray-700 mb-4">Crear Nuevo Curso</h1>
+  <!-- Menú de navegación -->
+  <nav class="mt-6 space-y-4">
+    <a
+      href="{% url 'dashboard:teacher_dashboard' %}"
+      class="flex items-center gap-2 text-lg font-semibold hover:underline"
+    >
+      <i class="fas fa-home"></i> Inicio
+    </a>
 
-      <!-- Mensajes de éxito o error -->
-      {% if messages %}
-      <div class="mb-4">
-        {% for message in messages %}
-        <p class="text-center text-white py-2 px-4 rounded {% if message.tags == 'success' %}bg-green-500{% elif message.tags == 'error' %}bg-red-500{% endif %}">
-          {{ message }}
-        </p>
-        {% endfor %}
-      </div>
-      {% endif %}
+    <a
+      href="{% url 'teachers:create_course' %}"
+      class="flex items-center gap-2 text-lg font-semibold hover:underline"
+    >
+      <i class="fas fa-plus-circle"></i> Crear Curso
+    </a>
 
-      <!-- Formulario -->
-      <form method="POST" enctype="multipart/form-data" class="space-y-4">
-        {% csrf_token %}
+    <a
+      href="{% url 'course:approved_courses_list' %}"
+      class="flex items-center gap-2 text-lg font-semibold hover:underline"
+    >
+      <i class="fas fa-list-alt"></i> Cursos e Inscripciones
+    </a>
 
-        <!-- Nombre del Curso -->
-        <div>
-          <label for="id_name" class="block text-gray-700 font-semibold text-sm">Nombre del Curso</label>
-          <input type="text" name="name" id="id_name" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors" value="{{ form.name.value|default_if_none:'' }}">
-          {% if form.name.errors %}
-          <div class="text-red-500 text-sm mt-1">
-            {% for error in form.name.errors %}
-              <p>{{ error }}</p>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
+    <a
+      href="#"
+      class="flex items-center gap-2 text-lg font-semibold hover:underline"
+    >
+      <i class="fas fa-user-circle"></i> Perfil
+    </a>
+  </nav>
+</div>
 
-        <!-- Descripción del Curso (usando CKEditor) -->
-        <div>
-          <label for="id_description" class="block text-gray-700 font-semibold text-sm">Descripción</label>
-          {{ form.description|safe}}
-          {% if form.description.errors %}
-          <div class="text-red-500 text-sm mt-1">
-            {% for error in form.description.errors %}
-              <p>{{ error }}</p>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
+<!-- Contenedor principal -->
+<div class="flex-1 pl-64 flex items-center justify-center">
+  <!-- Formulario -->
+  <div class="bg-white p-6 rounded-lg shadow-md w-full max-w-2xl">
+    <h1 class="text-xl font-semibold text-center text-gray-700 mb-4">
+      Crear Nuevo Curso
+    </h1>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Estudiantes Requeridos -->
-          <div>
-            <label for="id_students_required" class="block text-gray-700 font-semibold text-sm">Estudiantes Requeridos</label>
-            <input type="number" name="students_required" id="id_students_required" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors" value="{{ form.students_required.value|default_if_none:'' }}">
-            {% if form.students_required.errors %}
-            <div class="text-red-500 text-sm mt-1">
-              {% for error in form.students_required.errors %}
-                <p>{{ error }}</p>
-              {% endfor %}
-            </div>
-            {% endif %}
-          </div>
-
-          <!-- Horario -->
-          <div>
-            <label for="id_schedule" class="block text-gray-700 font-semibold text-sm">Horario</label>
-            <input type="text" name="schedule" id="id_schedule" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors" value="{{ form.schedule.value|default_if_none:'' }}">
-            {% if form.schedule.errors %}
-            <div class="text-red-500 text-sm mt-1">
-              {% for error in form.schedule.errors %}
-                <p>{{ error }}</p>
-              {% endfor %}
-            </div>
-            {% endif %}
-          </div>
-        </div>
-
-        <!-- Imagen del Curso -->
-        <div>
-          <label for="id_course_image" class="block text-gray-700 font-semibold text-sm">Imagen del Curso</label>
-          <input type="file" name="course_image" id="id_course_image" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors">
-          {% if form.course_image.errors %}
-          <div class="text-red-500 text-sm mt-1">
-            {% for error in form.course_image.errors %}
-              <p>{{ error }}</p>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
-
-        <!-- Botones -->
-        <div class="mb-4 p-5 flex justify-between space-x-4">
-          <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300 w-full md:w-auto">
-            Enviar curso
-          </button>
-
-          <a href="{% url 'dashboard:teacher_dashboard' %}" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300 w-full md:w-auto text-center">
-            Cancelar
-          </a>
-        </div>
-      </form>
+    <!-- Mensajes de éxito o error -->
+    {% if messages %}
+    <div class="mb-4">
+      {% for message in messages %}
+      <p
+        class="text-center text-white py-2 px-4 rounded {% if message.tags == 'success' %}bg-green-500{% elif message.tags == 'error' %}bg-red-500{% endif %}"
+      >
+        {{ message }}
+      </p>
+      {% endfor %}
     </div>
+    {% endif %}
+
+    <!-- Formulario -->
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
+      {% csrf_token %}
+
+      <!-- Nombre del Curso -->
+      <div>
+        <label for="id_name" class="block text-gray-700 font-semibold text-sm"
+          >Nombre del Curso</label
+        >
+        <input
+          type="text"
+          name="name"
+          id="id_name"
+          class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors"
+          value="{{ form.name.value|default_if_none:'' }}"
+        />
+        {% if form.name.errors %}
+        <div class="text-red-500 text-sm mt-1">
+          {% for error in form.name.errors %}
+          <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Descripción del Curso (usando CKEditor) -->
+      <div>
+        <label
+          for="id_description"
+          class="block text-gray-700 font-semibold text-sm"
+          >Descripción</label
+        >
+        {{ form.description|safe}} {% if form.description.errors %}
+        <div class="text-red-500 text-sm mt-1">
+          {% for error in form.description.errors %}
+          <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Estudiantes Requeridos -->
+        <div>
+          <label
+            for="id_students_required"
+            class="block text-gray-700 font-semibold text-sm"
+            >Estudiantes Requeridos</label
+          >
+          <input
+            type="number"
+            name="students_required"
+            id="id_students_required"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors"
+            value="{{ form.students_required.value|default_if_none:'' }}"
+          />
+          {% if form.students_required.errors %}
+          <div class="text-red-500 text-sm mt-1">
+            {% for error in form.students_required.errors %}
+            <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Horario -->
+        <div>
+          <label
+            for="id_schedule"
+            class="block text-gray-700 font-semibold text-sm"
+            >Horario</label
+          >
+          <input
+            type="text"
+            name="schedule"
+            id="id_schedule"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors"
+            value="{{ form.schedule.value|default_if_none:'' }}"
+          />
+          {% if form.schedule.errors %}
+          <div class="text-red-500 text-sm mt-1">
+            {% for error in form.schedule.errors %}
+            <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Imagen del Curso -->
+      <div>
+        <label
+          for="id_course_image"
+          class="block text-gray-700 font-semibold text-sm"
+          >Imagen del Curso</label
+        >
+        <input
+          type="file"
+          name="course_image"
+          id="id_course_image"
+          class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 transition-colors"
+        />
+        {% if form.course_image.errors %}
+        <div class="text-red-500 text-sm mt-1">
+          {% for error in form.course_image.errors %}
+          <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Botones -->
+      <div class="mb-4 p-5 flex justify-between space-x-4">
+        <button
+          type="submit"
+          class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300 w-full md:w-auto"
+        >
+          Enviar curso
+        </button>
+
+        <a
+          href="{% url 'dashboard:teacher_dashboard' %}"
+          class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300 w-full md:w-auto text-center"
+        >
+          Cancelar
+        </a>
+      </div>
+    </form>
   </div>
 </div>
 

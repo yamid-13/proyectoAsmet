@@ -31,6 +31,16 @@ class CursoAdmin(admin.ModelAdmin):
 
 @admin.register(Teacher)
 class TeacherAdmin(admin.ModelAdmin):
-    list_display = ('full_name', 'specialization', 'is_approved', 'created_at')
-    list_filter = ('is_approved', 'specialization')  # Filtra por si está aprobado o no
-    search_fields = ('full_name', 'specialization')  # Permite búsqueda por nombre o especialización
+    list_display = ['full_name', 'title', 'is_approved', 'created_at']
+    list_filter = ['is_approved']
+    actions = ['approve_teachers', 'reject_teachers']
+
+    def approve_teachers(self, request, queryset):
+        queryset.update(is_approved=True)
+        self.message_user(request, "Docentes aprobados exitosamente.")
+    approve_teachers.short_description = "Aprobar docentes seleccionados"
+
+    def reject_teachers(self, request, queryset):
+        queryset.update(is_approved=False)
+        self.message_user(request, "Docentes rechazados exitosamente.")
+    reject_teachers.short_description = "Rechazar docentes seleccionados"

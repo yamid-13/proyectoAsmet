@@ -14,5 +14,9 @@ urlpatterns = [
     
     path('impartir-curso/<int:curso_id>/', views.StartCourseView.as_view(), name='start_course'),
     
+    
+    
+    
+    
      
 ]

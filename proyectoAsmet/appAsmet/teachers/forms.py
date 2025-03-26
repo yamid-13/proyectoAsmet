@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model
-from .models import TeacherPreRegistration, CursosTeacher, Teacher
+from .models import CourseSchedule, TeacherPreRegistration, CursosTeacher, Teacher
 from django.core.exceptions import ValidationError
 from django_ckeditor_5.widgets import CKEditor5Widget  # Importamos el widget de CKEditor 5
 import re
@@ -85,3 +85,4 @@ class CursosTeacherForm(forms.ModelForm):
         if students_required < 1:
             raise ValidationError('El número de estudiantes requeridos debe ser al menos 1.')
         return students_required
+

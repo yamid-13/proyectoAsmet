@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex min-h-screen bg-gray-50 pl-64">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
+    <div class="flex flex-col items-center">
+      <i class="fas fa-chalkboard-teacher text-5xl mb-2"></i>
+      <h1 class="text-2xl font-bold">Panel Docente</h1>
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav class="mt-6 space-y-4">
+      <a href="{% url 'dashboard:teacher_dashboard' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+        <i class="fas fa-home"></i> Inicio
+      </a>
+
+      <a href="{% url 'teachers:create_course' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+        <i class="fas fa-plus-circle"></i> Crear Curso
+      </a>
+
+      <a href="{% url 'course:approved_courses_list' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+        <i class="fas fa-list-alt"></i> Cursos e Inscripciones
+      </a>
+
+      <a href="#" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+        <i class="fas fa-user-circle"></i> Perfil
+      </a>
+    </nav>
+  </div>
+
+  <div class="flex flex-col w-full p-8">
+      <h1 class="text-3xl font-bold mb-8 text-center text-gray-800">Administración del Curso: {{ curso.name }}</h1>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          
+          <a href="{% url 'course:course_schedule' curso.pk %}" class="bg-blue-500 hover:bg-blue-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+              Horario del curso
+          </a>
+          
+          <a href="#" class="bg-green-500 hover:bg-green-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+              Tomar asistencia
+          </a>
+
+          <a href="#" class="bg-yellow-500 hover:bg-yellow-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+              Material de estudio
+          </a>
+
+          <a href="#" class="bg-red-500 hover:bg-red-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+              Administrar estudiantes
+          </a>
+      </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -2,8 +2,7 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path
-from .views import CursoListView, CursoCreateView, CursoUpdateView, CursoDeleteView, CursoAprobarView, CursoRechazarView, CursoAprobarConfirmarView, DesinscripcionView, RegisterCourseStudentView, ApprovedCoursesListView, CourseDetailView
-
+from .views import CourseDetailStudentView, CourseDashboardView, CourseScheduleView, CursoListView, CursoCreateView, CursoUpdateView, CursoDeleteView, CursoAprobarView, CursoRechazarView, CursoAprobarConfirmarView, DeleteScheduleView, DesinscripcionView, MisCursosView, RegisterCourseStudentView, ApprovedCoursesListView, CourseDetailView
 
 
 app_name = "course"
@@ -20,6 +19,11 @@ urlpatterns = [
     path('curso/aprobar/confirmar/<int:pk>/', CursoAprobarConfirmarView.as_view(), name='curso_aprobar_confirmar'),
     path("<int:pk>/rechazar/", CursoRechazarView.as_view(), name="curso_rechazar"),
     path('inscribir/', RegisterCourseStudentView.as_view(), name='inscribir_curso'),
+    path('mis-cursos/', MisCursosView.as_view(), name='mis_cursos'),
+    path('mis-cursos/detalle/<int:pk>/', CourseDetailStudentView.as_view(), name='detalle_curso_estudiante'),
+    path('curso/<int:curso_id>/horario/', CourseScheduleView.as_view(), name='course_schedule'),
+    path('curso/horario/<int:schedule_id>/eliminar/', DeleteScheduleView.as_view(), name='delete_schedule'),
+    path('curso/<int:pk>/dashboard/', CourseDashboardView.as_view(), name='course_dashboard'),
 ]
 
 if settings.DEBUG:

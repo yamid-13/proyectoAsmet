@@ -1,13 +1,12 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib import messages
 from django.views.generic import CreateView, TemplateView
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import TeacherPreRegistrationForm, CursosTeacherForm
-from .models import TeacherPreRegistration, Teacher, CursosTeacher
+from .models import CourseSchedule, TeacherPreRegistration, Teacher, CursosTeacher
 from django.shortcuts import redirect
 from django.views import View
-
 
 
 class TeacherPreRegistrationView(CreateView):
@@ -27,8 +26,6 @@ class PreRegistrationSuccessView(TemplateView):
     Vista para la página de éxito después de la preinscripción.
     """
     template_name = 'teachers/pre-registrations_success.html'
-
-
 
 
 # Vista para la creación de cursos por parte de los docentes
@@ -78,24 +75,31 @@ class CreateCourseView(LoginRequiredMixin, CreateView):
 
         return context
 
-     
-        
-class StartCourseView(View):
-    """
-    Vista para que el docente inicie el curso una vez que tenga los 10 estudiantes necesarios.
-    """
+           
+class StartCourseView(LoginRequiredMixin, View):
     def post(self, request, *args, **kwargs):
         curso_id = self.kwargs.get('curso_id')
-        curso = CursosTeacher.objects.get(id=curso_id)
+        curso = get_object_or_404(CursosTeacher, id=curso_id)
 
-        # Verificamos si el curso tiene al menos 10 estudiantes
-        if curso.can_start():
+        # Verificar que el usuario sea el docente del curso
+        if curso.teacher.user != request.user:
+            messages.error(request, "No tienes permiso para iniciar este curso.")
+            return redirect('dashboard:teacher_dashboard')
+
+        # Verificar si el curso tiene al menos 10 estudiantes
+        if curso.count_students() >= 10:
+            curso.teacher_confirmed_start = True
             curso.status = 'aprobado'
             curso.save()
-            messages.success(request, "El curso ha comenzado.")
+            messages.success(request, "El curso ha comenzado con éxito.")
         else:
-            messages.error(request, "El curso ya no tiene suficientes estudiantes para comenzar.")
+            messages.error(request, "El curso aún no tiene suficientes estudiantes para comenzar.")
 
-        return redirect('dashboard:teacher_dashboard')
+        return redirect('course:approved_courses_list')
 
-    
+
+
+
+
+
+

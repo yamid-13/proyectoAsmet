@@ -1,66 +1,128 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %} 
 
 {% block content %}
-<div class="container mx-auto py-6">
-    <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">Cursos disponibles - estudiantes inscritos</h1>
-
-    <div class="mb-4 flex justify-between">
-        <a href="{% url 'dashboard:teacher_dashboard' %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
-            Atrás
-        </a>
+<div class="flex h-screen bg-gray-50">
+  <!-- Sidebar -->
+  <div
+    class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24"
+  >
+    <div class="flex flex-col items-center">
+      <i class="fas fa-chalkboard-teacher text-5xl mb-2"></i>
+      <h1 class="text-2xl font-bold">Panel Docente</h1>
     </div>
 
-    <!-- Mostrar mensajes al usuario -->
+    <!-- Menú de navegación -->
+    <nav class="mt-6 space-y-4">
+      <a
+        href="{% url 'dashboard:teacher_dashboard' %}"
+        class="flex items-center gap-2 text-lg font-semibold hover:underline"
+      >
+        <i class="fas fa-home"></i> Inicio
+      </a>
+      <a
+        href="{% url 'teachers:create_course' %}"
+        class="flex items-center gap-2 text-lg font-semibold hover:underline"
+      >
+        <i class="fas fa-plus-circle"></i> Crear Curso
+      </a>
+      <a
+        href="{% url 'course:approved_courses_list' %}"
+        class="flex items-center gap-2 text-lg font-semibold hover:underline"
+      >
+        <i class="fas fa-list-alt"></i> Cursos e Inscripciones
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-2 text-lg font-semibold hover:underline"
+      >
+        <i class="fas fa-user-circle"></i> Perfil
+      </a>
+    </nav>
+  </div>
+
+  <div class="flex-1 p-6 bg-white ml-64 max-h-screen overflow-hidden">
+    <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">
+      Cursos disponibles - estudiantes inscritos
+    </h1>
+
     {% if messages %}
-    <div class="mb-4">
-        {% for message in messages %}
-        <div class="p-4 mb-2 text-sm rounded-md 
-            {% if message.tags == 'success' %} bg-green-100 text-green-800 
-            {% elif message.tags == 'error' %} bg-red-100 text-red-800 
-            {% else %} bg-gray-100 text-gray-800 {% endif %}">
-            {{ message }}
-        </div>
-        {% endfor %}
-    </div>
+      <div class="container mx-auto p-4">
+          {% for message in messages %}
+              <div class="p-4 mb-4 rounded-lg {% if message.tags == 'success' %}bg-green-500 text-white{% elif message.tags == 'error' %}bg-red-500 text-white{% elif message.tags == 'warning' %}bg-yellow-500 text-black{% endif %}">
+                  {{ message }}
+              </div>
+          {% endfor %}
+      </div>
     {% endif %}
 
-    <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
-        <thead>
-            <tr class="border-b bg-gray-100">
-                <th class="px-6 py-3 text-left text-gray-700">Curso disponible</th>
-                <th class="px-6 py-3 text-left text-gray-700">Total estudiantes</th>
-                <th class="px-6 py-3 text-left text-gray-700"></th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for course in courses %}
-            <tr class="border-b">
-                <td class="px-6 py-4">{{ course.name }}</td>
-                <td class="px-6 py-4">{{ course.count_students }}</td>
+    <table
+      class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md"
+    >
+      <thead>
+        <tr class="border-b bg-gray-100">
+          <th class="px-6 py-3 text-left text-gray-700">Curso disponible</th>
+          <th class="px-6 py-3 text-left text-gray-700">Total estudiantes</th>
+          <th class="px-6 py-3 text-left text-gray-700"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for course in courses %}
+        <tr class="border-b">
+          <td class="px-6 py-4">{{ course.name }}</td>
+          <td class="px-6 py-4">{{ course.count_students_property }}</td>
+          <td class="px-6 py-4 flex gap-2">
+            <a
+              href="{% url 'course:view_course_details' pk=course.id %}"
+              class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md"
+            >
+              Ver Detalles
+            </a>
 
-                <td class="px-6 py-4">
-                    <a href="{% url 'course:view_course_details' pk=course.id %}" class="text-blue-500 hover:text-blue-700">Ver Detalles</a>
-
-                    <!-- Botón para impartir curso si el curso tiene al menos 10 estudiantes -->
-                    {% if course.can_start %}
-                    <form method="post" action="{% url 'teachers:start_course' curso_id=course.id %}">
-                        {% csrf_token %}
-                        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
-                            Impartir curso
-                        </button>
-                    </form>
-                {% else %}
-                    <p class="text-gray-500">El curso aún no tiene suficientes estudiantes.</p>
-                {% endif %}
-                
-                </td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="3" class="px-6 py-4 text-center text-gray-500">No hay cursos aprobados.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
+            {% if course.teacher_confirmed_start %}
+            <!-- Curso ya iniciado: Mostrar "Administrar curso" y "Curso en marcha" -->
+            <a
+              href="{% url 'course:course_dashboard' course.id %}"
+              class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300"
+            >
+              Administrar curso
+            </a>
+            <span
+              class="bg-green-600 text-white px-4 py-2 rounded-lg font-semibold shadow-md"
+            >
+              Curso en marcha
+            </span>
+            {% elif course.count_students_property >= 10 %}
+            <!-- Curso aún no iniciado, pero con 10+ estudiantes: Mostrar "Impartir Curso" -->
+            <form
+              method="post"
+              action="{% url 'teachers:start_course' curso_id=course.id %}"
+            >
+              {% csrf_token %}
+              <button
+                type="submit"
+                class="bg-green-500 hover:bg-green-700 text-white py-2 px-4 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105"
+              >
+                Impartir curso
+              </button>
+            </form>
+            {% else %}
+            <!-- No hay suficientes estudiantes -->
+            <p class="text-gray-500 italic">
+              El curso aún no tiene suficientes estudiantes.
+            </p>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="px-6 py-4 text-center text-gray-500">
+            No hay cursos aprobados.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
     </table>
+  </div>
 </div>
+
 {% endblock %}

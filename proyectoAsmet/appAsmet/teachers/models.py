@@ -1,8 +1,11 @@
+from django.http import HttpResponseForbidden
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from datetime import timedelta
 from django.db import models
 from django_ckeditor_5.fields import CKEditor5Field
 from django.contrib.auth import get_user_model
+from appAsmet.models import CustomUser
 
 
 # Modelo para la preinscripción de docentes
@@ -66,6 +69,8 @@ class Teacher(models.Model):
         permissions = [
             ("approve_teacher", "Can approve teacher"),
             ("reject_teacher", "Can reject teacher"),
+            ("can_manage_schedule", "Can manage course schedule"),
+            ("can_take_attendance", "can take attendance student"),     
         ]
 
     def __str__(self):
@@ -75,8 +80,8 @@ class Teacher(models.Model):
         """ Soft delete: en lugar de eliminar, desactiva el registro """
         self.is_active = False
         self.save()
-
-
+        
+        
 # Modelo para almacenar los cursos
 class CursosTeacher(models.Model):
     STATUS_CHOICES = [
@@ -216,6 +221,14 @@ class StudentCourseEnrollment(models.Model):
         super().save(*args, **kwargs)
         # Después de guardar la inscripción, actualizamos el estado del curso
         self.course.update_can_start()
+    
+    def count_attendances(self):
+        """ Cuenta las asistencias del estudiante en el curso """
+        return self.attendances.filter(status='asistió').count()
+
+    def count_absences(self):
+        """ Cuenta las ausencias del estudiante en el curso """
+        return self.attendances.filter(status='no_asistió').count()
 
 
 class CourseSchedule(models.Model):
@@ -230,13 +243,13 @@ class CourseSchedule(models.Model):
     day_of_week = models.CharField(
         max_length=10,
         choices=[
-            ('lunes', 'Lunes'),
-            ('martes', 'Martes'),
-            ('miercoles', 'Miércoles'),
-            ('jueves', 'Jueves'),
-            ('viernes', 'Viernes'),
-            ('sabado', 'Sábado'),
-            ('domingo', 'Domingo')
+            ('monday', 'Lunes'),
+            ('tuesday', 'Martes'),
+            ('wednesday', 'Miércoles'),
+            ('thursday', 'Jueves'),
+            ('friday', 'Viernes'),
+            ('saturday', 'Sábado'),
+            ('sunday', 'Domingo')
         ]
     )
     start_time = models.TimeField()
@@ -244,4 +257,76 @@ class CourseSchedule(models.Model):
 
     def __str__(self):
         return f"{self.course.name} - {self.day_of_week} {self.start_time} - {self.end_time}"
+
+
+class Attendance(models.Model):
+    enrollment = models.ForeignKey(
+        StudentCourseEnrollment,
+        on_delete=models.CASCADE,
+        related_name='attendances'
+    )
+    schedule = models.ForeignKey(
+        CourseSchedule,
+        on_delete=models.CASCADE,
+        related_name='attendances'
+    )
+    date = models.DateField(default=timezone.now)
+    status = models.CharField(
+        max_length=10,
+        choices=[('asistió', 'Asistió'), ('no_asistió', 'No Asistió')],
+        default='no_asistió'
+    )
+
+    def __str__(self):
+        return f"{self.enrollment.student.get_full_name()} - {self.schedule.course.name} ({self.date})"
+
+
+class CourseMaterial(models.Model):
+    MATERIAL_TYPES = [
+        ("document", "Documento"),
+        ("video", "Video"),
+        ("exercise", "Ejercicio"),
+        ("guide", "Guía"),
+    ]
+
+    VISIBILITY_OPTIONS = [
+        ("public", "Público"),
+        ("private", "Privado"),
+        ("restricted", "Restringido"),
+    ]
+
+    course = models.ForeignKey(CursosTeacher, on_delete=models.CASCADE, related_name="materials")
+    title = models.CharField(max_length=255)
+    description = CKEditor5Field('Descripción', config_name='default')
+    file = models.FileField(upload_to="materials/%Y/%m/%d/", blank=True, null=True)
+    link = models.URLField(blank=True, null=True)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    
+    material_type = models.CharField(max_length=20, choices=MATERIAL_TYPES, default="document")
+    visibility = models.CharField(max_length=10, choices=VISIBILITY_OPTIONS, default="public")
+    
+    publish_date = models.DateTimeField(blank=True, null=True)
+    expiry_date = models.DateTimeField(blank=True, null=True)
+    
+    prerequisite = models.ForeignKey("self", on_delete=models.SET_NULL, null=True, blank=True, related_name="next_materials")
+    
+    views = models.PositiveIntegerField(default=0)
+    downloads = models.PositiveIntegerField(default=0)
+    
+    # Nuevos campos para control de administración
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True, blank=True, related_name="materials_created")
+    updated_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True, blank=True, related_name="materials_updated")
+    
+    deleted_at = models.DateTimeField(blank=True, null=True)
+    deleted_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True, blank=True, related_name="materials_deleted")
+    is_active = models.BooleanField(default=True)
+    
+    last_viewed_at = models.DateTimeField(blank=True, null=True)
+    last_viewed_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True, blank=True, related_name="materials_viewed")
+    file_size = models.PositiveIntegerField(blank=True, null=True, help_text="Tamaño del archivo en bytes")
+
+    def __str__(self):
+        return self.title
 

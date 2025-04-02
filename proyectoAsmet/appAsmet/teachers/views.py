@@ -2,11 +2,14 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib import messages
 from django.views.generic import CreateView, TemplateView
 from django.urls import reverse_lazy
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from .forms import TeacherPreRegistrationForm, CursosTeacherForm
-from .models import CourseSchedule, TeacherPreRegistration, Teacher, CursosTeacher
+from .models import CourseSchedule, TeacherPreRegistration, Teacher, CursosTeacher, Attendance, StudentCourseEnrollment
 from django.shortcuts import redirect
 from django.views import View
+from django.shortcuts import render, get_object_or_404, redirect
+from django.utils import timezone
+from django.core.exceptions import PermissionDenied
 
 
 class TeacherPreRegistrationView(CreateView):
@@ -96,6 +99,64 @@ class StartCourseView(LoginRequiredMixin, View):
             messages.error(request, "El curso aún no tiene suficientes estudiantes para comenzar.")
 
         return redirect('course:approved_courses_list')
+
+
+class TakeAttendanceView(LoginRequiredMixin,  PermissionRequiredMixin, View):
+    """
+    Vista para que el docente puedan tomar asistecia de los estudiantes.
+    """
+    permission_required = "appAsmet.can_take_attendance"
+    template_name = "teachers/take_attendance.html"
+
+    def get(self, request, course_id):
+        try:
+            course = get_object_or_404(CursosTeacher, id=course_id, teacher__user=request.user)
+            today = timezone.now().date()
+            schedule = CourseSchedule.objects.filter(course=course, day_of_week=today.strftime('%A').lower()).first()
+            
+            if not schedule:
+                messages.warning(request, "No hay clases programadas para hoy.")
+                return redirect("course:course_dashboard", pk=course_id)
+            
+            students = StudentCourseEnrollment.objects.filter(course=course)
+            
+            print("Estudiantes encontrados:", students) 
+            
+            return render(request, self.template_name, {"course": course, "students": students, "schedule": schedule})
+        
+        except PermissionDenied:
+            return redirect("forbidden")
+        except Exception as e:
+            messages.error(request, f"Ocurrió un error: {str(e)}")
+            return redirect("course:course_dashboard", pk=course_id)
+
+    def post(self, request, course_id):
+        try:
+            course = get_object_or_404(CursosTeacher, id=course_id, teacher__user=request.user)
+            today = timezone.now().date()
+            schedule = CourseSchedule.objects.filter(course=course, day_of_week=today.strftime('%A').lower()).first()
+            
+            if not schedule:
+                messages.warning(request, "No hay clases programadas para hoy.")
+                return redirect("course:course_dashboard", pk=course_id)
+            
+            for student in StudentCourseEnrollment.objects.filter(course=course):
+                status = request.POST.get(f"attendance_{student.id}", "no_asistió")
+                Attendance.objects.update_or_create(
+                    enrollment=student,
+                    schedule=schedule,
+                    date=today,
+                    defaults={"status": status},
+                )
+            
+            messages.success(request, "Asistencia registrada correctamente.")
+            return redirect("course:course_dashboard", pk=course_id)
+        
+        except PermissionDenied:
+            return redirect("forbidden")
+        except Exception as e:
+            messages.error(request, f"Ocurrió un error: {str(e)}")
+            return redirect("course:course_dashboard", pk=course_id)
 
 
 

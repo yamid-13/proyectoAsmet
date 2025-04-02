@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gray-50 pl-64">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
+    <div class="flex flex-col items-center">
+      <i class="fas fa-chalkboard-teacher text-5xl mb-2"></i>
+      <h1 class="text-2xl font-bold">Panel Docente</h1>
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav class="mt-6 space-y-4">
+      <a href="{% url 'dashboard:teacher_dashboard' %}" class="flex items-center gap-2 text-lg font-semibold hover:text-gray-300">
+        <i class="fas fa-home"></i> Inicio
+      </a>
+
+      <a href="{% url 'teachers:create_course' %}" class="flex items-center gap-2 text-lg font-semibold hover:text-gray-300">
+        <i class="fas fa-plus-circle"></i> Crear Curso
+      </a>
+
+      <a href="{% url 'course:approved_courses_list' %}" class="flex items-center gap-2 text-lg font-semibold hover:text-gray-300">
+        <i class="fas fa-list-alt"></i> Cursos e Inscripciones
+      </a>
+
+      <a href="#" class="flex items-center gap-2 text-lg font-semibold hover:text-gray-300">
+        <i class="fas fa-user-circle"></i> Perfil
+      </a>
+    </nav>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="flex flex-col w-full p-8">
+      
+      <!-- Título -->
+      <h1 class="text-3xl font-bold mb-6 text-center text-gray-800 border-b-2 pb-3">Tomar Asistencia: {{ course.name }}</h1>
+       
+      {% if messages %}
+        <div class="my-4">
+          {% for message in messages %}
+            <div class="text-green-600 bg-green-100 p-2 rounded-lg">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="POST" action="{% url 'teachers:take_attendance' course.id %}" class="bg-white p-6 rounded-lg shadow-md">
+        {% csrf_token %}
+        
+        <div class="overflow-hidden rounded-lg border border-gray-200">
+          <table class="w-full border-collapse bg-white">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="py-3 px-4 text-left text-gray-700">Estudiante</th>
+                <th class="py-3 px-4 text-left text-gray-700">Asistencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in students %}
+                <tr class="{% cycle 'bg-gray-50' 'bg-white' %}">
+                  <td class="py-3 px-4 text-gray-800">
+                    {{ student.student.username }}  {{ student.student.first_name }}
+                  </td>
+                  <td class="py-3 px-4">
+                    <select name="attendance_{{ student.id }}" class="w-full bg-gray-200 p-2 rounded border focus:ring-2 focus:ring-blue-500">
+                      <option value="asistió" {% if student.attendance_status == 'asistió' %}selected{% endif %}>Asistió</option>
+                      <option value="no_asistió" {% if student.attendance_status == 'no_asistió' %}selected{% endif %}>No asistió</option>
+                      <option value="tarde" {% if student.attendance_status == 'tarde' %}selected{% endif %}>Tarde</option>
+                    </select>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="2" class="py-4 px-6 text-center text-red-500">No hay estudiantes disponibles para tomar asistencia.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Botón de Guardar -->
+        <div class="mt-6 text-center">
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-200">
+            Guardar Asistencia
+          </button>
+        </div>
+
+      </form>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,5 +1,6 @@
 from django import forms
-from appAsmet.teachers.models import CourseSchedule, CursosTeacher, Teacher
+from django_ckeditor_5.widgets import CKEditor5Widget
+from appAsmet.teachers.models import CourseMaterial, CourseSchedule, CursosTeacher, Teacher
 
 class CursoForm(forms.ModelForm):
     class Meta:
@@ -45,3 +46,17 @@ class CourseScheduleForm(forms.ModelForm):
             'start_time': forms.TimeInput(attrs={'type': 'time'}),
             'end_time': forms.TimeInput(attrs={'type': 'time'}),
         }
+        
+
+class CourseMaterialForm(forms.ModelForm):
+    class Meta:
+        model = CourseMaterial
+        fields = ['title', 'description', 'file', 'link']
+        widgets = { 
+            'title': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'description': CKEditor5Widget(config_name='default'),
+            'file': forms.ClearableFileInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+            'link': forms.TextInput(attrs={'class': 'form-input w-full px-4 py-2 border rounded-md'}),
+        }
+
+

@@ -1,15 +1,19 @@
+from asyncio import Event
+from datetime import timezone
 import logging
 from venv import logger
+from django.db import IntegrityError
+from django.forms import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, View
 from django.contrib import messages
-from appAsmet.teachers.models import CourseSchedule, CursosTeacher, StudentCourseEnrollment
+from appAsmet.teachers.models import Attendance, CourseMaterial, CourseSchedule, CursosTeacher, StudentCourseEnrollment
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
 from django.views.generic import View
-from appAsmet.course.forms import CursoRechazoForm  # Asegúrate de crear este formulario
-from django.http import Http404, JsonResponse
+from appAsmet.course.forms import CourseMaterialForm, CursoRechazoForm  # Asegúrate de crear este formulario
+from django.http import Http404, HttpResponseForbidden, JsonResponse
 from django.views.generic import DetailView
 from django.db.models import Count
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -18,6 +22,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMix
 from django.views.generic import ListView
 from django.db.models import Count
 from django.core.exceptions import ObjectDoesNotExist
+from django.utils import timezone
+
 
 
 # Vista para listar cursos, esta vista permite filtrar los cursos en el dashboard del admin
@@ -107,25 +113,31 @@ class CourseDetailView(DetailView):
 
 class DesinscripcionView(View):
     """
-    Vista para desinscribir a un estudiante de un curso rol teacher dashboard_teacher.
+    Vista para desinscribir a un estudiante de un curso en el rol de docente en el dashboard.
     """
 
     def post(self, request, enrollment_id):
         # Obtén la inscripción usando el ID
         enrollment = get_object_or_404(StudentCourseEnrollment, id=enrollment_id)
+        curso = enrollment.course
 
         # Verifica que el curso pertenece al docente logueado
-        if enrollment.course.teacher.user != request.user:
+        if curso.teacher.user != request.user:
             raise Http404("No autorizado para realizar esta acción")
 
         # Eliminar la inscripción
         enrollment.delete()
 
+        # Verificar si el curso ahora tiene menos de 10 estudiantes
+        if curso.count_students() < 10:
+            curso.teacher_confirmed_start = False  # Desactivar curso si baja de 10 estudiantes
+            curso.save()
+
         # Mensaje de éxito después de la desinscripción
-        messages.success(request, f"{enrollment.student.username} {enrollment.student.get_full_name()} se ha desinscrito del curso {enrollment.course.name} exitosamente.")
+        messages.success(request, f"{enrollment.student.username} {enrollment.student.get_full_name()} se ha desinscrito del curso {curso.name} exitosamente.")
 
         # Redirigir al detalle del curso
-        return redirect('course:view_course_details', pk=enrollment.course.pk)
+        return redirect('course:view_course_details', pk=curso.pk)
 
 
 # Vista para aprobar un curso rol admin
@@ -172,7 +184,6 @@ class CursoAprobarConfirmarView(View):
         
         # Redirigir a la lista de cursos
         return redirect('course:curso_list')
-
 
 
 # Vista para rechazar un curso
@@ -256,6 +267,8 @@ class MisCursosView(LoginRequiredMixin, ListView):
         return StudentCourseEnrollment.objects.filter(student=self.request.user)
     
 
+from appAsmet.teachers.models import CourseMaterial  # Asegúrate de importar el modelo correcto
+
 class CourseDetailStudentView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     model = StudentCourseEnrollment
     template_name = "course/course_detail_student.html"
@@ -265,32 +278,86 @@ class CourseDetailStudentView(LoginRequiredMixin, UserPassesTestMixin, DetailVie
         """Permite el acceso solo a los estudiantes que están inscritos en el curso."""
         enrollment = self.get_object()
         return enrollment.student == self.request.user
-    
-    
-class CourseScheduleView(LoginRequiredMixin, View):
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        enrollment = self.get_object()
+
+        # Agregar asistencias y ausencias al contexto
+        context['attendance_count'] = enrollment.count_attendances()
+        context['absence_count'] = enrollment.count_absences()
+
+        # Obtener los materiales de estudio del curso
+        context['materials'] = CourseMaterial.objects.filter(course=enrollment.course, is_active=True)
+
+        return context
+
+
+      
+class CourseScheduleView(PermissionRequiredMixin, View):
     """
-    Vista para gestionar el horario del curso.
+    Vista para gestionar el horario del curso y actualizar las fechas de inicio y fin.
+    Solo los docentes con el permiso adecuado pueden acceder.
     """
     template_name = 'course/course_schedule.html'
+    permission_required = 'appAsmet.can_manage_schedule'
+    raise_exception = True  # Devuelve 403 si el usuario no tiene permiso
 
     def get(self, request, curso_id):
         course = get_object_or_404(CursosTeacher, id=curso_id, teacher__user=request.user)
         schedule = CourseSchedule.objects.filter(course=course)
         form = CourseScheduleForm()
-        return render(request, self.template_name, {'course': course, 'schedule': schedule, 'form': form})
+        return render(request, self.template_name, {
+            'course': course,
+            'schedule': schedule,
+            'form': form
+        })
 
     def post(self, request, curso_id):
         course = get_object_or_404(CursosTeacher, id=curso_id, teacher__user=request.user)
-        form = CourseScheduleForm(request.POST)
-        if form.is_valid():
-            schedule = form.save(commit=False)
-            schedule.course = course
-            schedule.save()
-            return redirect('course:course_schedule', curso_id=course.id)
+        form = CourseScheduleForm(request.POST)  # Asegúrate de inicializar el formulario
+
+        try:
+            if 'update_dates' in request.POST:
+                start_date = request.POST.get('start_date')
+                end_date = request.POST.get('end_date')
+
+                if start_date and end_date:
+                    if start_date > end_date:
+                        messages.error(request, "La fecha de inicio no puede ser mayor que la fecha de fin.")
+                    else:
+                        course.start_date = start_date
+                        course.end_date = end_date
+                        course.save()
+                        messages.success(request, "Fechas de inicio y fin actualizadas correctamente.")
+                        return redirect('course:course_schedule', curso_id=course.id)
+                else:
+                    messages.error(request, "Debe ingresar ambas fechas.")
+
+            elif form.is_valid():
+                # Aquí ya es seguro acceder al formulario y guardar el horario
+                schedule = form.save(commit=False)
+                schedule.course = course
+                schedule.save()
+                messages.success(request, "Horario agregado correctamente.")
+                return redirect('course:course_schedule', curso_id=course.id)
+
+        except IntegrityError:
+            messages.error(request, "Error al guardar los cambios. Por favor, intente nuevamente.")
+        except ValidationError as e:
+            messages.error(request, f"Error de validación: {e.message}")
+        except Exception as e:
+            messages.error(request, f"Ocurrió un error inesperado: {str(e)}")
+
+        # Si llegamos aquí, significa que el formulario no es válido o no se pasó 'update_dates'
         schedule = CourseSchedule.objects.filter(course=course)
-        return render(request, self.template_name, {'course': course, 'schedule': schedule, 'form': form})
-
-
+        return render(request, self.template_name, {
+            'course': course,
+            'schedule': schedule,
+            'form': form  # Asegúrate de pasar el formulario para mostrar los errores
+        })
+        
+            
 class CourseDashboardView(DetailView):
     model = CursosTeacher
     template_name = 'course/course_dashboard.html'
@@ -313,3 +380,135 @@ class DeleteScheduleView(LoginRequiredMixin, View):
 
         except Exception as e:
             return JsonResponse({'success': False, 'error': f'Error al eliminar el horario: {str(e)}'}, status=500)
+
+class CourseMaterialView(LoginRequiredMixin, UserPassesTestMixin, View):
+    """
+    Vista para la gestión de materiales de estudio de un curso.
+    Solo permite a los docentes dueños del curso gestionar los materiales.
+    """
+    template_name = "course/course_material.html"
+
+    def test_func(self):
+        """Verifica si el usuario es un docente y tiene acceso al curso."""
+        course_id = self.kwargs.get('course_id')
+        course = CursosTeacher.objects.filter(id=course_id, teacher__user=self.request.user).exists()
+        return course
+
+    def handle_no_permission(self):
+        """Maneja el caso en que un usuario no tenga permisos."""
+        messages.error(self.request, "No tienes permiso para gestionar este curso.")
+        return redirect('dashboard:teacher_dashboard')
+
+    def get(self, request, course_id):
+        """Muestra la lista de materiales de un curso y el formulario para agregar nuevos."""
+        course = get_object_or_404(CursosTeacher, id=course_id, teacher__user=request.user)
+        materials = CourseMaterial.objects.filter(course=course, is_active=True)
+        form = CourseMaterialForm()
+
+        return render(request, self.template_name, {
+            'course': course,
+            'materials': materials,
+            'form': form
+        })
+
+    def post(self, request, course_id):
+        """Procesa el formulario para agregar un nuevo material de estudio."""
+        course = get_object_or_404(CursosTeacher, id=course_id, teacher__user=request.user)
+        form = CourseMaterialForm(request.POST, request.FILES)
+        
+        if form.is_valid():
+            try:
+                material = form.save(commit=False)
+                material.course = course
+                material.created_by = request.user
+                material.is_active = True  # Se guarda como activo por defecto
+                material.save()
+                messages.success(request, "Material de estudio agregado exitosamente.")
+                return redirect('course:course_material', course_id=course.id)
+            except Exception as e:
+                messages.error(request, f"Ocurrió un error inesperado: {str(e)}")
+        else:
+            messages.error(request, "Hubo un error en el formulario. Revisa los campos.")
+
+        materials = CourseMaterial.objects.filter(course=course, is_active=True)
+        return render(request, self.template_name, {
+            'course': course,
+            'materials': materials,
+            'form': form
+        })
+
+
+class DeleteCourseMaterialView(LoginRequiredMixin, UserPassesTestMixin, View):
+    """
+    Vista para eliminar un material de estudio. Solo el docente que lo creó puede eliminarlo.
+    """
+    def test_func(self):
+        """Verifica que el usuario sea el creador del material."""
+        material = get_object_or_404(CourseMaterial, id=self.kwargs['pk'])
+        return self.request.user == material.created_by
+    
+    def handle_no_permission(self):
+        """Maneja la falta de permisos mostrando un mensaje de error."""
+        messages.error(self.request, "No tienes permiso para eliminar este material.")
+        return redirect('course:course_material', course_id=self.kwargs['course_id'])
+
+    def post(self, request, *args, **kwargs):
+        """Maneja la eliminación del material marcándolo como eliminado."""
+        try:
+            material = get_object_or_404(CourseMaterial, id=self.kwargs['pk'])
+            material.is_active = False  
+            material.deleted_at = timezone.now()  
+            material.deleted_by = request.user
+            material.save()
+            messages.success(request, "Material eliminado correctamente.")
+            return redirect('course:course_material', course_id=material.course.id)
+        except CourseMaterial.DoesNotExist:
+            messages.error(request, "El material no existe.")
+        except Exception as e:
+            messages.error(request, f"Error al eliminar el material: {str(e)}")
+        
+        return redirect('course:course_material', course_id=self.kwargs['course_id'])
+
+
+class UpdateCourseMaterialView(LoginRequiredMixin, UserPassesTestMixin, View):
+    """
+    Vista para editar un material de estudio.
+    Solo el docente que creó el material puede modificarlo.
+    """
+
+    def test_func(self):
+        """Verifica que el usuario sea el creador del material."""
+        material = get_object_or_404(CourseMaterial, id=self.kwargs['pk'])
+        return self.request.user == material.created_by
+
+    def handle_no_permission(self):
+        """Maneja la falta de permisos mostrando un mensaje de error."""
+        messages.error(self.request, "No tienes permiso para editar este material.")
+        return redirect('course:course_material', course_id=self.kwargs['course_id'])
+
+    def get(self, request, *args, **kwargs):
+        """Muestra el formulario de edición con los datos actuales del material."""
+        material = get_object_or_404(CourseMaterial, id=self.kwargs['pk'])
+        form = CourseMaterialForm(instance=material)
+        return render(request, 'course/edit_material.html', {'form': form, 'material': material})
+
+    def post(self, request, *args, **kwargs):
+        """Procesa la edición del material de estudio."""
+        try:
+            material = get_object_or_404(CourseMaterial, id=self.kwargs['pk'])
+            form = CourseMaterialForm(request.POST, request.FILES, instance=material)
+
+            if form.is_valid():
+                updated_material = form.save(commit=False)
+                updated_material.updated_at = timezone.now()
+                updated_material.updated_by = request.user
+                updated_material.save()
+                messages.success(request, "Material actualizado correctamente.")
+                return redirect('course:course_material', course_id=self.kwargs['course_id'])
+            else:
+                messages.error(request, "Por favor corrige los errores en el formulario.")
+        
+        except Exception as e:
+            messages.error(request, f"Error al actualizar el material: {str(e)}")
+        
+        return render(request, 'course/edit_material.html', {'form': form, 'material': material})

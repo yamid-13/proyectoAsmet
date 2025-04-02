@@ -78,45 +78,28 @@
               Ver Detalles
             </a>
 
-            {% if course.teacher_confirmed_start %}
-            <!-- Curso ya iniciado: Mostrar "Administrar curso" y "Curso en marcha" -->
-            <a
-              href="{% url 'course:course_dashboard' course.id %}"
-              class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300"
-            >
-              Administrar curso
+            {% if course.teacher_confirmed_start and course.count_students_property >= 10 %}
+            <a href="{% url 'course:course_dashboard' course.id %}" 
+               class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md">
+               Administrar curso
             </a>
-            <span
-              class="bg-green-600 text-white px-4 py-2 rounded-lg font-semibold shadow-md"
-            >
-              Curso en marcha
+            <span class="bg-green-600 text-white px-4 py-2 rounded-lg font-semibold shadow-md">
+                Curso en marcha
             </span>
-            {% elif course.count_students_property >= 10 %}
-            <!-- Curso aún no iniciado, pero con 10+ estudiantes: Mostrar "Impartir Curso" -->
-            <form
-              method="post"
-              action="{% url 'teachers:start_course' curso_id=course.id %}"
-            >
-              {% csrf_token %}
-              <button
-                type="submit"
-                class="bg-green-500 hover:bg-green-700 text-white py-2 px-4 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105"
-              >
-                Impartir curso
-              </button>
+        {% elif course.count_students_property >= 10 %}
+            <form method="post" action="{% url 'teachers:start_course' curso_id=course.id %}">
+                {% csrf_token %}
+                <button type="submit" class="bg-green-500 hover:bg-green-700 text-white py-2 px-4 rounded-lg">
+                    Impartir curso
+                </button>
             </form>
-            {% else %}
-            <!-- No hay suficientes estudiantes -->
-            <p class="text-gray-500 italic">
-              El curso aún no tiene suficientes estudiantes.
-            </p>
-            {% endif %}
-          </td>
-        </tr>
-        {% empty %}
+        {% else %}
+            <p class="text-gray-500 italic">El curso aún no tiene suficientes estudiantes.</p>
+        {% endif %}
+        
+
         <tr>
           <td colspan="3" class="px-6 py-4 text-center text-gray-500">
-            No hay cursos aprobados.
           </td>
         </tr>
         {% endfor %}

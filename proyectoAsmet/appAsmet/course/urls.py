@@ -2,7 +2,7 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path
-from .views import CourseDetailStudentView, CourseDashboardView, CourseScheduleView, CursoListView, CursoCreateView, CursoUpdateView, CursoDeleteView, CursoAprobarView, CursoRechazarView, CursoAprobarConfirmarView, DeleteScheduleView, DesinscripcionView, MisCursosView, RegisterCourseStudentView, ApprovedCoursesListView, CourseDetailView
+from .views import CourseDetailStudentView, CourseDashboardView, CourseMaterialView, CourseScheduleView, CursoListView, CursoCreateView, CursoUpdateView, CursoDeleteView, CursoAprobarView, CursoRechazarView, CursoAprobarConfirmarView, DeleteCourseMaterialView, DeleteScheduleView, DesinscripcionView, MisCursosView, RegisterCourseStudentView, ApprovedCoursesListView, CourseDetailView, UpdateCourseMaterialView
 
 
 app_name = "course"
@@ -24,6 +24,10 @@ urlpatterns = [
     path('curso/<int:curso_id>/horario/', CourseScheduleView.as_view(), name='course_schedule'),
     path('curso/horario/<int:schedule_id>/eliminar/', DeleteScheduleView.as_view(), name='delete_schedule'),
     path('curso/<int:pk>/dashboard/', CourseDashboardView.as_view(), name='course_dashboard'),
+    path("course/<int:course_id>/material/", CourseMaterialView.as_view(), name="course_material"),
+    path('course/<int:course_id>/material/<int:pk>/delete/', DeleteCourseMaterialView.as_view(), name='delete_material'),
+    path('course/<int:course_id>/material/<int:pk>/edit/',UpdateCourseMaterialView.as_view(),name='edit_material'),
+    
 ]
 
 if settings.DEBUG:

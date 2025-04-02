@@ -14,9 +14,6 @@ urlpatterns = [
     
     path('impartir-curso/<int:curso_id>/', views.StartCourseView.as_view(), name='start_course'),
     
-    
-    
-    
-    
+    path('tomar-asistencia/<int:course_id>/', views.TakeAttendanceView.as_view(), name='take_attendance'),  
      
 ]

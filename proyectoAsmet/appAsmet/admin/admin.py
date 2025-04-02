@@ -3,6 +3,14 @@ from django.utils.html import format_html
 from django import forms
 from appAsmet.teachers.models import Teacher, CursosTeacher
 from django_ckeditor_5.widgets import CKEditor5Widget
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth import get_user_model
+from django.contrib import admin
+
+
+User = get_user_model()  # Obtiene el modelo de usuario activo
+
+admin.site.register(User, UserAdmin)  # Registra el modelo User
 
 # Definir un formulario para usar CKEditor5
 class CursosTeacherForm(forms.ModelForm):
@@ -28,12 +36,20 @@ class CursoAdmin(admin.ModelAdmin):
             return format_html('<img src="{}" width="50" height="50" style="object-fit: cover;"/>', obj.course_image.url)
         return "Sin imagen"
     mostrar_imagen.short_description = "Imagen"
+    
 
 @admin.register(Teacher)
 class TeacherAdmin(admin.ModelAdmin):
     list_display = ['full_name', 'title', 'is_approved', 'created_at']
     list_filter = ['is_approved']
     actions = ['approve_teachers', 'reject_teachers']
+
+
+    fieldsets = (
+        (None, {
+            'fields': ('user', 'full_name', 'title', 'specialization', 'bio', 'is_approved', 'is_active')
+        }),
+    )
 
     def approve_teachers(self, request, queryset):
         queryset.update(is_approved=True)
@@ -44,3 +60,9 @@ class TeacherAdmin(admin.ModelAdmin):
         queryset.update(is_approved=False)
         self.message_user(request, "Docentes rechazados exitosamente.")
     reject_teachers.short_description = "Rechazar docentes seleccionados"
+    
+
+
+
+
+

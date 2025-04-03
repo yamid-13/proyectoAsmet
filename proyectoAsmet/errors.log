@@ -27020,3 +27020,968 @@ Traceback (most recent call last):
     raise TemplateDoesNotExist(template_name, chain=chain)
 django.template.exceptions.TemplateDoesNotExist: course/edit_material.html
 "POST /course/course/1/material/2/edit/ HTTP/1.1" 500 107553
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 535, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86635
+Internal Server Error: /course/course/1/material/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 135, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 409, in get
+    return render(request, self.template_name, {
+        'course': course,
+        'materials': materials,
+        'form': form
+    })
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 1008, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 969, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 1008, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 969, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 1008, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\base.py", line 969, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'register_material_view' not found. 'register_material_view' is not a valid view function or pattern name.
+"GET /course/course/1/material/ HTTP/1.1" 500 179794
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 535, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86490
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 536, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86490
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 536, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86490
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 536, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86490
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 536, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86490
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 536, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86490
+Internal Server Error: /course/material/3/register-view/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 132, in dispatch
+    user_test_result = self.get_test_func()()
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 536, in test_func
+    return material.course.students.filter(user=self.request.user).exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CursosTeacher' object has no attribute 'students'
+"POST /course/material/3/register-view/ HTTP/1.1" 500 86490
+Internal Server Error: /course/curso/2/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("teacher_dashboard")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'teacher_dashboard' not found. 'teacher_dashboard' is not a valid view function or pattern name.
+"GET /course/curso/2/administrar-estudiantes/ HTTP/1.1" 500 111044
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 71, in reverse
+    extra, resolver = resolver.namespace_dict[ns]
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("course:course_dashboard")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 82, in reverse
+    raise NoReverseMatch("%s is not a registered namespace" % key)
+django.urls.exceptions.NoReverseMatch: '' is not a registered namespace
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 113057
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 71, in reverse
+    extra, resolver = resolver.namespace_dict[ns]
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: 'courses'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("courses:course_dashboard")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 82, in reverse
+    raise NoReverseMatch("%s is not a registered namespace" % key)
+django.urls.exceptions.NoReverseMatch: 'courses' is not a registered namespace
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 113630
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("course:course_dashboard")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'course_dashboard' with no arguments not found. 1 pattern(s) tried: ['course/curso/(?P<pk>[0-9]+)/dashboard/\\Z']
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 114050
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("course_dashboard")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'course_dashboard' not found. 'course_dashboard' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 111020
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("course:course_dashboard")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'course_dashboard' with no arguments not found. 1 pattern(s) tried: ['course/curso/(?P<pk>[0-9]+)/dashboard/\\Z']
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 113583
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("course_dashboard")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'course_dashboard' not found. 'course_dashboard' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 111479
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 622, in get
+    raise PermissionDenied("No tienes permiso para administrar este curso.")
+django.core.exceptions.PermissionDenied: No tienes permiso para administrar este curso.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 633, in get
+    return redirect("course_dashboard")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'course_dashboard' not found. 'course_dashboard' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 111020
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 129754
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 130299
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 130551
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard:dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 131893
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard:dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 131901
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard:dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 131348
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard:dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 131348
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard:dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 131893
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("dashboard:dashboard_teacher")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 131901
+Internal Server Error: /course/curso/1/administrar-estudiantes/
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 624, in get
+    return redirect("teacher_dashboard")  # Redirigir al dashboard del docente
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'teacher_dashboard' not found. 'teacher_dashboard' is not a valid view function or pattern name.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\views\generic\base.py", line 143, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\proyectoAsmet\appAsmet\course\views.py", line 636, in get
+    return redirect("dashboard:dashboard_teacher")
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 49, in redirect
+    return redirect_class(resolve_url(to, *args, **kwargs))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\shortcuts.py", line 180, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yamid.melenje\proyectoAsmet\entAsmet\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'dashboard_teacher' not found. 'dashboard_teacher' is not a valid view function or pattern name.
+"GET /course/curso/1/administrar-estudiantes/ HTTP/1.1" 500 131108

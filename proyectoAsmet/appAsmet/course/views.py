@@ -1,6 +1,7 @@
 from asyncio import Event
 from datetime import timezone
 import logging
+from time import localtime
 from venv import logger
 from django.db import IntegrityError
 from django.forms import ValidationError
@@ -23,7 +24,7 @@ from django.views.generic import ListView
 from django.db.models import Count
 from django.core.exceptions import ObjectDoesNotExist
 from django.utils import timezone
-
+from django.core.exceptions import PermissionDenied
 
 
 # Vista para listar cursos, esta vista permite filtrar los cursos en el dashboard del admin
@@ -267,8 +268,6 @@ class MisCursosView(LoginRequiredMixin, ListView):
         return StudentCourseEnrollment.objects.filter(student=self.request.user)
     
 
-from appAsmet.teachers.models import CourseMaterial  # Asegúrate de importar el modelo correcto
-
 class CourseDetailStudentView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     model = StudentCourseEnrollment
     template_name = "course/course_detail_student.html"
@@ -380,6 +379,7 @@ class DeleteScheduleView(LoginRequiredMixin, View):
 
         except Exception as e:
             return JsonResponse({'success': False, 'error': f'Error al eliminar el horario: {str(e)}'}, status=500)
+
 
 class CourseMaterialView(LoginRequiredMixin, UserPassesTestMixin, View):
     """
@@ -511,4 +511,164 @@ class UpdateCourseMaterialView(LoginRequiredMixin, UserPassesTestMixin, View):
         except Exception as e:
             messages.error(request, f"Error al actualizar el material: {str(e)}")
         
-        return render(request, 'course/edit_material.html', {'form': form, 'material': material})
+        return render(request, 'course/edit_material.html', {'form': form, 'material': material})   
+
+
+class RegisterMaterialView(LoginRequiredMixin, UserPassesTestMixin, View):
+    """
+    Vista para registrar cuando un estudiante accede a un material de estudio.
+
+    - Verifica que el usuario tenga acceso al curso.
+    - Registra la fecha y usuario que visualizó el material.
+    - Maneja errores y responde en formato JSON.
+    """
+
+    def test_func(self):
+        """
+        Verifica que el usuario sea un estudiante inscrito en el curso del material.
+        """
+        material_id = self.kwargs.get("material_id")
+        material = get_object_or_404(CourseMaterial, id=material_id)
+
+        # Verificar si el usuario está inscrito en el curso
+        return material.course.students.filter(user=self.request.user).exists()
+
+    def handle_no_permission(self):
+        """
+        Maneja el caso en que un usuario no tenga permisos para acceder al material.
+        """
+        return JsonResponse({"error": "No tienes permiso para ver este material."}, status=403)
+
+    def post(self, request, material_id):
+        """
+        Registra la vista del material por parte del usuario actual.
+        """
+        try:
+            material = get_object_or_404(CourseMaterial, id=material_id)
+
+            # Actualizar los campos de última vista
+            material.last_viewed_at = timezone.now()
+            material.last_viewed_by = request.user
+            material.views += 1  # Incrementar contador de vistas
+            material.save()
+
+            return JsonResponse({"message": "Vista registrada con éxito."})
+
+        except CourseMaterial.DoesNotExist:
+            return JsonResponse({"error": "El material no existe."}, status=404)
+
+        except Exception as e:
+            return JsonResponse({"error": f"Ocurrió un error: {str(e)}"}, status=500)    
+
+
+class MaterialStatisticsView(LoginRequiredMixin, UserPassesTestMixin, View):
+    """
+    Vista para obtener las estadísticas de visualización de un material de estudio.
+    - Verifica que el usuario tenga acceso al curso del material.
+    - Devuelve el número de vistas, último usuario que lo vio y la última fecha de visualización.
+    """
+    
+    def test_func(self):
+        """
+        Se verifica que el usuario sea un docente del curso o un estudiante inscrito.
+        """
+        material_id = self.kwargs.get("material_id")
+        material = get_object_or_404(CourseMaterial, id=material_id)
+        user = self.request.user
+        
+        return user == material.course.teacher.user or material.course.students.filter(user=user).exists()
+
+    def handle_no_permission(self):
+        """
+        Maneja el caso en que un usuario no tenga permisos para ver las estadísticas.
+        """
+        return JsonResponse({"error": "No tienes permiso para ver las estadísticas de este material."}, status=403)
+    
+    def get(self, request, material_id):
+        """
+        Retorna las estadísticas del material en formato JSON.
+        """
+        try:
+            material = get_object_or_404(CourseMaterial, id=material_id)
+            
+            data = {
+                "views": material.views,
+                "last_viewed_by": material.last_viewed_by.get_full_name() if material.last_viewed_by else "N/A",
+                "last_viewed_at": localtime(material.last_viewed_at).strftime('%Y-%m-%d %H:%M:%S') if material.last_viewed_at else "N/A"
+            }
+            return JsonResponse(data)
+        
+        except CourseMaterial.DoesNotExist:
+            return JsonResponse({"error": "El material no existe."}, status=404)
+        
+        except Exception as e:
+            return JsonResponse({"error": f"Ocurrió un error: {str(e)}"}, status=500)     
+        
+
+class ManageStudentsView(LoginRequiredMixin, View):
+    """
+    Vista para que los docentes administren a los estudiantes inscritos en su curso.
+    """
+    template_name = "course/manage_students.html"
+
+    def get(self, request, course_id):
+        """
+        Muestra la lista de estudiantes inscritos en el curso.
+        """
+        try:
+            curso = get_object_or_404(CursosTeacher, id=course_id)
+
+            # Verificamos que el usuario es el docente del curso
+            if curso.teacher.user != request.user:
+                messages.error(request, "No tienes permiso para administrar este curso.")
+                return redirect("dashboard:teacher_dashboard")  # Redirigir al dashboard del docente
+
+            estudiantes_inscritos = StudentCourseEnrollment.objects.filter(course=curso)
+
+            context = {
+                "curso": curso,
+                "estudiantes_inscritos": estudiantes_inscritos,
+            }
+            return render(request, self.template_name, context)
+
+        except Exception as e:
+            messages.error(request, f"Error al obtener la lista de estudiantes: {str(e)}")
+            return redirect("dashboard:teacher_dashboard")
+
+    def post(self, request, course_id):
+        """
+        Maneja las acciones de actualización de estado o desinscripción de estudiantes.
+        """
+        try:
+            curso = get_object_or_404(CursosTeacher, id=course_id)
+
+            # Verificamos que el usuario es el docente del curso
+            if curso.teacher != request.user:
+                messages.error(request, "No tienes permiso para administrar este curso.")
+                return redirect("dashboard:teacher_dashboard")
+
+            student_id = request.POST.get("student_id")
+            new_status = request.POST.get("status")
+            comment = request.POST.get("comment", "")
+            action = request.POST.get("action")
+
+            estudiante = get_object_or_404(StudentCourseEnrollment, id=student_id, course=curso)
+
+            if action == "update_status":
+                estudiante.status = new_status
+                estudiante.save()
+                messages.success(request, "Estado del estudiante actualizado correctamente.")
+
+            elif action == "remove_student":
+                estudiante.delete()
+                messages.success(request, "Estudiante desinscrito correctamente.")
+                # Aquí se podría agregar la lógica para enviar una notificación al estudiante
+
+            return redirect("manage_students", course_id=course_id)
+
+        except Exception as e:
+            messages.error(request, f"Error al procesar la solicitud: {str(e)}")
+            return redirect("manage_students", course_id=course_id)
+        
+    
+            

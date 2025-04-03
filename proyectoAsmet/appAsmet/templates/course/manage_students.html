@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Sidebar -->
+<div class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
+    <div class="flex flex-col items-center">
+        <i class="fas fa-chalkboard-teacher text-5xl mb-2"></i>
+        <h1 class="text-2xl font-bold">Panel Docente</h1>
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav class="mt-6 space-y-4">
+        <a href="{% url 'dashboard:teacher_dashboard' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-home"></i> Inicio
+        </a>
+        <a href="{% url 'teachers:create_course' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-plus-circle"></i> Crear Curso
+        </a>
+        <a href="{% url 'course:approved_courses_list' %}" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-list-alt"></i> Cursos e Inscripciones
+        </a>
+        <a href="#" class="flex items-center gap-2 text-lg font-semibold hover:underline">
+            <i class="fas fa-user-circle"></i> Perfil
+        </a>
+    </nav>
+</div>
+
+<!-- Contenido principal -->
+<div class="flex-1 pl-64 p-6">
+    <div class="bg-white shadow-lg rounded-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Administrar Estudiantes - {{ curso.name }}</h2>
+
+        <div class="overflow-x-auto">
+            <div class="max-h-96 overflow-y-auto">
+                <table class="w-full border border-gray-200 rounded-lg">
+                    <thead class="bg-blue-500 text-white sticky top-0">
+                        <tr>
+                            <th class="px-4 py-3 text-left">Nombre</th>
+                            <th class="px-4 py-3 text-left">Correo</th>
+                            <th class="px-4 py-3 text-left">Estado</th>
+                            <th class="px-4 py-3 text-left">Fecha de Inscripción</th>
+                            <th class="px-4 py-3 text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for estudiante in estudiantes_inscritos %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-4 py-3">{{ estudiante.student.get_full_name }}</td>
+                            <td class="px-4 py-3">{{ estudiante.student.email }}</td>
+                            <td class="px-4 py-3">
+                                {% if estudiante.status == 'Activo' %}
+                                    <span class="px-2 py-1 rounded-md text-white bg-green-500">Activo</span>
+                                {% elif estudiante.status == 'En riesgo' %}
+                                    <span class="px-2 py-1 rounded-md text-white bg-yellow-500">En riesgo</span>
+                                {% else %}
+                                    <span class="px-2 py-1 rounded-md text-white bg-red-500">Desinscrito</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3">{{ estudiante.enrollment_date }}</td>
+                            <td class="px-4 py-3 text-center">
+                                <form method="POST" class="flex flex-col space-y-2">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="student_id" value="{{ estudiante.id }}">
+                                    <select name="status" class="border rounded-lg px-2 py-1">
+                                        <option value="Activo" {% if estudiante.status == 'Activo' %}selected{% endif %}>Activo</option>
+                                        <option value="En riesgo" {% if estudiante.status == 'En riesgo' %}selected{% endif %}>En riesgo</option>
+                                        <option value="Desinscrito" {% if estudiante.status == 'Desinscrito' %}selected{% endif %}>Desinscrito</option>
+                                    </select>
+                                    <input type="text" name="comment" placeholder="Motivo (opcional)" class="border rounded-lg px-2 py-1">
+                                    <div class="flex space-x-2">
+                                        <button type="submit" name="action" value="update_status" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition">Actualizar</button>
+                                        <button type="submit" name="action" value="remove_student" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition">Desinscribir</button>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-gray-500">No hay estudiantes inscritos.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

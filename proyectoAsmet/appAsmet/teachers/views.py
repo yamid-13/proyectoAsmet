@@ -119,9 +119,6 @@ class TakeAttendanceView(LoginRequiredMixin,  PermissionRequiredMixin, View):
                 return redirect("course:course_dashboard", pk=course_id)
             
             students = StudentCourseEnrollment.objects.filter(course=course)
-            
-            print("Estudiantes encontrados:", students) 
-            
             return render(request, self.template_name, {"course": course, "students": students, "schedule": schedule})
         
         except PermissionDenied:

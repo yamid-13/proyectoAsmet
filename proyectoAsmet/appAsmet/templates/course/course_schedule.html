@@ -23,7 +23,8 @@
     </nav>
 </div>
 
-<div class="flex-1 p-6 bg-white ml-64 max-h-screen overflow-hidden">
+<div class="flex-1 p-6 bg-white ml-64 max-h-screen overflow-auto">
+    
     <h1 class="text-3xl font-bold text-center text-gray-800">Horario de {{ course.name }}</h1>
     
     {% if messages %}
@@ -35,77 +36,94 @@
           {% endfor %}
       </div>
     {% endif %}
+    <!-- Botón para regresar -->
+    <div class="mt-6">
+        <a href="{% url 'course:course_dashboard' course.pk %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md">
+            Atras
+        </a>
+    </div>
     
-    <!-- Formulario para actualizar fechas -->
-    <div class="mt-6 bg-white p-6 rounded-lg shadow-md">
-        <h2 class="text-xl font-semibold mb-4">Fechas de inicio y fin de curso</h2>
-        <form method="post">
-            {% csrf_token %}
-            <input type="hidden" name="update_dates" value="1">
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-gray-700">Fecha de inicio</label>
-                    <input type="date" name="start_date" value="{{ course.start_date|date:'Y-m-d' }}" class="w-full border rounded-lg p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <!-- Tarjeta para actualizar fechas -->
+        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+            <h2 class="text-xl font-semibold mb-4 text-blue-600 flex items-center gap-2">
+                <i class="fas fa-calendar-alt"></i> Fechas de inicio y fin de curso
+            </h2>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="update_dates" value="1">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700">Fecha de inicio</label>
+                        <input type="date" name="start_date" value="{{ course.start_date|date:'Y-m-d' }}" 
+                               class="w-full border rounded-lg p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700">Fecha de finalización</label>
+                        <input type="date" name="end_date" value="{{ course.end_date|date:'Y-m-d' }}" 
+                               class="w-full border rounded-lg p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-gray-700">Fecha de finalización</label>
-                    <input type="date" name="end_date" value="{{ course.end_date|date:'Y-m-d' }}" class="w-full border rounded-lg p-2 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button type="submit" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md w-full">
+                    Guardar fechas
+                </button>
+            </form>
+        </div>
+    
+        <!-- Tarjeta para agregar horarios -->
+        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+            <h2 class="text-xl font-semibold mb-4 text-green-600 flex items-center gap-2">
+                <i class="fas fa-clock"></i> Agregar horario
+            </h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-gray-700">Día</label>
+                        {{ form.day_of_week }}
+                    </div>
+                    <div>
+                        <label class="block text-gray-700">Hora de inicio</label>
+                        {{ form.start_time }}
+                    </div>
+                    <div>
+                        <label class="block text-gray-700">Hora de fin</label>
+                        {{ form.end_time }}
+                    </div>
                 </div>
-            </div>
-            <button type="submit" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md">
-                Guardar fechas
-            </button>
-        </form>
+                <button type="submit" class="mt-4 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg shadow-md w-full">
+                    Agregar horario
+                </button>
+            </form>
+        </div>
     </div>
-
-    <!-- Formulario para agregar horarios -->
-    <div class="mt-6 bg-white p-6 rounded-lg shadow-md">
-        <h2 class="text-xl font-semibold mb-4">Agregar horario</h2>
-        <form method="post">
-            {% csrf_token %}
-            <div class="grid grid-cols-3 gap-4">
-                <div>
-                    <label class="block text-gray-700">Día</label>
-                    {{ form.day_of_week }}
-                </div>
-                <div>
-                    <label class="block text-gray-700">Hora de inicio</label>
-                    {{ form.start_time }}
-                </div>
-                <div>
-                    <label class="block text-gray-700">Hora de fin</label>
-                    {{ form.end_time }}
-                </div>
-            </div>
-            <button type="submit" class="mt-4 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg shadow-md">
-                Agregar horario
-            </button>
-        </form>
-    </div>
-
+    
   <!-- Lista de horarios -->
-<div class="mt-8 bg-white p-6 rounded-lg shadow-md">
-    <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+  <div class="mt-8 bg-white p-6 rounded-lg shadow-md relative">
+    <!-- Encabezado fijo -->
+    <h2 class="text-2xl font-semibold text-gray-800 flex items-center gap-2 pb-3 border-b border-gray-300">
         <i class="fas fa-clock text-blue-600"></i> Horarios del curso
     </h2>
-    <div class="overflow-x-auto">
-        <table class="w-full border-collapse border border-gray-200 rounded-lg shadow-md">
-            <thead>
-                <tr class="bg-blue-600 text-white uppercase text-sm leading-normal">
+
+    <!-- Contenedor con scroll -->
+    <div class="overflow-x-auto max-h-60 overflow-y-auto mt-3 relative">
+        <table class="w-full border border-gray-200 rounded-lg shadow-md">
+            <thead class="sticky top-0 bg-blue-600 text-white uppercase text-sm leading-normal z-10">
+                <tr>
                     <th class="px-6 py-3 text-left">Día</th>
                     <th class="px-6 py-3 text-left">Hora de inicio</th>
                     <th class="px-6 py-3 text-left">Hora de fin</th>
                     <th class="px-6 py-3 text-center">Acciones</th>
                 </tr>
             </thead>
-            <tbody class="text-gray-700 text-sm">
+            <tbody class="text-gray-700 text-sm bg-white">
                 {% for entry in schedule %}
                 <tr id="schedule-{{ entry.id }}" class="border-b hover:bg-gray-100 transition duration-300">
                     <td class="px-6 py-4 font-medium">{{ entry.get_day_of_week_display }}</td>
                     <td class="px-6 py-4">{{ entry.start_time }}</td>
                     <td class="px-6 py-4">{{ entry.end_time }}</td>
                     <td class="px-6 py-4 text-center">
-                        <button class="btn-delete bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow-md transition duration-300" 
+                        <button class="btn-delete bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow-md transition duration-300"
                                 data-id="{{ entry.id }}">
                             <i class="fas fa-trash"></i> Eliminar
                         </button>
@@ -123,13 +141,7 @@
     </div>
 </div>
 
-
-    <!-- Botón para regresar -->
-    <div class="mt-6">
-        <a href="{% url 'course:course_dashboard' course.pk %}" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md">
-            Volver
-        </a>
-    </div>
+</div>    
 </div>
 
 <script>

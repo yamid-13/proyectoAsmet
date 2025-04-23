@@ -32,62 +32,68 @@
 
   <!-- Contenido Principal -->
   <div class="flex flex-col w-full p-8">
+
+    <!-- Encabezado con botón de atrás -->
+    <div class="flex items-center mb-6">
+      <a href="{% url 'course:course_dashboard' course.id %}" 
+        class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+         Atrás
+      </a>
+      <h1 class="text-3xl font-bold text-gray-800 border-b-2 pb-3 flex-1 text-center">Tomar Asistencia: {{ course.name }}</h1>
+    </div>
+
+    {% if messages %}
+      <div class="my-4">
+        {% for message in messages %}
+          <div class="text-green-600 bg-green-100 p-2 rounded-lg">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'teachers:take_attendance' course.id %}" class="bg-white p-6 rounded-lg shadow-md">
+      {% csrf_token %}
       
-      <!-- Título -->
-      <h1 class="text-3xl font-bold mb-6 text-center text-gray-800 border-b-2 pb-3">Tomar Asistencia: {{ course.name }}</h1>
-       
-      {% if messages %}
-        <div class="my-4">
-          {% for message in messages %}
-            <div class="text-green-600 bg-green-100 p-2 rounded-lg">
-              {{ message }}
-            </div>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      <form method="POST" action="{% url 'teachers:take_attendance' course.id %}" class="bg-white p-6 rounded-lg shadow-md">
-        {% csrf_token %}
-        
-        <div class="overflow-hidden rounded-lg border border-gray-200">
-          <table class="w-full border-collapse bg-white">
-            <thead class="bg-gray-100">
-              <tr>
-                <th class="py-3 px-4 text-left text-gray-700">Estudiante</th>
-                <th class="py-3 px-4 text-left text-gray-700">Asistencia</th>
+      <div class="overflow-hidden rounded-lg border border-gray-200">
+        <table class="w-full border-collapse bg-white">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="py-3 px-4 text-left text-gray-700">Estudiante</th>
+              <th class="py-3 px-4 text-left text-gray-700">Asistencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for student in students %}
+              <tr class="{% cycle 'bg-gray-50' 'bg-white' %}">
+                <td class="py-3 px-4 text-gray-800">
+                  {{ student.student.username }}  {{ student.student.first_name }}
+                </td>
+                <td class="py-3 px-4">
+                  <select name="attendance_{{ student.id }}" class="w-full bg-gray-200 p-2 rounded border focus:ring-2 focus:ring-blue-500">
+                    <option value="asistió" {% if student.attendance_status == 'asistió' %}selected{% endif %}>Asistió</option>
+                    <option value="no_asistió" {% if student.attendance_status == 'no_asistió' %}selected{% endif %}>No asistió</option>
+                    <option value="tarde" {% if student.attendance_status == 'tarde' %}selected{% endif %}>Tarde</option>
+                  </select>
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {% for student in students %}
-                <tr class="{% cycle 'bg-gray-50' 'bg-white' %}">
-                  <td class="py-3 px-4 text-gray-800">
-                    {{ student.student.username }}  {{ student.student.first_name }}
-                  </td>
-                  <td class="py-3 px-4">
-                    <select name="attendance_{{ student.id }}" class="w-full bg-gray-200 p-2 rounded border focus:ring-2 focus:ring-blue-500">
-                      <option value="asistió" {% if student.attendance_status == 'asistió' %}selected{% endif %}>Asistió</option>
-                      <option value="no_asistió" {% if student.attendance_status == 'no_asistió' %}selected{% endif %}>No asistió</option>
-                      <option value="tarde" {% if student.attendance_status == 'tarde' %}selected{% endif %}>Tarde</option>
-                    </select>
-                  </td>
-                </tr>
-              {% empty %}
-                <tr>
-                  <td colspan="2" class="py-4 px-6 text-center text-red-500">No hay estudiantes disponibles para tomar asistencia.</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
+            {% empty %}
+              <tr>
+                <td colspan="2" class="py-4 px-6 text-center text-red-500">No hay estudiantes disponibles para tomar asistencia.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
 
-        <!-- Botón de Guardar -->
-        <div class="mt-6 text-center">
-          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-200">
-            Guardar Asistencia
-          </button>
-        </div>
+      <!-- Botón de Guardar -->
+      <div class="mt-6 text-center">
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-200">
+          Guardar Asistencia
+        </button>
+      </div>
 
-      </form>
+    </form>
   </div>
 
 </div>

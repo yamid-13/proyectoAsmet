@@ -201,6 +201,11 @@ class StudentCourseEnrollment(models.Model):
     """
     Modelo para registrar la inscripción de los estudiantes en los cursos.
     """
+    STATUS_CHOICES = [
+        ('inscrito', 'Inscrito'),
+        ('desinscrito', 'Desinscrito'),
+    ]
+    
     student = models.ForeignKey(
         get_user_model(),
         on_delete=models.CASCADE,

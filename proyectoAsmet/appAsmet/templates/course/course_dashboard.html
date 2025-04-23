@@ -1,8 +1,8 @@
-{% extends 'base.html' %}
+me puedes mejorar la IU con el fin que el contenido que e contenido quede estatico con el fin de evitar utilizar elscroll                                                                    {% extends 'base.html' %}
 
 {% block content %}
 
-<div class="flex min-h-screen bg-gray-50 pl-64">
+<div class="flex bg-gray-50 ml-64 min-h-screen">
 
   <!-- Sidebar -->
   <div class="w-64 bg-blue-600 text-white flex flex-col p-6 shadow-xl fixed h-full top-0 left-0 z-10 mt-24">
@@ -32,36 +32,126 @@
   </div>
 
   <div class="flex flex-col w-full p-8">
-      <h1 class="text-3xl font-bold mb-8 text-center text-gray-800">Administración del Curso: {{ curso.name }}</h1>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          
-          <a href="{% url 'course:course_schedule' curso.pk %}" class="bg-blue-500 hover:bg-blue-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
-              Horario del curso
-          </a>
-          
-          <a href="{% url 'teachers:take_attendance' curso.pk %}" class="bg-green-500 hover:bg-green-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
-              Tomar asistencia
-          </a>
+    <!-- Imagen de portada con texto centrado -->
+    {% if curso.course_image %}
+      <div class="relative mb-6">
+        <img src="{{ curso.course_image.url }}" alt="Portada del curso" class="w-full h-64 object-cover rounded-lg shadow-lg">
+        <div class="absolute inset-0 bg-black opacity-50 rounded-lg"></div> <!-- Fondo oscuro con opacidad -->
+        <h1 class="absolute inset-0 flex items-center justify-center text-4xl font-bold text-white z-10">
+          {{ curso.name }}
+        </h1>
+      </div>
+    {% endif %}
 
-          <a href="{% url 'course:course_material' curso.pk %}" class="bg-yellow-500 hover:bg-yellow-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
-              Material de estudio
-          </a>
+    <!-- Opciones de administración del curso -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+      <a href="{% url 'course:course_schedule' curso.pk %}" class="bg-blue-500 hover:bg-blue-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+          Horario del curso
+      </a>
+      
+      <a href="{% url 'teachers:take_attendance' curso.pk %}" class="bg-green-500 hover:bg-green-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+          Tomar asistencia
+      </a>
 
-          <a href="{% url 'course:manage_students' curso.pk %}" class="bg-red-500 hover:bg-red-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
-              Administrar estudiantes
-          </a>
+      <a href="{% url 'course:course_material' curso.pk %}" class="bg-yellow-500 hover:bg-yellow-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+          Material de estudio
+      </a>
+
+      <a href="{% url 'course:manage_students' curso.pk %}" class="bg-red-500 hover:bg-red-600 text-white py-4 px-6 rounded-lg shadow-md text-center transition-all duration-300 ease-in-out w-full">
+          Administrar estudiantes
+      </a>
+    </div>
+
+    <!-- Tarjeta con los detalles del curso -->
+    <div class="bg-white p-6 rounded-lg shadow-lg mt-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Detalles del Curso</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Descripción -->
+        <div class="flex items-start">
+          <i class="fas fa-book-open text-2xl text-blue-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Descripción</h3>
+            <p class="mt-2 text-gray-600">{{ curso.description | safe }}</p>
+          </div>
+        </div>
+
+        <!-- Modalidad -->
+        <div class="flex items-start">
+          <i class="fas fa-chalkboard-teacher text-2xl text-green-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Modalidad</h3>
+            <p class="mt-2 text-gray-600">{{ curso.get_modality_display }}</p>
+          </div>
+        </div>
+
+        <!-- Nivel -->
+        <div class="flex items-start">
+          <i class="fas fa-level-up-alt text-2xl text-yellow-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Nivel</h3>
+            <p class="mt-2 text-gray-600">{{ curso.get_level_display }}</p>
+          </div>
+        </div>
+
+        <!-- Duración -->
+        <div class="flex items-start">
+          <i class="fas fa-hourglass-half text-2xl text-purple-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Duración</h3>
+            <p class="mt-2 text-gray-600">{{ curso.duration }} horas</p>
+          </div>
+        </div>
+
+        <!-- Fechas -->
+        <div class="flex items-start">
+          <i class="fas fa-calendar-alt text-2xl text-red-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Fechas</h3>
+            <p class="mt-2 text-gray-600"><strong>Inicio:</strong> {{ curso.start_date|date:"d/m/Y" }}</p>
+            <p class="mt-2 text-gray-600"><strong>Finalización:</strong> {{ curso.end_date|date:"d/m/Y" }}</p>
+          </div>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex items-start">
+          <i class="fas fa-check-circle text-2xl text-teal-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Estado</h3>
+            <p class="mt-2 text-gray-600">{{ curso.get_status_display }}</p>
+          </div>
+        </div>
+
+        <!-- Estudiantes Requeridos -->
+        <div class="flex items-start">
+          <i class="fas fa-users text-2xl text-orange-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Estudiantes Requeridos</h3>
+            <p class="mt-2 text-gray-600">{{ curso.students_required }}</p>
+          </div>
+        </div>
+
+        <!-- Comentarios del Administrador -->
+        <div class="flex items-start">
+          <i class="fas fa-comment-dots text-2xl text-indigo-500 mr-4"></i>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Comentarios del Administrador</h3>
+            <p class="mt-2 text-gray-600">{{ curso.admin_comments }}</p>
+          </div>
+        </div>
       </div>
 
       {% if messages %}
-      <div class="container mx-auto p-4">
-          {% for message in messages %}
-              <div class="p-4 mb-4 rounded-lg {% if message.tags == 'success' %}bg-green-500 text-white{% elif message.tags == 'error' %}bg-red-500 text-white{% elif message.tags == 'warning' %}bg-yellow-500 text-black{% endif %}">
-                  {{ message }}
-              </div>
-          {% endfor %}
+      <div class="container mx-auto p-4 mt-6">
+        {% for message in messages %}
+          <div class="p-4 mb-4 rounded-lg {% if message.tags == 'success' %}bg-green-500 text-white{% elif message.tags == 'error' %}bg-red-500 text-white{% elif message.tags == 'warning' %}bg-yellow-500 text-black{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
       </div>
-    {% endif %}
+      {% endif %}
+    </div>
     
   </div>
 

@@ -25,6 +25,7 @@ from django.db.models import Count
 from django.core.exceptions import ObjectDoesNotExist
 from django.utils import timezone
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
 
 
 # Vista para listar cursos, esta vista permite filtrar los cursos en el dashboard del admin
@@ -362,6 +363,21 @@ class CourseDashboardView(DetailView):
     template_name = 'course/course_dashboard.html'
     context_object_name = 'curso'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        curso = self.get_object()
+        
+        # Obtener los estudiantes inscritos
+        estudiantes_inscritos = StudentCourseEnrollment.objects.filter(course=curso)
+
+        # Obtener los materiales del curso
+        materiales = CourseMaterial.objects.filter(course=curso)
+
+        # Agregar al contexto
+        context['estudiantes_inscritos'] = estudiantes_inscritos
+        context['materiales'] = materiales
+
+        return context
 
 class DeleteScheduleView(LoginRequiredMixin, View):
     def delete(self, request, schedule_id, *args, **kwargs):
@@ -605,7 +621,7 @@ class MaterialStatisticsView(LoginRequiredMixin, UserPassesTestMixin, View):
             return JsonResponse({"error": f"Ocurrió un error: {str(e)}"}, status=500)     
         
 
-class ManageStudentsView(LoginRequiredMixin, View):
+class ManageStudentsView(LoginRequiredMixin, View): 
     """
     Vista para que los docentes administren a los estudiantes inscritos en su curso.
     """
@@ -613,7 +629,7 @@ class ManageStudentsView(LoginRequiredMixin, View):
 
     def get(self, request, course_id):
         """
-        Muestra la lista de estudiantes inscritos en el curso.
+        Muestra la lista de estudiantes inscritos en el curso con paginación.
         """
         try:
             curso = get_object_or_404(CursosTeacher, id=course_id)
@@ -621,13 +637,19 @@ class ManageStudentsView(LoginRequiredMixin, View):
             # Verificamos que el usuario es el docente del curso
             if curso.teacher.user != request.user:
                 messages.error(request, "No tienes permiso para administrar este curso.")
-                return redirect("dashboard:teacher_dashboard")  # Redirigir al dashboard del docente
+                return redirect("dashboard:teacher_dashboard")  
 
+            # ✅ Se eliminó el filtro por 'status'
             estudiantes_inscritos = StudentCourseEnrollment.objects.filter(course=curso)
+
+            # Implementación de paginación
+            paginator = Paginator(estudiantes_inscritos, 5) 
+            page_number = request.GET.get("page")
+            estudiantes_paginados = paginator.get_page(page_number)
 
             context = {
                 "curso": curso,
-                "estudiantes_inscritos": estudiantes_inscritos,
+                "estudiantes_inscritos": estudiantes_paginados,
             }
             return render(request, self.template_name, context)
 
@@ -643,7 +665,7 @@ class ManageStudentsView(LoginRequiredMixin, View):
             curso = get_object_or_404(CursosTeacher, id=course_id)
 
             # Verificamos que el usuario es el docente del curso
-            if curso.teacher != request.user:
+            if curso.teacher.user != request.user:
                 messages.error(request, "No tienes permiso para administrar este curso.")
                 return redirect("dashboard:teacher_dashboard")
 
@@ -655,9 +677,12 @@ class ManageStudentsView(LoginRequiredMixin, View):
             estudiante = get_object_or_404(StudentCourseEnrollment, id=student_id, course=curso)
 
             if action == "update_status":
-                estudiante.status = new_status
-                estudiante.save()
-                messages.success(request, "Estado del estudiante actualizado correctamente.")
+                # 🔴 Este bloque necesita que tengas un campo 'status' en el modelo
+                messages.warning(request, "La funcionalidad de cambiar estado requiere el campo 'status' en el modelo.")
+                # Puedes comentar o eliminar esta parte si no usarás 'status'
+                # estudiante.status = new_status
+                # estudiante.save()
+                # messages.success(request, "Estado del estudiante actualizado correctamente.")
 
             elif action == "remove_student":
                 estudiante.delete()
@@ -669,6 +694,3 @@ class ManageStudentsView(LoginRequiredMixin, View):
         except Exception as e:
             messages.error(request, f"Error al procesar la solicitud: {str(e)}")
             return redirect("manage_students", course_id=course_id)
-        
-    
-            

@@ -1,2 +1,35 @@
 # Created by venv; see https://docs.python.org/3/library/venv.html
-settings.py
+# Entornos virtuales
+venv/
+.venv/
+Lib/
+Scripts/
+pyvenv.cfg
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+
+# Bases de datos locales
+db.sqlite3
+*.sqlite3
+
+# Archivos generados por Django
+staticfiles/
+media/
+
+# Registros
+*.log
+
+# Configuración de editores
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

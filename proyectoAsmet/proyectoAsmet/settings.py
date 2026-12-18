@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('DJANGO_SECRET_KEY', default='DJANGO_SECRET_KEY')
+SECRET_KEY = config('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DJANGO_DEBUG', default=False, cast=bool)
@@ -93,14 +93,15 @@ LOGGING = {
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'CursosWeb1',  # Nombre de tu base de datos
-        'USER': 'postgres',  # Usuario de PostgreSQL
-        'PASSWORD': 'root',  # Cambia esto por tu contraseña
-        'HOST': 'localhost',  # Servidor, usa localhost si está en tu máquina local
-        'PORT': '5433',  # Puerto por defecto de PostgreSQL
+        'NAME': config('DB_NAME'),
+        'USER': config('DB_USER'),
+        'PASSWORD': config('DB_PASSWORD'),
+        'HOST': config('DB_HOST', default='localhost'),
+        'PORT': config('DB_PORT', default='5432'),
     }
 }
 
@@ -161,13 +162,16 @@ LOGOUT_URL = 'logout'
 
 
 # Configuración de correo con Mailtrap
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "sandbox.smtp.mailtrap.io"  # Host SMTP de Mailtrap
-EMAIL_PORT = '2525'  # Puerto SMTP de Mailtrap
-EMAIL_HOST_USER = 'ce1c47500f9f45'  # Copia el usuario SMTP desde Mailtrap
-EMAIL_HOST_PASSWORD = 'd920e5f27013cb'  # Copia la contraseña SMTP desde Mailtrap
-EMAIL_USE_TLS = True  # Habilita TLS (seguro)
-EMAIL_USE_SSL = False  # No es necesario SSL en Mailtrap
+EMAIL_BACKEND = config(
+    'EMAIL_BACKEND',
+    default='django.core.mail.backends.smtp.EmailBackend'
+)
+EMAIL_HOST = config('EMAIL_HOST', default='sandbox.smtp.mailtrap.io')
+EMAIL_PORT = config('EMAIL_PORT', default=2525, cast=int)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_USE_SSL = config('EMAIL_USE_SSL', default=False, cast=bool)
 
 
 CKEDITOR_5_CONFIGS = {
